@@ -1,0 +1,1736 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Exercise form animations</title>
+<style>
+body{margin:0;background:#fff;color:#2C2C2A;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;line-height:1.5}
+main{max-width:760px;margin:0 auto;padding:2rem 1rem 4rem}
+button{font:inherit;font-size:14px;padding:6px 14px;border:0.5px solid #B4B2A9;border-radius:8px;background:transparent;color:#2C2C2A;cursor:pointer}
+button:hover{background:#F1EFE8}
+input[type=range]{accent-color:#1D9E75} input[type=checkbox]{accent-color:#E24B4A}
+a{color:#185FA5}
+</style></head><body><main>
+<h1 style="font-size:22px;font-weight:500;margin:0 0 4px;">Exercise form animations</h1><p style="font-size:15px;color:#5F5E5A;margin:0 0 16px;">Stick-figure animations of correct form. Teal lines show alignment cues; turn on "Show common mistake" for a dashed red ghost of the typical error. Angles are a simplified model, not measured data.</p><nav style="display:flex;flex-wrap:wrap;gap:8px;margin:0 0 1rem;"><a href="#ex-hindu" style="font-size:14px;text-decoration:none;padding:6px 10px;border:0.5px solid #D3D1C7;border-radius:8px;">Hindu pushup (dand)</a><a href="#ex-pushup" style="font-size:14px;text-decoration:none;padding:6px 10px;border:0.5px solid #D3D1C7;border-radius:8px;">Push-up</a><a href="#ex-squat" style="font-size:14px;text-decoration:none;padding:6px 10px;border:0.5px solid #D3D1C7;border-radius:8px;">Bodyweight squat</a><a href="#ex-lunge" style="font-size:14px;text-decoration:none;padding:6px 10px;border:0.5px solid #D3D1C7;border-radius:8px;">Forward lunge</a><a href="#ex-sidesquat" style="font-size:14px;text-decoration:none;padding:6px 10px;border:0.5px solid #D3D1C7;border-radius:8px;">Side squat (lateral lunge)</a><a href="#ex-press" style="font-size:14px;text-decoration:none;padding:6px 10px;border:0.5px solid #D3D1C7;border-radius:8px;">Standing overhead press</a><a href="#ex-carry" style="font-size:14px;text-decoration:none;padding:6px 10px;border:0.5px solid #D3D1C7;border-radius:8px;">Overhead carry (bar-over-head walk)</a><a href="#ex-thruster" style="font-size:14px;text-decoration:none;padding:6px 10px;border:0.5px solid #D3D1C7;border-radius:8px;">Thruster</a><a href="#ex-valgus" style="font-size:14px;text-decoration:none;padding:6px 10px;border:0.5px solid #D3D1C7;border-radius:8px;">Faulty squat: knees past toes and knee valgus</a></nav><div style="padding:2rem 0;border-top:0.5px solid #D3D1C7;"><section class="ex" id="ex-hindu">
+<h2 style="font-size:18px;font-weight:500;margin:0 0 4px;">Hindu pushup (dand)</h2>
+<p style="font-size:14px;color:#5F5E5A;margin:0 0 12px;">Swoop the chest low between your hands, scoop forward into upward dog, then drive the hips back to downward dog.</p>
+<div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:0 0 12px;">
+  <button id="hindu-play" type="button">Pause</button>
+  <label style="display:flex;gap:6px;align-items:center;font-size:13px;color:#5F5E5A;">Speed <input id="hindu-speed" type="range" min="0.2" max="1.5" step="0.1" value="0.6"></label>
+  <label style="display:flex;gap:6px;align-items:center;font-size:13px;color:#5F5E5A;"><input id="hindu-mistake" type="checkbox"> Show common mistake</label>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;">
+  <div style="background:#F1EFE8;border-radius:12px;padding:8px;">
+    <div style="font-size:13px;color:#5F5E5A;margin:0 0 4px;">Side view</div>
+    <svg id="hindu-side" viewBox="0 0 320 330" width="100%" role="img" aria-label="Side view of a Hindu pushup">
+      <defs>
+        <marker id="hindu-ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="#1D9E75"></path>
+        </marker>
+      </defs>
+      <g id="hindu-side-g"></g>
+    </svg>
+  </div>
+  <div style="background:#F1EFE8;border-radius:12px;padding:8px;">
+    <div style="font-size:13px;color:#5F5E5A;margin:0 0 4px;">Front view (looking at the head)</div>
+    <svg id="hindu-front" viewBox="0 0 320 330" width="100%" role="img" aria-label="Front view of a Hindu pushup">
+      <g id="hindu-front-g"></g>
+    </svg>
+  </div>
+</div>
+<p id="hindu-phase" style="font-size:14px;margin:12px 0;min-height:20px;">Downward dog</p>
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;">
+  <div style="background:#F1EFE8;border-radius:8px;padding:10px 12px;"><div style="font-size:13px;color:#5F5E5A;">Elbow flexion</div><div id="hindu-r-elbow" style="font-size:20px;font-weight:500;">0°</div></div>
+  <div style="background:#F1EFE8;border-radius:8px;padding:10px 12px;"><div style="font-size:13px;color:#5F5E5A;">Shoulder angle (arm to torso)</div><div id="hindu-r-shoulder" style="font-size:20px;font-weight:500;">0°</div></div>
+  <div style="background:#F1EFE8;border-radius:8px;padding:10px 12px;"><div style="font-size:13px;color:#5F5E5A;">Hip angle (torso to thigh)</div><div id="hindu-r-hip" style="font-size:20px;font-weight:500;">0°</div></div>
+</div>
+<script>(()=>{
+const root=document.getElementById('ex-hindu');
+if(!root)return;
+const $=s=>root.querySelector(s);
+const sideG=$('#hindu-side-g'),frontG=$('#hindu-front-g'),playBtn=$('#hindu-play'),speedIn=$('#hindu-speed'),mistakeIn=$('#hindu-mistake'),phaseEl=$('#hindu-phase');
+const rElbow=$('#hindu-r-elbow'),rShoulder=$('#hindu-r-shoulder'),rHip=$('#hindu-r-hip');
+const INK='#2C2C2A',GROUND='#D3D1C7',MUTED='#888780',TEAL='#1D9E75',RED='#E24B4A';
+const R=Math.PI/180,GY=306;
+const TOE={x:34,y:GY},WR={x:220,y:304};
+const LL=142,LT=95,LU=50,LF=48,FOOT=18,NECK=21;
+// keyframes: a=foot angle, th=leg elevation, ph=torso direction, h=head direction (deg, y up)
+const D ={a:25,th:63.9,ph:-43.6,h:-65};
+const B1={a:40,th:37.6,ph:-19.9,h:-20};
+const B2={a:55,th:20.1,ph:-11.9,h:0};
+const U ={a:75,th:2,ph:56,h:72};
+// mistake: hips stay high, chest drops straight down (no forward scoop), head droops, elbows flare
+const G1={a:25,th:52,ph:-58,h:-75};
+const G2={a:35,th:40,ph:-40,h:-60};
+const GU={a:60,th:22,ph:15,h:-15};
+const KEYS=['a','th','ph','h'];
+const lerp=(x,y,t)=>x+(y-x)*t;
+const ease=t=>(1-Math.cos(Math.PI*t))/2;
+const clamp=(v,lo,hi)=>Math.max(lo,Math.min(hi,v));
+function mix(p,q,t){const o={};KEYS.forEach(k=>o[k]=lerp(p[k],q[k],t));return o;}
+function cr(p0,p1,p2,p3,t){const o={},t2=t*t,t3=t2*t;KEYS.forEach(k=>{o[k]=0.5*((2*p1[k])+(-p0[k]+p2[k])*t+(2*p0[k]-5*p1[k]+4*p2[k]-p3[k])*t2+(-p0[k]+3*p1[k]-3*p2[k]+p3[k])*t3);});return o;}
+function spline(list,u){const n=list.length-1,x=clamp(u,0,1)*n,i=Math.min(n-1,Math.floor(x)),t=x-i;
+  return cr(list[Math.max(0,i-1)],list[i],list[i+1],list[Math.min(n,i+2)],t);}
+// timeline: 0-0.55 swoop+scoop (D->B1->B2->U), 0.55-0.65 hold up dog, 0.65-0.9 push back, 0.9-1 hold down dog
+// torso direction that keeps the arms (nearly) straight for a given foot and leg angle
+function straightArmPh(a,th){
+  const ax=TOE.x-FOOT*Math.cos(a*R),ay=TOE.y-FOOT*Math.sin(a*R);
+  const hx=ax+LL*Math.cos(th*R),hy=ay-LL*Math.sin(th*R);
+  const dx=WR.x-hx,dy=WR.y-hy,d=Math.hypot(dx,dy),reach=97.95;
+  const aa=clamp((d*d+LT*LT-reach*reach)/(2*d),-LT,LT),h=Math.sqrt(Math.max(0,LT*LT-aa*aa));
+  const ux=dx/d,uy=dy/d;let px=uy,py=-ux;if(py>0){px=-px;py=-py;}
+  const sx=hx+aa*ux+h*px,sy=hy+aa*uy+h*py;
+  return Math.atan2(-(sy-hy),sx-hx)/R;
+}
+U.ph=straightArmPh(U.a,U.th);D.ph=straightArmPh(D.a,D.th);
+function params(p,bad){
+  const fwd=bad?[D,G1,G2,GU]:[D,B1,B2,U],up=bad?GU:U;
+  if(p<0.55)return spline(fwd,ease(p/0.55));
+  if(p<0.65)return Object.assign({},up);
+  if(p<0.9){
+    const t=ease((p-0.65)/0.25);if(bad)return mix(up,D,t);
+    // arms stay straight: torso follows from foot and leg angles; heels start sinking early
+    const ta=Math.sqrt(t),k={a:lerp(U.a,D.a,ta),th:lerp(U.th,D.th,t),h:lerp(U.h,D.h,t)};
+    k.ph=straightArmPh(k.a,k.th);return k;
+  }
+  return Object.assign({},D);
+}
+function phaseText(p){
+  if(p<0.25)return 'Swoop down: elbows bend back along the ribs, chest dives low toward the hands';
+  if(p<0.55)return 'Scoop forward and up: chest skims the floor, hips sink, arms straighten';
+  if(p<0.65)return 'Upward dog: arms straight, hips low, chest open, gaze forward';
+  if(p<0.9)return 'Push back: arms stay straight, drive the hips up and back';
+  return 'Downward dog: hips high, arms and back in one line, heels toward floor';
+}
+function pose(k,flare){
+  const ca=Math.cos(k.a*R),sa=Math.sin(k.a*R);
+  const ank={x:TOE.x-FOOT*ca,y:TOE.y-FOOT*sa};
+  const heel={x:TOE.x-(FOOT+5)*ca-4*sa,y:TOE.y-(FOOT+5)*sa+4*ca};
+  const hip={x:ank.x+LL*Math.cos(k.th*R),y:ank.y-LL*Math.sin(k.th*R)};
+  const knee={x:(ank.x+hip.x)/2,y:(ank.y+hip.y)/2};
+  const sh={x:hip.x+LT*Math.cos(k.ph*R),y:hip.y-LT*Math.sin(k.ph*R)};
+  const head={x:sh.x+NECK*Math.cos(k.h*R),y:sh.y-NECK*Math.sin(k.h*R)};
+  let dx=WR.x-sh.x,dy=WR.y-sh.y,d=Math.hypot(dx,dy);const ux=dx/d,uy=dy/d;
+  const dc=clamp(d,Math.abs(LU-LF)+0.5,LU+LF-0.01);
+  const al=(LU*LU-LF*LF+dc*dc)/(2*dc),hh=Math.sqrt(Math.max(0,LU*LU-al*al))*(flare?0.3:1);
+  // true elbow flexion from the shoulder-wrist distance (flared elbows swing out of the side plane)
+  const flex3d=180-Math.acos(clamp((LU*LU+LF*LF-dc*dc)/(2*LU*LF),-1,1))/R;
+  // elbow on the "back" side of the shoulder-wrist line (points toward the feet)
+  const elb={x:sh.x+al*ux-hh*uy,y:sh.y+al*uy+hh*ux};
+  const wr={x:elb.x+(WR.x-elb.x)*LF/Math.hypot(WR.x-elb.x,WR.y-elb.y),y:elb.y+(WR.y-elb.y)*LF/Math.hypot(WR.x-elb.x,WR.y-elb.y)};
+  return {k,ank,heel,toe:TOE,hip,knee,sh,head,elb,wr,reach:d,flex3d};
+}
+function ang(c,p,q){const a1=Math.atan2(p.y-c.y,p.x-c.x),a2=Math.atan2(q.y-c.y,q.x-c.x);let d=Math.abs(a1-a2)/R;if(d>180)d=360-d;return d;}
+function angles(P){return{elbow:180-ang(P.elb,P.sh,P.wr),shoulder:ang(P.sh,P.elb,P.hip),hip:ang(P.hip,P.sh,P.knee)};}
+const f1=v=>v.toFixed(1);
+const ln=(a,b,c,w,ex)=>`<line x1="${f1(a.x)}" y1="${f1(a.y)}" x2="${f1(b.x)}" y2="${f1(b.y)}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"${ex||''}/>`;
+const dot=(a,r,c,ex)=>`<circle cx="${f1(a.x)}" cy="${f1(a.y)}" r="${r}" fill="${c}"${ex||''}/>`;
+const txt=(x,y,s,c,anchor,op)=>`<text x="${f1(clamp(x,4,316))}" y="${f1(clamp(y,14,326))}" font-size="11" fill="${c}" text-anchor="${anchor||'start'}"${op!==undefined?` opacity="${op.toFixed(2)}"`:''}>${s}</text>`;
+// precomputed swoop arc (upper chest / shoulder path, forward phase of correct form)
+const arcPts=[];for(let i=0;i<=40;i++){const q=pose(params(0.55*i/40,false));arcPts.push({x:q.sh.x,y:q.sh.y-7});}
+const arcD='M'+arcPts.map(q=>f1(q.x)+','+f1(q.y)).join(' L');
+
+function torsoPath(P,col,w,ex){
+  // gentle spinal extension (concave back) when the torso points up, as in upward dog
+  const k=clamp(P.k.ph/54,0,1)*9;
+  const mx=(P.hip.x+P.sh.x)/2,my=(P.hip.y+P.sh.y)/2,vx=P.sh.x-P.hip.x,vy=P.sh.y-P.hip.y,L=Math.hypot(vx,vy);
+  let nx=-vy/L,ny=vx/L;if(ny<0){nx=-nx;ny=-ny;}
+  return `<path d="M${f1(P.hip.x)},${f1(P.hip.y)} Q${f1(mx+nx*k)},${f1(my+ny*k)} ${f1(P.sh.x)},${f1(P.sh.y)}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round"${ex||''}/>`;
+}
+function sideFigure(P,ghost){
+  const c=ghost?RED:INK,ex=ghost?' stroke-dasharray="5 4" opacity="0.85"':'';
+  let s='';
+  s+=`<polygon points="${f1(P.toe.x)},${f1(P.toe.y)} ${f1(P.ank.x)},${f1(P.ank.y)} ${f1(P.heel.x)},${f1(P.heel.y)}" fill="${ghost?'none':INK}" stroke="${c}" stroke-width="2" stroke-linejoin="round"${ex}/>`;
+  s+=ln(P.ank,P.knee,c,6,ex)+ln(P.knee,P.hip,c,6,ex);
+  s+=torsoPath(P,c,6,ex);
+  s+=ln(P.sh,P.head,c,4,ex);
+  s+=ln(P.sh,P.elb,c,4,ex)+ln(P.elb,P.wr,c,4,ex)+ln(P.wr,{x:P.wr.x+13,y:GY},c,3,ex);
+  if(ghost){s+=`<circle cx="${f1(P.head.x)}" cy="${f1(P.head.y)}" r="11" fill="none" stroke="${RED}" stroke-width="2" stroke-dasharray="4 3"/>`;}
+  else{
+    s+=dot(P.head,11,INK);
+    [P.ank,P.knee,P.hip,P.sh,P.elb,P.wr].forEach(j=>{s+=dot(j,3.2,'#F1EFE8',` stroke="${INK}" stroke-width="1.5"`);});
+  }
+  return s;
+}
+function renderSide(P,G,A){
+  const wD=clamp((P.k.th-40)/(63.9-40),0,1),wU=clamp((P.k.ph-25)/(54-25),0,1),wS=clamp((A.elbow-35)/40,0,1);
+  let s=ln({x:6,y:GY+1},{x:314,y:GY+1},GROUND,2);
+  s+=`<path d="${arcD}" fill="none" stroke="${TEAL}" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#hindu-ah)" opacity="0.9"/>`;
+  s+=txt(314,322,'dashed: swoop arc of the chest',TEAL,'end',0.95);
+  if(wD>0.02){
+    // straight line wrist -> shoulder -> hip
+    const vx=P.hip.x-P.wr.x,vy=P.hip.y-P.wr.y,L=Math.hypot(vx,vy);
+    s+=ln({x:P.wr.x+vx/L*-6,y:P.wr.y+vy/L*-6},{x:P.hip.x+vx/L*12,y:P.hip.y+vy/L*12},TEAL,1.5,` stroke-dasharray="3 3" opacity="${wD.toFixed(2)}"`);
+    s+=txt(P.hip.x+14,P.hip.y-6,'arms and back in one line',TEAL,'start',wD);
+    s+=txt(6,322,'heels toward floor',TEAL,'start',wD);
+    s+=`<line x1="${f1(P.heel.x)}" y1="${f1(P.heel.y-12)}" x2="${f1(P.heel.x)}" y2="${f1(P.heel.y+2)}" stroke="${TEAL}" stroke-width="1.5" marker-end="url(#hindu-ah)" opacity="${wD.toFixed(2)}"/>`;
+  }
+  if(wS>0.02){
+    s+=txt(WR.x-8,299,'elbows back along ribs',TEAL,'end',wS);
+  }
+  if(wU>0.02){
+    s+=ln({x:P.wr.x,y:P.wr.y},{x:P.sh.x,y:P.sh.y-6},TEAL,1.5,` stroke-dasharray="3 3" opacity="${wU.toFixed(2)}"`);
+    s+=txt(WR.x+10,292,'arms straight',TEAL,'start',wU);
+    s+=txt(P.hip.x-40,P.hip.y-9,'hips low',TEAL,'middle',wU);
+    s+=`<line x1="${f1(P.head.x+13)}" y1="${f1(P.head.y)}" x2="${f1(P.head.x+34)}" y2="${f1(P.head.y)}" stroke="${TEAL}" stroke-width="1.5" marker-end="url(#hindu-ah)" opacity="${wU.toFixed(2)}"/>`;
+    s+=txt(P.head.x+12,P.head.y-14,'gaze forward',TEAL,'start',wU);
+    s+=txt(P.sh.x-30,P.sh.y+18,'chest open',TEAL,'end',wU);
+  }
+  if(G){s+=sideFigure(G,true);s+=txt(8,18,'Mistake: hips stay high, chest drops straight down',RED,'start');}
+  s+=sideFigure(P,false);
+  sideG.innerHTML=s;
+}
+// front view: orthographic, looking at the head; heights from the side view, widths fixed
+const CX=160,SHW=30,HPW=16,ANW=24,WRW=34;
+function frontFigure(P,A,ghost){
+  const c=ghost?RED:INK,ex=ghost?' stroke-dasharray="5 4" opacity="0.85"':'';
+  const flex=clamp(P.flex3d/120,0,1);
+  const elbW=ghost?SHW+6+44*flex:SHW+3+3*flex; // correct: elbows hug the ribs; mistake: flare wide
+  let s='';
+  [-1,1].forEach(sg=>{
+    const hip={x:CX+sg*HPW,y:P.hip.y},ank={x:CX+sg*ANW,y:P.ank.y},kn={x:CX+sg*(HPW+ANW)/2,y:P.knee.y},toe={x:CX+sg*(ANW+1),y:GY};
+    const legEx=ghost?ex:' opacity="0.55"';
+    s+=ln(hip,kn,c,6,legEx)+ln(kn,ank,c,6,legEx)+ln(ank,toe,c,4,legEx);
+    if(!ghost)s+=`<polygon points="${f1(toe.x-5)},${GY} ${f1(toe.x+5)},${GY} ${f1(toe.x)},${GY-7}" fill="${INK}" opacity="0.55"/>`;
+  });
+  s+=ln({x:CX-HPW,y:P.hip.y},{x:CX+HPW,y:P.hip.y},c,6,ghost?ex:' opacity="0.55"');
+  s+=ln({x:CX,y:P.hip.y},{x:CX,y:P.sh.y},c,6,ghost?ex:' opacity="0.7"');
+  s+=ln({x:CX-SHW,y:P.sh.y},{x:CX+SHW,y:P.sh.y},c,6,ex);
+  [-1,1].forEach(sg=>{
+    const sh={x:CX+sg*SHW,y:P.sh.y},el={x:CX+sg*elbW,y:P.elb.y},wr={x:CX+sg*WRW,y:P.wr.y};
+    s+=ln(sh,el,c,4,ex)+ln(el,wr,c,4,ex)+ln({x:wr.x-sg*2,y:GY},{x:wr.x+sg*7,y:GY},c,4,ex);
+    if(!ghost)[sh,el,wr].forEach(j=>{s+=dot(j,3.2,'#F1EFE8',` stroke="${INK}" stroke-width="1.5"`);});
+  });
+  s+=ln({x:CX,y:P.sh.y},{x:CX,y:P.head.y},c,4,ex);
+  s+=ghost?`<circle cx="${CX}" cy="${f1(P.head.y)}" r="11" fill="none" stroke="${RED}" stroke-width="2" stroke-dasharray="4 3"/>`:dot({x:CX,y:P.head.y},11,INK);
+  return s;
+}
+function renderFront(P,A,G,GA){
+  const wS=clamp((A.elbow-35)/40,0,1);
+  let s=ln({x:6,y:GY+1},{x:314,y:GY+1},GROUND,2);
+  // feet just wider than hips
+  s+=`<path d="M${CX-ANW-1},314 v-4 M${CX-ANW-1},312 H${CX+ANW+1} M${CX+ANW+1},314 v-4" stroke="${TEAL}" stroke-width="1.5" fill="none"/>`;
+  s+=txt(CX,326,'feet slightly wider than hips',TEAL,'middle');
+  // hands about shoulder width, under the shoulders
+  [-1,1].forEach(sg=>{s+=ln({x:CX+sg*WRW,y:GY-4},{x:CX+sg*WRW,y:Math.min(P.sh.y,P.hip.y)-8},TEAL,1.2,' stroke-dasharray="3 4" opacity="0.7"');});
+  s+=txt(CX+WRW+6,Math.min(P.sh.y,P.hip.y)-2,'hands shoulder width',TEAL,'start');
+  if(wS>0.02)s+=txt(CX-WRW-6,Math.min(P.sh.y,P.hip.y)-2,'elbows hug ribs',TEAL,'end',wS);
+  if(G){s+=frontFigure(G,GA,true);s+=txt(8,18,'Mistake: elbows flare out',RED,'start');}
+  s+=frontFigure(P,A,false);
+  frontG.innerHTML=s;
+}
+let p=0,playing=true,last=null;
+function render(){
+  const P=pose(params(p,false)),A=angles(P);
+  let G=null,GA=null;
+  if(mistakeIn.checked){G=pose(params(p,true),true);GA=angles(G);}
+  renderSide(P,G,A);renderFront(P,A,G,GA);
+  phaseEl.textContent=phaseText(p);
+  rElbow.textContent=Math.round(A.elbow)+'°';
+  rShoulder.textContent=Math.round(A.shoulder)+'°';
+  rHip.textContent=Math.round(A.hip)+'°';
+}
+function tick(ts){
+  if(last===null)last=ts;
+  const dt=Math.min(0.1,(ts-last)/1000);last=ts;
+  if(playing){p=(p+dt*parseFloat(speedIn.value)*0.35)%1;render();}
+  requestAnimationFrame(tick);
+}
+playBtn.addEventListener('click',()=>{playing=!playing;playBtn.textContent=playing?'Pause':'Play';last=null;});
+mistakeIn.addEventListener('change',render);
+speedIn.addEventListener('input',()=>{if(!playing)render();});
+render();
+requestAnimationFrame(tick);
+})();</script>
+</section>
+<details style="margin:12px 0 0;font-size:14px;"><summary style="cursor:pointer;color:#5F5E5A;">Cues and common mistakes</summary><p style="margin:8px 0 4px;font-weight:500;color:#0F6E56;">Cues</p><ul style="margin:0;"><li>Start in downward dog: hips high, arms and back in one line, heels toward the floor</li><li>Swoop the chest low and close to the floor between the hands (teal dashed arc)</li><li>Elbows bend back along the ribs</li><li>Scoop forward and up into upward dog: arms straight, hips low, chest open</li><li>Push the hips back up to downward dog</li><li>Hands about shoulder width, feet slightly wider than hips</li></ul><p style="margin:8px 0 4px;font-weight:500;color:#A32D2D;">Common mistakes</p><ul style="margin:0;"><li>Hips stay high and the chest drops straight down with no scoop</li><li>Elbows flare out (front view)</li></ul></details><p style="font-size:13px;margin:8px 0 0;"><a href="hindu.html">Open on its own page</a></p></div>
+<div style="padding:2rem 0;border-top:0.5px solid #D3D1C7;"><section class="ex" id="ex-pushup">
+<h2 style="font-size:18px;font-weight:500;margin:0 0 4px;">Push-up</h2>
+<p style="font-size:14px;color:#5F5E5A;margin:0 0 12px;">Body in one straight line, core braced, elbows tucked about 45° from the torso, chest to near the floor.</p>
+<div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:0 0 12px;">
+  <button id="pushup-play" type="button">Pause</button>
+  <label style="display:flex;gap:8px;align-items:center;font-size:13px;color:#5F5E5A;">Speed <input id="pushup-speed" type="range" min="0.2" max="1.5" step="0.1" value="0.6"></label>
+  <label style="display:flex;gap:6px;align-items:center;font-size:13px;color:#5F5E5A;"><input id="pushup-mistake" type="checkbox"> Show common mistake</label>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;">
+  <div style="background:#F1EFE8;border-radius:12px;padding:8px;">
+    <div style="font-size:13px;color:#5F5E5A;margin:0 0 4px;">Side view</div>
+    <svg id="pushup-side" viewBox="0 0 320 330" width="100%" role="img" aria-label="Side view of a push-up">
+      <defs>
+        <marker id="pushup-ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M2 1L8 5L2 9" fill="none" stroke="#1D9E75" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </marker>
+      </defs>
+      <line x1="8" y1="310" x2="312" y2="310" stroke="#D3D1C7" stroke-width="2"/>
+      <g id="pushup-side-dyn"></g>
+    </svg>
+  </div>
+  <div style="background:#F1EFE8;border-radius:12px;padding:8px;">
+    <div style="font-size:13px;color:#5F5E5A;margin:0 0 4px;">Top view (looking down)</div>
+    <svg id="pushup-top" viewBox="0 0 320 330" width="100%" role="img" aria-label="Top view of a push-up showing elbow angle">
+      <g id="pushup-top-dyn"></g>
+    </svg>
+  </div>
+</div>
+<p id="pushup-phase" style="font-size:14px;margin:12px 0;">Top: arms straight, wrists under shoulders</p>
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;">
+  <div style="background:#F1EFE8;border-radius:8px;padding:10px 12px;"><div style="font-size:13px;color:#5F5E5A;">Elbow flexion</div><div id="pushup-r1" style="font-size:20px;font-weight:500;">0°</div></div>
+  <div style="background:#F1EFE8;border-radius:8px;padding:10px 12px;"><div style="font-size:13px;color:#5F5E5A;">Shoulder angle (arm to torso)</div><div id="pushup-r2" style="font-size:20px;font-weight:500;">0°</div></div>
+  <div style="background:#F1EFE8;border-radius:8px;padding:10px 12px;"><div style="font-size:13px;color:#5F5E5A;">Body line (hip angle)</div><div id="pushup-r3" style="font-size:20px;font-weight:500;">180°</div></div>
+</div>
+<script>(()=>{
+const root=document.getElementById('ex-pushup');
+const $=id=>root.querySelector('#'+id);
+const sideG=$('pushup-side-dyn'),topG=$('pushup-top-dyn'),btn=$('pushup-play'),spd=$('pushup-speed'),chk=$('pushup-mistake'),phaseEl=$('pushup-phase'),r1=$('pushup-r1'),r2=$('pushup-r2'),r3=$('pushup-r3');
+const INK='#2C2C2A',MUTED='#888780',TEAL='#1D9E75',RED='#E24B4A';
+/* World coords: X along floor (head toward smaller X), Y height above floor, Z lateral. */
+const UA=52,FA=48,TX=272,GY=308,TCY=165,SHW=24,HANDW=32;
+const sub=(p,q)=>[p[0]-q[0],p[1]-q[1],p[2]-q[2]],add=(p,q)=>[p[0]+q[0],p[1]+q[1],p[2]+q[2]],mul=(p,k)=>[p[0]*k,p[1]*k,p[2]*k];
+const dot=(p,q)=>p[0]*q[0]+p[1]*q[1]+p[2]*q[2],len=p=>Math.sqrt(dot(p,p)),nrm=p=>mul(p,1/(len(p)||1));
+const ang=(a,b)=>Math.acos(Math.max(-1,Math.min(1,dot(nrm(a),nrm(b)))))*180/Math.PI;
+const HTOP=Math.sqrt((UA+FA-0.3)**2-(HANDW-SHW)**2),HBOT=32;
+const HX=TX-200*Math.cos(Math.asin(HTOP/200)); /* hands planted under the shoulders at the top */
+function pose(t,bad){
+  const Y=HTOP+(HBOT-HTOP)*t,th=Math.asin(Y/200);
+  const ax=[-Math.cos(th),Math.sin(th),0],n=[Math.sin(th),Math.cos(th),0],f=mul(ax,-1);
+  const P=d=>add([TX,0,0],mul(ax,d));
+  const toe=[TX,0,0],ank=P(10),kn=P(65),hip=P(120),sh=P(200),nk=P(212),hd=P(226);
+  if(bad){kn[0]-=n[0]*8;kn[1]-=n[1]*8;hip[0]-=n[0]*17;hip[1]-=n[1]*17;}
+  const arms=[1,-1].map(s=>{
+    const S=[sh[0],sh[1],SHW*s],W=[HX,0,HANDW*s],D=sub(W,S),d=Math.min(len(D),UA+FA-0.3),u=nrm(D);
+    const c=(UA*UA-FA*FA+d*d)/(2*d),r=Math.sqrt(Math.max(0,UA*UA-c*c));
+    const pole=bad?add(add(mul(f,-0.4),mul(n,0.3)),[0,0,s]):add(add(mul(f,0.8),mul(n,0.3)),[0,0,0.8*s]);
+    const v=nrm(sub(pole,mul(u,dot(pole,u))));
+    return {S,E:add(add(S,mul(u,c)),mul(v,r)),W,s};
+  });
+  return {toe,ank,kn,hip,sh,nk,hd,arms,ax};
+}
+const sp=p=>[p[0],GY-p[1]],tp=p=>[p[0],TCY+p[2]];
+const f1=v=>v.toFixed(1);
+const ln=(a,b,c,w,ex)=>`<line x1="${f1(a[0])}" y1="${f1(a[1])}" x2="${f1(b[0])}" y2="${f1(b[1])}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"${ex||''}/>`;
+const pl=(pts,c,w,ex)=>`<polyline points="${pts.map(p=>f1(p[0])+','+f1(p[1])).join(' ')}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"${ex||''}/>`;
+const dotc=(p,r,c)=>`<circle cx="${f1(p[0])}" cy="${f1(p[1])}" r="${r}" fill="${c}"/>`;
+const txt=(x,y,s,c,a)=>`<text x="${x}" y="${y}" font-size="11" fill="${c||TEAL}" text-anchor="${a||'start'}">${s}</text>`;
+const DASH=' stroke-dasharray="5 4"';
+function drawSide(P,G,t){
+  let o='';
+  /* teal guide: straight line from heels through head */
+  const far=sp(add([TX,0,0],mul(P.ax,246)));
+  o+=ln(sp(P.toe),far,TEAL,1.5,DASH+' opacity="0.8"');
+  o+=txt(130,186,'Straight line head to heels');
+  /* wrist under shoulder at the top */
+  o+=ln([HX,GY],[HX,GY-HTOP],TEAL,1.2,' stroke-dasharray="3 3" opacity="'+(0.25+0.75*(1-t)).toFixed(2)+'"');
+  o+=txt(HX,326,'Wrists under shoulders',TEAL,'middle');
+  /* movement arrow */
+  o+=`<line x1="24" y1="200" x2="24" y2="286" stroke="${TEAL}" stroke-width="1.5" marker-start="url(#pushup-ah)" marker-end="url(#pushup-ah)"/>`;
+  o+=`<text x="14" y="243" font-size="11" fill="${TEAL}" text-anchor="middle" transform="rotate(-90 14 243)">Chest to near floor</text>`;
+  const near=P.arms[0],farA=P.arms[1];
+  const arm=(a,op)=>`<g opacity="${op}">`+pl([sp(a.S),sp(a.E),sp(a.W)],INK,4)+ln(sp(a.W),[a.W[0]-11,GY],INK,3)+dotc(sp(a.E),3,INK)+dotc(sp(a.W),2.5,INK)+'</g>';
+  o+=arm(farA,0.35);
+  const A=sp(P.ank);
+  o+=`<polygon points="${f1(TX)},${GY} ${f1(A[0])},${f1(A[1])} ${f1(A[0]+7)},${f1(A[1]+1)}" fill="${INK}"/>`;
+  o+=pl([sp(P.ank),sp(P.kn),sp(P.hip),sp(P.sh)],INK,6);
+  o+=ln(sp(P.sh),sp(P.nk),INK,5);
+  o+=dotc(sp(P.hd),11,INK);
+  [P.kn,P.hip,P.sh].forEach(j=>o+=dotc(sp(j),3.5,'#F1EFE8'));
+  o+=arm(near,1);
+  o+=`<circle cx="${f1(sp(P.sh)[0])}" cy="${f1(sp(P.sh)[1])}" r="3.5" fill="${INK}"/>`;
+  o+=txt(306,212,'Core and glutes braced',TEAL,'end');
+  if(G){
+    const g=G.arms[0];
+    o+='<g opacity="0.9">'+pl([sp(G.ank),sp(G.kn),sp(G.hip),sp(G.sh)],RED,3,DASH)+pl([sp(g.S),sp(g.E),sp(g.W)],RED,2.5,DASH)+'</g>';
+    const h=sp(G.hip);
+    o+=txt(f1(h[0]),f1(Math.min(h[1],sp(P.hip)[1])-18),'Sagging hips',RED,'middle');
+  }
+  sideG.innerHTML=o;
+}
+function drawTop(P,G){
+  let o='';
+  const S=tp(P.arms[0].S);
+  /* 45 degree guide wedge at the near shoulder */
+  const L=58,c45=Math.SQRT1_2;
+  o+=ln(S,[S[0]+L,S[1]],TEAL,1.2,DASH);
+  o+=ln(S,[S[0]+L*c45,S[1]+L*c45],TEAL,1.5,DASH);
+  o+=`<path d="M${f1(S[0]+24)} ${f1(S[1])} A24 24 0 0 1 ${f1(S[0]+24*c45)} ${f1(S[1]+24*c45)}" fill="none" stroke="${TEAL}" stroke-width="1.2"/>`;
+  o+=txt(f1(S[0]+31),f1(S[1]+17),'45°');
+  o+=txt(150,292,'Elbows tucked ~45° from torso','#1D9E75','middle');
+  o+=txt(HX-14,78,'Hands slightly wider than shoulders',TEAL,'start');
+  [1,-1].forEach(s=>o+=`<circle cx="${f1(HX-4)}" cy="${TCY+HANDW*s}" r="9" fill="none" stroke="${TEAL}" stroke-width="1" opacity="0.7"/>`);
+  /* body */
+  const tw=(p,z)=>tp([p[0],p[1],z]);
+  [1,-1].forEach(s=>{
+    o+=pl([tw(P.hip,14*s),tw(P.kn,11*s),tw(P.ank,9*s)],INK,6);
+    o+=ln(tw(P.ank,9*s),tw(P.toe,9*s),INK,4);
+  });
+  o+=ln(tw(P.sh,SHW),tw(P.sh,-SHW),INK,6);
+  o+=ln(tw(P.hip,14),tw(P.hip,-14),INK,6);
+  o+=ln(tw(P.sh,0),tw(P.hip,0),INK,6);
+  o+=ln(tw(P.sh,0),tw(P.nk,0),INK,5);
+  o+=dotc(tw(P.hd,0),11,INK);
+  P.arms.forEach(a=>{
+    o+=pl([tp(a.S),tp(a.E),tp(a.W)],INK,4);
+    o+=ln(tp(a.W),[a.W[0]-11,tp(a.W)[1]],INK,3);
+    o+=dotc(tp(a.S),3.5,INK)+dotc(tp(a.E),3,INK)+dotc(tp(a.W),2.5,INK);
+  });
+  if(G){
+    G.arms.forEach(a=>o+=pl([tp(a.S),tp(a.E),tp(a.W)],RED,2.5,DASH));
+    o+=txt(150,308,'Flared elbows (~90°) strain the shoulders',RED,'middle');
+  }
+  topG.innerHTML=o;
+}
+const ease=u=>(1-Math.cos(Math.PI*u))/2;
+function tOf(p){
+  if(p<0.42)return [ease(p/0.42),'Lowering: elbows bend and track back at ~45°, body stays one rigid line'];
+  if(p<0.5)return [1,'Bottom: chest just above the floor, core and glutes braced'];
+  if(p<0.92)return [1-ease((p-0.5)/0.42),'Pressing up: push the floor away to full elbow extension'];
+  return [0,'Top: arms straight, wrists under shoulders, hips level'];
+}
+let p=0,playing=true,last=null,lastPhase='';
+function render(){
+  const [t,ph]=tOf(p),P=pose(t,false),G=chk.checked?pose(t,true):null;
+  drawSide(P,G,t);drawTop(P,G);
+  if(ph!==lastPhase){phaseEl.textContent=ph;lastPhase=ph;}
+  const a=P.arms[0];
+  r1.textContent=Math.round(180-ang(sub(a.S,a.E),sub(a.W,a.E)))+'°';
+  r2.textContent=Math.round(ang(sub(a.E,a.S),sub(P.hip,P.sh)))+'°';
+  r3.textContent=Math.round(ang(sub(P.sh,P.hip),sub(P.kn,P.hip)))+'°';
+}
+function frame(ts){
+  if(last!==null&&playing){const dt=Math.min(0.1,(ts-last)/1000);p=(p+dt*parseFloat(spd.value)/3)%1;}
+  last=ts;render();requestAnimationFrame(frame);
+}
+btn.addEventListener('click',()=>{playing=!playing;btn.textContent=playing?'Pause':'Play';});
+chk.addEventListener('change',render);
+render();requestAnimationFrame(frame);
+})();</script>
+</section>
+<details style="margin:12px 0 0;font-size:14px;"><summary style="cursor:pointer;color:#5F5E5A;">Cues and common mistakes</summary><p style="margin:8px 0 4px;font-weight:500;color:#0F6E56;">Cues</p><ul style="margin:0;"><li>Hands slightly wider than shoulders, wrists under shoulders</li><li>One straight line from head to heels (teal guide), core braced</li><li>Elbows tucked about 45 degrees from the torso</li><li>Lower until the chest is near the floor, press to full extension</li></ul><p style="margin:8px 0 4px;font-weight:500;color:#A32D2D;">Common mistakes</p><ul style="margin:0;"><li>Hips sag (side view)</li><li>Elbows flared out to about 90 degrees (top view)</li></ul></details><p style="font-size:13px;margin:8px 0 0;"><a href="pushup.html">Open on its own page</a></p></div>
+<div style="padding:2rem 0;border-top:0.5px solid #D3D1C7;"><section class="ex" id="ex-squat">
+  <h2 style="font-size:18px;font-weight:500;margin:0 0 4px;">Bodyweight squat</h2>
+  <p style="font-size:14px;color:#5F5E5A;margin:0 0 12px;">Sit the hips back and down, chest up, knees tracking over the toes, heels flat.</p>
+  <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:0 0 12px;">
+    <button id="squat-play" type="button">Pause</button>
+    <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:#5F5E5A;">Speed
+      <input id="squat-speed" type="range" min="0.2" max="1.5" step="0.1" value="0.6">
+    </label>
+    <label style="display:flex;align-items:center;gap:6px;font-size:13px;color:#5F5E5A;">
+      <input id="squat-ghost" type="checkbox"> Show common mistake
+    </label>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;">
+    <div style="background:#F1EFE8;border-radius:12px;padding:8px;">
+      <div style="font-size:13px;color:#5F5E5A;margin:0 0 4px;">Side view</div>
+      <svg id="squat-side" viewBox="0 0 320 330" width="100%" role="img" aria-label="Side view of a bodyweight squat"></svg>
+    </div>
+    <div style="background:#F1EFE8;border-radius:12px;padding:8px;">
+      <div style="font-size:13px;color:#5F5E5A;margin:0 0 4px;">Front view</div>
+      <svg id="squat-front" viewBox="0 0 320 330" width="100%" role="img" aria-label="Front view of a bodyweight squat"></svg>
+    </div>
+  </div>
+  <p id="squat-phase" style="font-size:14px;margin:12px 0;">Set: feet shoulder width, toes slightly out, brace and stand tall</p>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;">
+    <div style="background:#F1EFE8;border-radius:8px;padding:10px 12px;">
+      <div style="font-size:13px;color:#5F5E5A;">Hip flexion</div>
+      <div id="squat-hip" style="font-size:20px;font-weight:500;">0°</div>
+    </div>
+    <div style="background:#F1EFE8;border-radius:8px;padding:10px 12px;">
+      <div style="font-size:13px;color:#5F5E5A;">Knee flexion</div>
+      <div id="squat-knee" style="font-size:20px;font-weight:500;">0°</div>
+    </div>
+    <div style="background:#F1EFE8;border-radius:8px;padding:10px 12px;">
+      <div style="font-size:13px;color:#5F5E5A;">Ankle dorsiflexion</div>
+      <div id="squat-ankle" style="font-size:20px;font-weight:500;">0°</div>
+    </div>
+  </div>
+<script>(()=>{
+  const root=document.getElementById('ex-squat');
+  if(!root) return;
+  const $=s=>root.querySelector(s);
+  const side=$('#squat-side'), front=$('#squat-front');
+  const btn=$('#squat-play'), speedEl=$('#squat-speed'), ghostEl=$('#squat-ghost');
+  const phaseEl=$('#squat-phase'), hipEl=$('#squat-hip'), kneeEl=$('#squat-knee'), ankleEl=$('#squat-ankle');
+
+  const INK='#2C2C2A', GROUND='#D3D1C7', MUTED='#888780', TEAL='#1D9E75', RED='#E24B4A';
+  const GY=310;               // ground line
+  const AX=160, AY=298;       // side-view ankle
+  const MID=170;              // side-view midfoot x
+  const SHIN=80, THIGH=85, TORSO=95, UARM=50, FARM=48, NECK=10, HR=11;
+  const R=Math.PI/180;
+  const f=n=>n.toFixed(1);
+
+  const ln=(x1,y1,x2,y2,c,w,dash,op)=>`<line x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2)}" y2="${f(y2)}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"${dash?` stroke-dasharray="${dash}"`:''}${op!=null?` opacity="${op}"`:''}/>`;
+  const dot=(x,y,r,c,fill)=>`<circle cx="${f(x)}" cy="${f(y)}" r="${r}" fill="${fill||c}" stroke="${c}" stroke-width="2"/>`;
+  const txt=(x,y,s,c,anchor)=>`<text x="${f(x)}" y="${f(y)}" font-size="11" fill="${c}" text-anchor="${anchor||'start'}">${s}</text>`;
+  const defs=`<defs><marker id="squat-ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="${TEAL}"/></marker></defs>`;
+
+  // Pose from depth s (0 = standing, 1 = bottom). Angles in degrees.
+  function pose(s){
+    const a=2+33*s;          // shin forward lean from vertical = ankle dorsiflexion
+    const th=95*s;           // thigh rotation backward from vertical
+    const ph=a+1;            // torso lean, kept parallel to shin
+    const psi=5+80*s;        // shoulder flexion (arms reach forward to counterbalance)
+    return {a,th,ph,psi};
+  }
+  // Side-view forward kinematics (figure faces right).
+  function sideFK(P,ax,ay){
+    const K={x:ax+SHIN*Math.sin(P.a*R), y:ay-SHIN*Math.cos(P.a*R)};
+    const H={x:K.x-THIGH*Math.sin(P.th*R), y:K.y-THIGH*Math.cos(P.th*R)};
+    const S={x:H.x+TORSO*Math.sin(P.ph*R), y:H.y-TORSO*Math.cos(P.ph*R)};
+    const hl=P.ph*0.75;
+    const Hd={x:S.x+(NECK+HR)*Math.sin(hl*R), y:S.y-(NECK+HR)*Math.cos(hl*R)};
+    const E={x:S.x+UARM*Math.sin(P.psi*R), y:S.y+UARM*Math.cos(P.psi*R)};
+    const fa=P.psi+6;
+    const W={x:E.x+FARM*Math.sin(fa*R), y:E.y+FARM*Math.cos(fa*R)};
+    return {A:{x:ax,y:ay},K,H,S,Hd,E,W};
+  }
+  function angleAt(p,q,r){ // interior angle at q
+    const v1x=p.x-q.x,v1y=p.y-q.y,v2x=r.x-q.x,v2y=r.y-q.y;
+    const c=(v1x*v2x+v1y*v2y)/(Math.hypot(v1x,v1y)*Math.hypot(v2x,v2y));
+    return Math.acos(Math.max(-1,Math.min(1,c)))/R;
+  }
+  function stick(J,c,dash,foot){
+    let o='';
+    o+=foot;
+    o+=ln(J.A.x,J.A.y,J.K.x,J.K.y,c,6,dash);
+    o+=ln(J.K.x,J.K.y,J.H.x,J.H.y,c,6,dash);
+    o+=ln(J.H.x,J.H.y,J.S.x,J.S.y,c,6,dash);
+    o+=ln(J.S.x,J.S.y,J.E.x,J.E.y,c,4,dash);
+    o+=ln(J.E.x,J.E.y,J.W.x,J.W.y,c,4,dash);
+    if(dash){
+      o+=`<circle cx="${f(J.Hd.x)}" cy="${f(J.Hd.y)}" r="${HR}" fill="none" stroke="${c}" stroke-width="2" stroke-dasharray="${dash}"/>`;
+    }else{
+      o+=`<circle cx="${f(J.Hd.x)}" cy="${f(J.Hd.y)}" r="${HR}" fill="${c}"/>`;
+      [J.A,J.K,J.H,J.S,J.E].forEach(p=>{o+=dot(p.x,p.y,3.5,c,'#F1EFE8');});
+    }
+    return o;
+  }
+
+  function drawSide(s,ghost,phase){
+    const P=pose(s), J=sideFK(P,AX,AY);
+    let o=defs;
+    o+=ln(10,GY,310,GY,GROUND,2);
+    // Midfoot balance line
+    o+=ln(MID,GY,MID,22,TEAL,1.5,'5 4');
+    o+=txt(MID+4,318+8,'midfoot','#1D9E75','middle');
+    o+=txt(MID-4,30,'balance over midfoot',TEAL,'end');
+    // Shin / torso parallel cue: teal lines offset beside shin (front) and back
+    const off=(p,q,d)=>{const dx=q.x-p.x,dy=q.y-p.y,L=Math.hypot(dx,dy),nx=-dy/L*d,ny=dx/L*d;return [p.x+nx,p.y+ny,q.x+nx,q.y+ny];};
+    const sh=off(J.A,J.K,-11); // in front of shin
+    o+=ln(sh[0]+(sh[2]-sh[0])*0.15,sh[1]+(sh[3]-sh[1])*0.15,sh[0]+(sh[2]-sh[0])*0.9,sh[1]+(sh[3]-sh[1])*0.9,TEAL,2.5);
+    const tb=off(J.H,J.S,11);  // behind the back
+    o+=ln(tb[0]+(tb[2]-tb[0])*0.15,tb[1]+(tb[3]-tb[1])*0.15,tb[0]+(tb[2]-tb[0])*0.75,tb[1]+(tb[3]-tb[1])*0.75,TEAL,2.5);
+    if(s>0.25){
+      o+=txt(Math.min(J.K.x+12,300),J.K.y-6,'shin ∥ torso',TEAL,'start');
+    }
+    // Heels down cue
+    o+=txt(AX-14,GY-16,'heels down',TEAL,'end');
+    // Hip path arrow
+    if(phase==='down'||phase==='up'){
+      const hx=J.H.x-20,hy=J.H.y;
+      if(phase==='down') o+=`<line x1="${f(hx+8)}" y1="${f(hy-22)}" x2="${f(hx-4)}" y2="${f(hy+4)}" stroke="${TEAL}" stroke-width="2" marker-end="url(#squat-ah)"/>`;
+      else o+=`<line x1="${f(hx-4)}" y1="${f(hy+4)}" x2="${f(hx+8)}" y2="${f(hy-22)}" stroke="${TEAL}" stroke-width="2" marker-end="url(#squat-ah)"/>`;
+      o+=txt(hx-6,hy+18,phase==='down'?'hips back':'drive up',TEAL,'middle');
+    }
+    // Ghost: heels lift, knees shoot forward, torso too upright
+    if(ghost){
+      const lift=14*s;
+      const G={a:P.a+15*s,th:P.th*0.9,ph:P.ph*0.55,psi:P.psi*0.6};
+      const gax=AX+3*s, gay=AY-lift;
+      const GJ=sideFK(G,gax,gay);
+      const gfoot=`<polyline points="${f(gax-8)},${f(gay+10)} ${f(186)},${f(GY-2)}" fill="none" stroke="${RED}" stroke-width="4" stroke-linecap="round" stroke-dasharray="4 4"/>`;
+      o+=stick(GJ,RED,'4 4',gfoot);
+      o+=txt(Math.min(GJ.K.x+6,300),GJ.K.y-14,'heels up',RED,'end');
+    }
+    const foot=`<polygon points="${AX-10},${GY-2} ${AX+26},${GY-2} ${AX},${AY-1}" fill="${INK}"/>`;
+    o+=stick(J,INK,null,foot);
+    side.innerHTML=o;
+    return J;
+  }
+
+  function drawFront(s,ghost,J){
+    // Lateral offsets from midline (x=160); vertical positions from side-view FK.
+    const C=160, ankL=32, toeOut=13, hipL=18, shL=30;
+    const kStand=hipL+(ankL-hipL)*THIGH/(THIGH+SHIN);
+    const kneeL=kStand+(ankL+toeOut-1-kStand)*s; // knee moves out to stay over toes
+    let o=defs;
+    o+=ln(10,GY,310,GY,GROUND,2);
+    // Knee-over-toe tracking guides
+    [-1,1].forEach(sg=>{
+      const tx=C+sg*(ankL+toeOut);
+      o+=ln(tx,GY-2,tx,192,TEAL,1.5,'5 4');
+    });
+    o+=txt(C+ankL+toeOut+4,190,'knees over toes',TEAL,'start');
+    o+=txt(C,326,'toes slightly out',TEAL,'middle');
+    const fig=(c,dash,kL,lift,hipDrop)=>{
+      let q='';
+      const pts=[];
+      [-1,1].forEach(sg=>{
+        const A={x:C+sg*ankL,y:AY-lift};
+        const K={x:C+sg*kL,y:J.K.y-lift};
+        const H={x:C+sg*hipL,y:J.H.y-lift+hipDrop};
+        const S={x:C+sg*shL,y:J.S.y-lift};
+        // arms: forward reach is foreshortened, so hands drop less as arms rise
+        const E={x:C+sg*(shL-2-4*s),y:S.y+UARM*Math.cos(J.psi*R)};
+        const W={x:C+sg*(shL-6-10*s),y:E.y+FARM*Math.cos((J.psi+6)*R)};
+        // foot: toe points slightly outward
+        if(dash){
+          q+=`<polyline points="${f(A.x)},${f(A.y)} ${f(A.x+sg*toeOut)},${f(GY-2)}" fill="none" stroke="${c}" stroke-width="4" stroke-linecap="round" stroke-dasharray="${dash}"/>`;
+        }else{
+          q+=`<polygon points="${f(A.x-sg*5)},${GY-2} ${f(A.x+sg*(toeOut+3))},${GY-2} ${f(A.x)},${f(A.y-1)}" fill="${c}"/>`;
+        }
+        q+=ln(A.x,A.y,K.x,K.y,c,6,dash);
+        q+=ln(K.x,K.y,H.x,H.y,c,6,dash);
+        q+=ln(S.x,S.y,E.x,E.y,c,4,dash);
+        q+=ln(E.x,E.y,W.x,W.y,c,4,dash);
+        pts.push({A,K,H,S});
+      });
+      const [L,Rt]=pts;
+      q+=ln(L.H.x,L.H.y,Rt.H.x,Rt.H.y,c,6,dash);
+      q+=ln(L.S.x,L.S.y,Rt.S.x,Rt.S.y,c,6,dash);
+      q+=ln(C,(L.H.y+Rt.H.y)/2,C,L.S.y,c,6,dash);
+      const hy=L.S.y-(NECK+HR);
+      if(dash) q+=`<circle cx="${C}" cy="${f(hy)}" r="${HR}" fill="none" stroke="${c}" stroke-width="2" stroke-dasharray="${dash}"/>`;
+      else{
+        q+=`<circle cx="${C}" cy="${f(hy)}" r="${HR}" fill="${c}"/>`;
+        pts.forEach(p=>[p.A,p.K,p.H,p.S].forEach(z=>{q+=dot(z.x,z.y,3.5,c,'#F1EFE8');}));
+      }
+      return {q,pts};
+    };
+    if(ghost){
+      const gk=kStand+(10-kStand)*s; // knees cave inward
+      const g=fig(RED,'4 4',gk,12*s,0);
+      o+=g.q;
+      if(s>0.3) o+=txt(C,g.pts[0].K.y+24,'knees cave in',RED,'middle');
+    }
+    const m=fig(INK,null,kneeL,0,0);
+    o+=m.q;
+    front.innerHTML=o;
+  }
+
+  const PH={
+    top:'Set: feet shoulder width, toes slightly out, brace and stand tall',
+    down:'Lowering: hips sit back and down, chest up, knees track over toes',
+    bottom:'Bottom: thighs about parallel, heels down, shins and torso parallel',
+    up:'Rising: drive up through the whole foot, hips and chest rise together'
+  };
+  const ease=u=>(1-Math.cos(Math.PI*u))/2;
+  function depthAt(p){
+    if(p<0.1) return [0,'top'];
+    if(p<0.5) return [ease((p-0.1)/0.4),'down'];
+    if(p<0.6) return [1,'bottom'];
+    if(p<0.95) return [1-ease((p-0.6)/0.35),'up'];
+    return [0,'top'];
+  }
+
+  let p=0, playing=true, last=null, lastPhase='';
+  function render(){
+    const [s,ph]=depthAt(p);
+    const ghost=ghostEl.checked;
+    const J=sideFK(pose(s),AX,AY);
+    J.psi=pose(s).psi;
+    drawSide(s,ghost,ph);
+    drawFront(s,ghost,J);
+    if(ph!==lastPhase){phaseEl.textContent=PH[ph];lastPhase=ph;}
+    hipEl.textContent=Math.round(180-angleAt(J.S,J.H,J.K))+'°';
+    kneeEl.textContent=Math.round(180-angleAt(J.H,J.K,J.A))+'°';
+    ankleEl.textContent=Math.round(pose(s).a)+'°';
+  }
+  function tick(t){
+    if(last==null) last=t;
+    const dt=Math.min(0.1,(t-last)/1000); last=t;
+    if(playing){ p=(p+dt*parseFloat(speedEl.value)/4)%1; render(); }
+    requestAnimationFrame(tick);
+  }
+  btn.addEventListener('click',()=>{playing=!playing;btn.textContent=playing?'Pause':'Play';});
+  ghostEl.addEventListener('change',render);
+  render();
+  requestAnimationFrame(tick);
+})();</script>
+</section>
+<details style="margin:12px 0 0;font-size:14px;"><summary style="cursor:pointer;color:#5F5E5A;">Cues and common mistakes</summary><p style="margin:8px 0 4px;font-weight:500;color:#0F6E56;">Cues</p><ul style="margin:0;"><li>Feet about shoulder width, toes slightly out</li><li>Hips and shoulders balance over a mid-foot line (teal dashed)</li><li>Shin and torso stay roughly parallel</li><li>Knees track over the toes (front view)</li><li>Heels down; descend to thighs about parallel, drive up through the whole foot</li></ul><p style="margin:8px 0 4px;font-weight:500;color:#A32D2D;">Common mistakes</p><ul style="margin:0;"><li>Knees cave inward (valgus)</li><li>Heels lift</li></ul></details><p style="font-size:13px;margin:8px 0 0;"><a href="squat.html">Open on its own page</a></p></div>
+<div style="padding:2rem 0;border-top:0.5px solid #D3D1C7;"><section class="ex" id="ex-lunge">
+<h2 style="font-size:18px;font-weight:500;margin:0 0 4px;">Forward lunge</h2>
+<p style="font-size:14px;color:#5F5E5A;margin:0 0 12px;">Long step, drop straight down to two 90° knees with the front knee stacked over the ankle, then push back through the front heel.</p>
+<div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:0 0 12px;">
+  <button id="lunge-play" type="button">Pause</button>
+  <label style="display:flex;gap:8px;align-items:center;font-size:13px;color:#5F5E5A;">Speed <input id="lunge-speed" type="range" min="0.2" max="1.5" step="0.1" value="0.6"></label>
+  <label style="display:flex;gap:6px;align-items:center;font-size:13px;color:#5F5E5A;"><input id="lunge-mistake" type="checkbox"> Show common mistake</label>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;">
+  <div style="background:#F1EFE8;border-radius:12px;padding:8px;">
+    <div style="font-size:13px;color:#5F5E5A;margin:0 0 4px;">Side view</div>
+    <svg id="lunge-side" viewBox="0 0 320 330" width="100%" role="img" aria-label="Side view of a forward lunge">
+      <defs><marker id="lunge-ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1D9E75"/></marker></defs>
+      <line x1="0" y1="310" x2="320" y2="310" stroke="#D3D1C7" stroke-width="2"/>
+      <g id="lunge-side-g"></g>
+    </svg>
+  </div>
+  <div style="background:#F1EFE8;border-radius:12px;padding:8px;">
+    <div style="font-size:13px;color:#5F5E5A;margin:0 0 4px;">Front view</div>
+    <svg id="lunge-front" viewBox="0 0 320 330" width="100%" role="img" aria-label="Front view of a forward lunge">
+      <rect x="0" y="270" width="320" height="40" fill="#D3D1C7" opacity="0.3"/>
+      <line x1="0" y1="310" x2="320" y2="310" stroke="#D3D1C7" stroke-width="2"/>
+      <g id="lunge-front-g"></g>
+    </svg>
+  </div>
+</div>
+<p id="lunge-phase" style="font-size:14px;margin:12px 0;">Standing tall: feet hip-width apart, torso upright, core braced</p>
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;">
+  <div style="background:#F1EFE8;border-radius:8px;padding:10px 12px;"><div style="font-size:13px;color:#5F5E5A;">Front knee flexion</div><div id="lunge-fk" style="font-size:20px;font-weight:500;">0°</div></div>
+  <div style="background:#F1EFE8;border-radius:8px;padding:10px 12px;"><div style="font-size:13px;color:#5F5E5A;">Back knee flexion</div><div id="lunge-bk" style="font-size:20px;font-weight:500;">0°</div></div>
+  <div style="background:#F1EFE8;border-radius:8px;padding:10px 12px;"><div style="font-size:13px;color:#5F5E5A;">Front hip flexion</div><div id="lunge-fh" style="font-size:20px;font-weight:500;">0°</div></div>
+</div>
+<script>(()=>{
+const root=document.getElementById('ex-lunge');
+const $=s=>root.querySelector(s);
+const sideG=$('#lunge-side-g'),frontG=$('#lunge-front-g'),phaseEl=$('#lunge-phase');
+const btn=$('#lunge-play'),spd=$('#lunge-speed'),chk=$('#lunge-mistake');
+const fkEl=$('#lunge-fk'),bkEl=$('#lunge-bk'),fhEl=$('#lunge-fh');
+const INK='#2C2C2A',TEAL='#1D9E75',RED='#E24B4A';
+const D2R=Math.PI/180,L=70,TOR=80,BACKX=110,CYCLE=5;
+const SEG=[[0,0.5,'stand'],[0.5,1.4,'step'],[1.4,2.3,'lower'],[2.3,2.7,'hold'],[2.7,3.6,'rise'],[3.6,4.5,'back'],[4.5,5,'stand']];
+const TEXT={stand:'Standing tall: feet hip-width apart, torso upright, core braced',
+ step:'Step forward: long stride, land heel first, feet stay hip-width apart',
+ lower:'Lowering: drop straight down, front knee stays stacked over the ankle',
+ hold:'Bottom: both knees about 90°, back knee hovers just above the floor',
+ rise:'Rising: push through the front heel, torso stays upright',
+ back:'Step back: drive off the front foot and return to standing'};
+const CFG={
+ good:{k0:[110,160],k1:[195,195],k2:[200,230],step:160,lean1:0,lean2:2,heel:0,phi1:30,phi2:45},
+ bad:{k0:[110,160],k1:[160,188],k2:[165,222],step:95,lean1:12,lean2:28,heel:16,phi1:25,phi2:40}};
+const clamp01=t=>Math.max(0,Math.min(1,t));
+const ease=t=>(1-Math.cos(Math.PI*clamp01(t)))/2;
+const rot=(v,a)=>{const c=Math.cos(a*D2R),s=Math.sin(a*D2R);return[v[0]*c-v[1]*s,v[0]*s+v[1]*c];};
+const add=(a,b)=>[a[0]+b[0],a[1]+b[1]];
+const f1=n=>n.toFixed(1);
+function state(c){
+  for(const [a,b,n] of SEG){ if(c>=a&&c<b){const t=(c-a)/(b-a);
+    if(n==='step')return{s:ease(t),dep:0,n};
+    if(n==='lower')return{s:1,dep:ease(t),n};
+    if(n==='hold')return{s:1,dep:1,n};
+    if(n==='rise')return{s:1,dep:1-ease(t),n};
+    if(n==='back')return{s:1-ease(t),dep:0,n};
+    return{s:0,dep:0,n};}}
+  return{s:0,dep:0,n:'stand'};
+}
+function foot(a0,psi){const toe=[a0[0]+24,a0[1]+9];return{toe,ankle:add(toe,rot([-24,-9],psi)),heel:add(toe,rot([-30,0],psi))};}
+function ik(h,a){
+  const dx=a[0]-h[0],dy=a[1]-h[1],D=Math.hypot(dx,dy)||1e-6,d=Math.min(D,2*L-0.01);
+  const ux=dx/D,uy=dy/D,m=d/2,hh=Math.sqrt(L*L-m*m);
+  return[h[0]+ux*m+uy*hh,h[1]+uy*m-ux*hh];
+}
+function pose(cfg,s,dep){
+  const hip=[cfg.k0[0]+(cfg.k1[0]-cfg.k0[0])*s+(cfg.k2[0]-cfg.k1[0])*dep,cfg.k0[1]+(cfg.k1[1]-cfg.k0[1])*s+(cfg.k2[1]-cfg.k1[1])*dep];
+  const ff=foot([BACKX+cfg.step*s,300-22*Math.sin(Math.PI*s)],cfg.heel*dep);
+  const bf=foot([BACKX,300],cfg.phi1*s+(cfg.phi2-cfg.phi1)*dep);
+  const lean=(cfg.lean1*s+(cfg.lean2-cfg.lean1)*dep)*D2R;
+  const up=[Math.sin(lean),-Math.cos(lean)];
+  const sh=[hip[0]+up[0]*TOR,hip[1]+up[1]*TOR];
+  const head=[hip[0]+up[0]*(TOR+19),hip[1]+up[1]*(TOR+19)];
+  const arm=(a1,a2)=>{const e=[sh[0]+48*Math.sin(lean+a1*D2R),sh[1]+48*Math.cos(lean+a1*D2R)];return[e,[e[0]+44*Math.sin(lean+a2*D2R),e[1]+44*Math.cos(lean+a2*D2R)]];};
+  return{hip,sh,head,ff,bf,fk:ik(hip,ff.ankle),bk:ik(hip,bf.ankle),na:arm(8,24),fa:arm(-6,8),lean};
+}
+function ang(a,o,b){const v1=[a[0]-o[0],a[1]-o[1]],v2=[b[0]-o[0],b[1]-o[1]];
+  const c=(v1[0]*v2[0]+v1[1]*v2[1])/(Math.hypot(...v1)*Math.hypot(...v2));return Math.acos(Math.max(-1,Math.min(1,c)))/D2R;}
+const flex=(a,o,b)=>180-ang(a,o,b);
+function ln(a,b,col,w,extra){return`<line x1="${f1(a[0])}" y1="${f1(a[1])}" x2="${f1(b[0])}" y2="${f1(b[1])}" stroke="${col}" stroke-width="${w}" stroke-linecap="round" ${extra||''}/>`;}
+function dot(p,r,col,ghost){return ghost?`<circle cx="${f1(p[0])}" cy="${f1(p[1])}" r="${r}" fill="none" stroke="${col}" stroke-width="1.5" stroke-dasharray="3 3"/>`:`<circle cx="${f1(p[0])}" cy="${f1(p[1])}" r="${r}" fill="${col}"/>`;}
+function poly(pts,col,ghost){const d=pts.map(p=>f1(p[0])+','+f1(p[1])).join(' ');return ghost?`<polygon points="${d}" fill="none" stroke="${col}" stroke-width="1.5" stroke-dasharray="3 3"/>`:`<polygon points="${d}" fill="${col}" stroke="${col}" stroke-width="2" stroke-linejoin="round"/>`;}
+function txt(x,y,s,col,anchor){return`<text x="${f1(x)}" y="${f1(y)}" font-size="11" fill="${col}" text-anchor="${anchor||'middle'}">${s}</text>`;}
+function figSide(P,ghost){
+  const col=ghost?RED:INK,ex=ghost?'stroke-dasharray="6 5"':'',fo=ghost?'':'opacity="0.45"';
+  let o='';
+  o+=`<g ${fo}>`+ln(P.hip,P.bk,col,6,ex)+ln(P.bk,P.bf.ankle,col,6,ex)+poly([P.bf.ankle,P.bf.heel,P.bf.toe],col,ghost)+ln(P.sh,P.fa[0],col,4,ex)+ln(P.fa[0],P.fa[1],col,4,ex)+(ghost?'':dot(P.bk,3.5,col))+'</g>';
+  o+=ln(P.hip,P.sh,col,6,ex);
+  o+=ln(P.hip,P.fk,col,6,ex)+ln(P.fk,P.ff.ankle,col,6,ex)+poly([P.ff.ankle,P.ff.heel,P.ff.toe],col,ghost);
+  o+=ln(P.sh,P.na[0],col,4,ex)+ln(P.na[0],P.na[1],col,4,ex);
+  if(!ghost)o+=dot(P.hip,4,col)+dot(P.fk,4,col)+dot(P.sh,3.5,col)+dot(P.na[0],3,col)+dot(P.ff.ankle,3,col);
+  o+=dot(P.head,11,col,ghost);
+  return o;
+}
+function rightMark(j,a,b,size){const u=[a[0]-j[0],a[1]-j[1]],w=[b[0]-j[0],b[1]-j[1]],lu=Math.hypot(...u),lw=Math.hypot(...w);
+  const p1=[j[0]+u[0]/lu*size,j[1]+u[1]/lu*size],p3=[j[0]+w[0]/lw*size,j[1]+w[1]/lw*size],p2=[p1[0]+p3[0]-j[0],p1[1]+p3[1]-j[1]];
+  return`<polyline points="${f1(p1[0])},${f1(p1[1])} ${f1(p2[0])},${f1(p2[1])} ${f1(p3[0])},${f1(p3[1])}" fill="none" stroke="${TEAL}" stroke-width="1.5"/>`;}
+function guidesSide(P,st){
+  let o='';
+  const headTop=P.head[1]-11;
+  o+=ln([P.hip[0],P.hip[1]],[P.hip[0],headTop-4],TEAL,1.5,'stroke-dasharray="4 4" opacity="0.8"');
+  o+=txt(P.hip[0],headTop-10,'torso upright',TEAL);
+  if(st.s>0.95){const ax=P.ff.ankle[0],op=Math.min(1,(st.s-0.95)/0.05);
+    o+=`<g opacity="${op.toFixed(2)}">`+ln([ax,214],[ax,309],TEAL,1.5,'stroke-dasharray="4 4"')+txt(Math.min(314,ax+40),206,'knee over ankle',TEAL,'end')+'</g>';}
+  if(st.dep>0.6){const op=((st.dep-0.6)/0.4).toFixed(2);
+    o+=`<g opacity="${op}">`+rightMark(P.fk,P.hip,P.ff.ankle,10)+txt(P.fk[0]+10,P.fk[1]-6,'90°',TEAL,'start')
+      +rightMark(P.bk,P.hip,P.bf.ankle,10)+txt(P.bk[0]+14,P.bk[1]-10,'90°',TEAL,'start')
+      +ln([P.bk[0]-10,306],[P.bk[0]+10,306],TEAL,1.5)+txt(P.bk[0]-14,324,'back knee hovers',TEAL,'end')+'</g>';}
+  if(st.n==='rise'){const hx=P.ff.heel[0]-8;
+    o+=ln([hx,298],[hx,264],TEAL,2,'marker-end="url(#lunge-ah)"')+txt(314,324,'push through heel',TEAL,'end');}
+  return o;
+}
+const Y=p=>0.9*(p[1]-300)+282+0.18*(p[0]-190);
+function frontPts(P,dep,ghost){
+  const v=ghost?16*dep:0,tilt=ghost?5*dep:0,hy=Y(P.hip);
+  return{hipF:[142,hy-tilt],hipB:[178,hy+tilt],pel:[160,hy],kF:[142+v,Y(P.fk)],aF:[142,Y(P.ff.ankle)],tF:Y(P.ff.toe),
+    kB:[178,Y(P.bk)],aB:[178,Y(P.bf.ankle)],tB:Y(P.bf.toe),neck:[160,Y(P.sh)],head:[160,Y(P.head)],
+    shL:[135,Y(P.sh)],shR:[185,Y(P.sh)],eL:[131,Y(P.na[0])],wL:[129,Y(P.na[1])],eR:[189,Y(P.fa[0])],wR:[191,Y(P.fa[1])]};
+}
+function figFront(F,ghost){
+  const col=ghost?RED:INK,ex=ghost?'stroke-dasharray="6 5"':'';
+  let o='';
+  o+=ln(F.hipB,F.kB,col,6,ex)+ln(F.kB,F.aB,col,6,ex)+poly([F.aB,[F.aB[0]-7,F.tB],[F.aB[0]+7,F.tB]],col,ghost);
+  o+=ln(F.hipF,F.kF,col,6,ex)+ln(F.kF,F.aF,col,6,ex)+poly([F.aF,[F.aF[0]-8,F.tF],[F.aF[0]+8,F.tF]],col,ghost);
+  o+=ln(F.hipF,F.hipB,col,6,ex)+ln(F.pel,F.neck,col,6,ex)+ln(F.shL,F.shR,col,6,ex);
+  o+=ln(F.shL,F.eL,col,4,ex)+ln(F.eL,F.wL,col,4,ex)+ln(F.shR,F.eR,col,4,ex)+ln(F.eR,F.wR,col,4,ex);
+  if(!ghost)o+=dot(F.kF,4,col)+dot(F.kB,4,col)+dot(F.hipF,3.5,col)+dot(F.hipB,3.5,col);
+  o+=dot(F.head,11,col,ghost);
+  return o;
+}
+function guidesFront(F){
+  let o='';
+  o+=ln([142,F.hipF[1]-8],[142,309],TEAL,1.5,'stroke-dasharray="4 4" opacity="0.8"')+txt(142,324,'knee over 2nd toe',TEAL);
+  o+=ln([118,F.pel[1]],[202,F.pel[1]],TEAL,1.5,'stroke-dasharray="4 4" opacity="0.8"')+txt(206,F.pel[1]+4,'hips level',TEAL,'start');
+  return o;
+}
+let p=0,running=true,last=null,lastName='';
+function render(){
+  const c=p%CYCLE,st=state(c),P=pose(CFG.good,st.s,st.dep),F=frontPts(P,st.dep,false);
+  let s='',f='';
+  if(chk.checked){const G=pose(CFG.bad,st.s,st.dep),GF=frontPts(G,st.dep,true);
+    s+=figSide(G,true)+txt(8,20,'mistake: short step, knee past toes, torso tips',RED,'start');
+    f+=figFront(GF,true)+txt(8,20,'mistake: knee caves in, hip drops',RED,'start');}
+  s+=guidesSide(P,st)+figSide(P,false);
+  f+=guidesFront(F)+figFront(F,false);
+  sideG.innerHTML=s;frontG.innerHTML=f;
+  if(st.n!==lastName){phaseEl.textContent=TEXT[st.n];lastName=st.n;}
+  const down=[P.hip[0]-(P.sh[0]-P.hip[0]),P.hip[1]-(P.sh[1]-P.hip[1])];
+  fkEl.textContent=Math.round(flex(P.hip,P.fk,P.ff.ankle))+'°';
+  bkEl.textContent=Math.round(flex(P.hip,P.bk,P.bf.ankle))+'°';
+  fhEl.textContent=Math.round(ang(P.fk,P.hip,down))+'°';
+}
+function loop(t){
+  if(last===null)last=t;
+  const dt=Math.min(0.1,(t-last)/1000);last=t;
+  if(running){p+=dt*parseFloat(spd.value);render();}
+  requestAnimationFrame(loop);
+}
+btn.addEventListener('click',()=>{running=!running;btn.textContent=running?'Pause':'Play';});
+chk.addEventListener('change',render);
+render();requestAnimationFrame(loop);
+})();</script>
+</section>
+<details style="margin:12px 0 0;font-size:14px;"><summary style="cursor:pointer;color:#5F5E5A;">Cues and common mistakes</summary><p style="margin:8px 0 4px;font-weight:500;color:#0F6E56;">Cues</p><ul style="margin:0;"><li>Torso upright</li><li>Lower straight down until both knees are about 90 degrees</li><li>Front knee stacked over the ankle (teal vertical guide)</li><li>Back knee hovers just above the floor, front heel down</li><li>Front knee tracks over the second toe, hips level (front view)</li></ul><p style="margin:8px 0 4px;font-weight:500;color:#A32D2D;">Common mistakes</p><ul style="margin:0;"><li>See the in-page ghost: front knee drifting / collapsing out of line</li></ul></details><p style="font-size:13px;margin:8px 0 0;"><a href="lunge.html">Open on its own page</a></p></div>
+<div style="padding:2rem 0;border-top:0.5px solid #D3D1C7;"><section class="ex" id="ex-sidesquat">
+<h2 style="font-size:18px;font-weight:500;margin:0 0 4px;">Side squat (lateral lunge)</h2>
+<p style="font-size:14px;color:#5F5E5A;margin:0 0 12px;">Shift to one side and sit the hips back over that foot, knee tracking over the toes, other leg straight with its foot flat, chest up.</p>
+<div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:0 0 12px;">
+  <button id="sidesquat-play" type="button">Pause</button>
+  <label style="display:flex;gap:6px;align-items:center;font-size:13px;color:#5F5E5A;">Speed <input id="sidesquat-speed" type="range" min="0.2" max="1.5" step="0.1" value="0.6"></label>
+  <label style="display:flex;gap:6px;align-items:center;font-size:13px;color:#5F5E5A;"><input id="sidesquat-mistake" type="checkbox"> Show common mistake</label>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;">
+  <div style="background:#F1EFE8;border-radius:12px;padding:8px;">
+    <div style="font-size:13px;color:#5F5E5A;margin:0 0 4px;">Front view</div>
+    <svg id="sidesquat-front" viewBox="0 0 320 330" width="100%" role="img" aria-label="Front view of a side squat">
+      <defs>
+        <marker id="sidesquat-ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1D9E75"/></marker>
+      </defs>
+      <line x1="10" y1="310" x2="310" y2="310" stroke="#D3D1C7" stroke-width="2"/>
+      <g id="sidesquat-front-g"></g>
+    </svg>
+  </div>
+  <div style="background:#F1EFE8;border-radius:12px;padding:8px;">
+    <div style="font-size:13px;color:#5F5E5A;margin:0 0 4px;">Side view (working leg)</div>
+    <svg id="sidesquat-side" viewBox="0 0 320 330" width="100%" role="img" aria-label="Side view of the working leg in a side squat">
+      <defs>
+        <marker id="sidesquat-ah2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1D9E75"/></marker>
+      </defs>
+      <line x1="10" y1="310" x2="310" y2="310" stroke="#D3D1C7" stroke-width="2"/>
+      <g id="sidesquat-side-g"></g>
+    </svg>
+  </div>
+</div>
+<p id="sidesquat-phase" style="font-size:14px;margin:12px 0;">Lowering</p>
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;">
+  <div style="background:#F1EFE8;border-radius:8px;padding:10px 12px;"><div style="font-size:13px;color:#5F5E5A;">Working knee flexion</div><div id="sidesquat-r1" style="font-size:20px;font-weight:500;">0°</div></div>
+  <div style="background:#F1EFE8;border-radius:8px;padding:10px 12px;"><div style="font-size:13px;color:#5F5E5A;">Working hip flexion</div><div id="sidesquat-r2" style="font-size:20px;font-weight:500;">0°</div></div>
+  <div style="background:#F1EFE8;border-radius:8px;padding:10px 12px;"><div style="font-size:13px;color:#5F5E5A;">Straight-leg knee angle</div><div id="sidesquat-r3" style="font-size:20px;font-weight:500;">180°</div></div>
+</div>
+<script>(()=>{
+  const root=document.getElementById('ex-sidesquat');
+  const $=s=>root.querySelector(s);
+  const gF=$('#sidesquat-front-g'), gS=$('#sidesquat-side-g');
+  const btn=$('#sidesquat-play'), spd=$('#sidesquat-speed'), chk=$('#sidesquat-mistake');
+  const phaseEl=$('#sidesquat-phase'), r1=$('#sidesquat-r1'), r2=$('#sidesquat-r2'), r3=$('#sidesquat-r3');
+  const INK='#2C2C2A', TEAL='#1D9E75', RED='#E24B4A', MUTED='#888780';
+  const TH=75, SH=75, HW=14, ANK=75, TR=95, D2R=Math.PI/180;
+  const add=(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]];
+  const sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]];
+  const mul=(a,k)=>[a[0]*k,a[1]*k,a[2]*k];
+  const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+  const len=a=>Math.sqrt(dot(a,a));
+  const nrm=a=>{const l=len(a)||1;return mul(a,1/l);};
+  const ang=(a,b)=>Math.acos(Math.max(-1,Math.min(1,dot(a,b)/((len(a)*len(b))||1))))/D2R;
+  const ease=f=>(1-Math.cos(Math.PI*f))/2;
+
+  // 3D model: x lateral (viewer's right), y up, z forward (toward viewer in front view)
+  function pose(s,side,bad){
+    const px=side*55*s, pz=-(bad?18:40)*s;
+    const At=[-side*ANK,0,0], Aw=[side*ANK,0,0];
+    const dx=At[0]-(px-side*HW), dz=-pz;
+    const py=Math.sqrt(Math.max(1,(TH+SH)*(TH+SH)-dx*dx-dz*dz));
+    const P=[px,py,pz], Hw=[px+side*HW,py,pz], Ht=[px-side*HW,py,pz];
+    // working leg 2-link IK, knee bends toward the toe direction
+    let v=sub(Aw,Hw), d=Math.min(len(v),TH+SH-0.01); const u=nrm(v);
+    const th=(bad?-32:10)*D2R; const f=[side*Math.sin(th),0,Math.cos(th)];
+    const perp=nrm(sub(f,mul(u,dot(f,u))));
+    const h=Math.sqrt(Math.max(0,TH*TH-(d/2)*(d/2)));
+    const Kw=add(add(Hw,mul(u,d/2)),mul(perp,h));
+    const Kt=mul(add(Ht,At),0.5);
+    const lean=(10+(bad?58:25)*s)*D2R; const t=[0,Math.cos(lean),Math.sin(lean)];
+    const N=add(P,mul(t,TR)), Hd=add(P,mul(t,TR+21));
+    const a=(20+60*s)*D2R, a2=a+25*D2R;
+    const arm=sx=>{const S=add(N,[sx,-4,0]); const inw=-Math.sign(sx);
+      const E=add(S,mul(nrm([inw*0.2,-Math.cos(a),Math.sin(a)]),40));
+      const W=add(E,mul(nrm([inw*0.3,-Math.cos(a2),Math.sin(a2)]),38)); return [S,E,W];};
+    return {P,Hw,Ht,Kw,Kt,Aw,At,N,Hd,t,armL:arm(-20),armR:arm(20),
+      kneeFlex:180-ang(sub(Hw,Kw),sub(Aw,Kw)),
+      hipFlex:180-ang(t,[0,Kw[1]-Hw[1],Kw[2]-Hw[2]]), // sagittal-plane hip flexion
+      trailKnee:ang(sub(Ht,Kt),sub(At,Kt))};
+  }
+  const F=p=>[160+p[0],300-p[1]];
+  const S=p=>[140+p[2],300-p[1]];
+  const r=n=>n.toFixed(1);
+  const ln=(a,b,c,w,ex)=>`<line x1="${r(a[0])}" y1="${r(a[1])}" x2="${r(b[0])}" y2="${r(b[1])}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" ${ex||''}/>`;
+  const dotc=(a,rad,c)=>`<circle cx="${r(a[0])}" cy="${r(a[1])}" r="${rad}" fill="${c}"/>`;
+  const txt=(x,y,s,c,anc)=>`<text x="${r(x)}" y="${r(y)}" font-size="11" fill="${c}" text-anchor="${anc||'middle'}">${s}</text>`;
+  const poly=(pts,c,ex)=>`<polygon points="${pts.map(q=>r(q[0])+','+r(q[1])).join(' ')}" fill="${c}" ${ex||''}/>`;
+
+  function figure(o,V,front,ghost){
+    let out='';
+    const c=ghost?RED:INK;
+    const gx=ghost?'stroke-dasharray="6 5" opacity="0.85"':'';
+    const lw=ghost?3:6, aw=ghost?3:4;
+    const far=(!front&&!ghost)?'opacity="0.35"':'';
+    // trailing leg (far side in side view)
+    out+=ln(V(o.Ht),V(o.Kt),c,lw,ghost?gx:far)+ln(V(o.Kt),V(o.At),c,lw,ghost?gx:far);
+    if(!ghost){
+      const a=V(o.At);
+      out+=front?poly([[a[0]-7,308],[a[0]+7,308],[a[0],299]],INK,far):poly([[a[0]-7,308],[a[0]+24,308],[a[0],299]],INK,far);
+      out+=dotc(V(o.Kt),3.5,'#F1EFE8')+`<circle cx="${r(V(o.Kt)[0])}" cy="${r(V(o.Kt)[1])}" r="3.5" fill="none" stroke="${INK}" stroke-width="1.5" ${far}/>`;
+    }
+    if(front) out+=ln(V(o.Ht),V(o.Hw),c,lw,gx);
+    // trunk + head
+    out+=ln(V(o.P),V(o.N),c,lw,gx);
+    if(ghost){const h=V(o.Hd); out+=`<circle cx="${r(h[0])}" cy="${r(h[1])}" r="11" fill="none" stroke="${RED}" stroke-width="2" stroke-dasharray="4 3"/>`;}
+    else out+=dotc(V(o.Hd),11,INK);
+    // arms
+    if(!ghost){
+      if(front) out+=ln(V(o.armL[0]),V(o.armR[0]),INK,4);
+      [o.armL,o.armR].forEach((A,i)=>{const fx=(!front&&i===0)?'opacity="0.35"':'';
+        out+=ln(V(A[0]),V(A[1]),INK,aw,fx)+ln(V(A[1]),V(A[2]),INK,aw,fx);});
+    }
+    // working leg (near side)
+    out+=ln(V(o.Hw),V(o.Kw),c,lw,gx)+ln(V(o.Kw),V(o.Aw),c,lw,gx);
+    if(!ghost){
+      const a=V(o.Aw);
+      out+=front?poly([[a[0]-7,308],[a[0]+7,308],[a[0],299]],INK):poly([[a[0]-7,308],[a[0]+24,308],[a[0],299]],INK);
+      [o.Hw,o.Kw,o.Aw,o.P,o.N].forEach(j=>{out+=dotc(V(j),3.5,'#F1EFE8')+`<circle cx="${r(V(j)[0])}" cy="${r(V(j)[1])}" r="3.5" fill="none" stroke="${INK}" stroke-width="1.5"/>`;});
+    }
+    return out;
+  }
+
+  let p=0, playing=true, last=null;
+  function render(){
+    const seg=Math.floor(p)%4, f=p-Math.floor(p);
+    const side=seg<2?-1:1, down=(seg%2===0);
+    const s=down?ease(f):1-ease(f);
+    const o=pose(s,side,false), bad=chk.checked?pose(s,side,true):null;
+    const who=side<0?'right':'left', other=side<0?'left':'right';
+    // ---- front view ----
+    let fr='';
+    const aw=F(o.Aw), kw=F(o.Kw), at=F(o.At), pc=F(o.P);
+    fr+=ln([aw[0],302],[aw[0],kw[1]-14],TEAL,1.5,'stroke-dasharray="4 4"');
+    fr+=txt(aw[0],325,'knee over toes',TEAL);
+    fr+=ln([at[0],306],[at[0]+14,306],TEAL,2);
+    fr+=txt(at[0],325,'straight leg, foot flat',TEAL);
+    if(s>0.12){
+      fr+=`<line x1="160" y1="24" x2="${r(pc[0])}" y2="24" stroke="${TEAL}" stroke-width="2" marker-end="url(#sidesquat-ah)" opacity="${Math.min(1,s*1.5).toFixed(2)}"/>`;
+      fr+=txt(160,16,'shift hips to the '+who,TEAL);
+    }
+    if(bad){fr+=figure(bad,F,true,true); fr+=txt(side<0?310:10,44,'knee caves in',RED,side<0?'end':'start');}
+    fr+=figure(o,F,true,false);
+    gF.innerHTML=fr;
+    // ---- side view ----
+    let sd='';
+    const toeX=140+22;
+    sd+=ln([toeX,302],[toeX,S(o.Kw)[1]-14],TEAL,1.5,'stroke-dasharray="4 4"');
+    sd+=txt(toeX,325,'knee ≈ over toes',TEAL);
+    const ps=S(o.P), ns=S(o.N);
+    // back line parallel to the trunk, offset behind it
+    const tx=ns[0]-ps[0], ty=ns[1]-ps[1], tl=Math.hypot(tx,ty)||1, off=12;
+    const bx=ty/tl*off, by=-tx/tl*off; // perpendicular pointing behind the back
+    sd+=ln([ps[0]+bx,ps[1]+by],[ns[0]+bx,ns[1]+by],TEAL,2,'opacity="0.8"');
+    sd+=txt(ns[0]+bx-6,ns[1]+by-6,'chest up, spine neutral',TEAL,'end');
+    if(s>0.25){
+      sd+=`<line x1="${r(ps[0]-6)}" y1="${r(ps[1]+14)}" x2="${r(ps[0]-34)}" y2="${r(ps[1]+14)}" stroke="${TEAL}" stroke-width="2" marker-end="url(#sidesquat-ah2)" opacity="${Math.min(1,s).toFixed(2)}"/>`;
+      sd+=txt(ps[0]-4,ps[1]+30,'hips back',TEAL,'end');
+    }
+    if(bad){sd+=figure(bad,S,false,true); sd+=txt(310,44,'chest collapses',RED,'end');}
+    sd+=figure(o,S,false,false);
+    gS.innerHTML=sd;
+    phaseEl.textContent=down
+      ? `Lowering to the ${who}: hips sit back and down over the ${who} foot, ${other} leg stays straight`
+      : `Pushing back to center: drive through the ${who} foot, chest up, then switch sides`;
+    r1.textContent=Math.round(o.kneeFlex)+'°';
+    r2.textContent=Math.round(o.hipFlex)+'°';
+    r3.textContent=Math.round(o.trailKnee)+'°';
+  }
+  function tick(ts){
+    if(last===null) last=ts;
+    const dt=Math.min(0.1,(ts-last)/1000); last=ts;
+    if(playing){p+=dt*parseFloat(spd.value); if(p>=4) p-=4; render();}
+    requestAnimationFrame(tick);
+  }
+  btn.addEventListener('click',()=>{playing=!playing; btn.textContent=playing?'Pause':'Play';});
+  chk.addEventListener('change',render);
+  render();
+  requestAnimationFrame(tick);
+})();</script>
+</section>
+<details style="margin:12px 0 0;font-size:14px;"><summary style="cursor:pointer;color:#5F5E5A;">Cues and common mistakes</summary><p style="margin:8px 0 4px;font-weight:500;color:#0F6E56;">Cues</p><ul style="margin:0;"><li>Wide stance; shift weight to one side</li><li>Sit the hips back and down over the working leg</li><li>Working knee tracks over the toes</li><li>Other leg straight, foot flat</li><li>Chest up, spine neutral; alternate sides through center</li></ul><p style="margin:8px 0 4px;font-weight:500;color:#A32D2D;">Common mistakes</p><ul style="margin:0;"><li>Working knee caves in</li><li>Chest collapses forward</li></ul></details><p style="font-size:13px;margin:8px 0 0;"><a href="sidesquat.html">Open on its own page</a></p></div>
+<div style="padding:2rem 0;border-top:0.5px solid #D3D1C7;"><section class="ex" id="ex-press">
+  <h2 style="font-size:18px;font-weight:500;margin:0 0 4px;">Standing overhead press</h2>
+  <p style="font-size:14px;color:#5F5E5A;margin:0 0 12px;">Brace glutes and core, keep ribs down, and press straight up until the weight sits over mid-foot with arms by the ears.</p>
+  <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:0 0 12px;">
+    <button id="press-play" type="button">Pause</button>
+    <label style="display:flex;gap:8px;align-items:center;font-size:13px;color:#5F5E5A;">Speed
+      <input id="press-speed" type="range" min="0.2" max="1.5" step="0.1" value="0.6">
+    </label>
+    <label style="display:flex;gap:6px;align-items:center;font-size:13px;color:#5F5E5A;">
+      <input id="press-mistake" type="checkbox"> Show common mistake
+    </label>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;">
+    <div style="background:#F1EFE8;border-radius:12px;padding:8px;">
+      <div style="font-size:13px;color:#5F5E5A;margin:0 0 4px;">Front view</div>
+      <svg id="press-front" viewBox="0 0 320 330" width="100%" role="img" aria-label="Front view of the overhead press"></svg>
+    </div>
+    <div style="background:#F1EFE8;border-radius:12px;padding:8px;">
+      <div style="font-size:13px;color:#5F5E5A;margin:0 0 4px;">Side view</div>
+      <svg id="press-side" viewBox="0 0 320 330" width="100%" role="img" aria-label="Side view of the overhead press"></svg>
+    </div>
+  </div>
+  <p id="press-phase" style="font-size:14px;margin:12px 0;">Set: weight at shoulder height, wrists stacked over elbows</p>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;">
+    <div style="background:#F1EFE8;border-radius:8px;padding:10px 12px;">
+      <div style="font-size:13px;color:#5F5E5A;">Elbow flexion</div>
+      <div id="press-elbow" style="font-size:20px;font-weight:500;">0°</div>
+    </div>
+    <div style="background:#F1EFE8;border-radius:8px;padding:10px 12px;">
+      <div style="font-size:13px;color:#5F5E5A;">Shoulder flexion/abduction</div>
+      <div id="press-shoulder" style="font-size:20px;font-weight:500;">0°</div>
+    </div>
+    <div style="background:#F1EFE8;border-radius:8px;padding:10px 12px;">
+      <div style="font-size:13px;color:#5F5E5A;">Trunk lean</div>
+      <div id="press-trunk" style="font-size:20px;font-weight:500;">0°</div>
+    </div>
+  </div>
+<script>(()=>{
+  const root=document.getElementById('ex-press');
+  if(!root) return;
+  const $=s=>root.querySelector(s);
+  const svgF=$('#press-front'), svgS=$('#press-side');
+  const btn=$('#press-play'), speedEl=$('#press-speed'), mistakeEl=$('#press-mistake');
+  const phaseEl=$('#press-phase'), elbowEl=$('#press-elbow'), shEl=$('#press-shoulder'), trunkEl=$('#press-trunk');
+
+  const INK='#2C2C2A', GROUND='#D3D1C7', MUTED='#888780', TEAL='#1D9E75', RED='#E24B4A';
+  const GY=310, ANK_Y=300;
+  const SHANK=50, THIGH=52, TRUNK=80, BODY=SHANK+THIGH+TRUNK, UA=36, FA=34;
+  const D2R=Math.PI/180;
+
+  const ease=t=>(1-Math.cos(Math.PI*Math.max(0,Math.min(1,t))))/2;
+  const sstep=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t);};
+  const f1=v=>Math.round(v*10)/10;
+
+  // phase p in [0,1): hold, press, lockout, lower, hold
+  function phaseInfo(p){
+    if(p<0.08) return {e:0,name:'Set: weight at shoulder height, wrists stacked over elbows, glutes and core braced'};
+    if(p<0.45) return {e:ease((p-0.08)/0.37),name:'Pressing: shoulders flex and abduct, elbows extend, weight travels straight up'};
+    if(p<0.55) return {e:1,name:'Lockout: elbows straight, arms by the ears, weight over mid-foot'};
+    if(p<0.92) return {e:1-ease((p-0.55)/0.37),name:'Lowering: control the weight back to shoulder height, ribs stay down'};
+    return {e:0,name:'Set: weight at shoulder height, wrists stacked over elbows, glutes and core braced'};
+  }
+
+  // Arm in body frame relative to the shoulder: f forward, u up, l lateral (outward).
+  // Forearm stays vertical (wrist stacked over elbow) in both views.
+  function arm(e){
+    const f=8-7*e;                 // elbow forward of shoulder
+    const wuV=16+53*e;             // wrist height if forearm vertical
+    const eu=wuV-FA;               // elbow height above shoulder
+    const l=Math.sqrt(Math.max(0,UA*UA-f*f-eu*eu));
+    // forearm vertical through the press, aligning with the upper arm at lockout
+    const k=sstep(0.75,1,e);
+    let d=[k*f/UA,(1-k)+k*eu/UA,k*l/UA];
+    const m=Math.hypot(d[0],d[1],d[2]); d=d.map(v=>v/m);
+    const wf=f+FA*d[0], wu=eu+FA*d[1], wl=l+FA*d[2];
+    const cosE=(f*d[0]+eu*d[1]+l*d[2])/UA;
+    const elbowFlex=Math.acos(Math.max(-1,Math.min(1,cosE)))/D2R;       // 0 = locked out
+    const shoulderElev=Math.acos(Math.max(-1,Math.min(1,-eu/UA)))/D2R;  // upper arm vs. hanging position
+    return {f,eu,l,wf,wu,wl,elbowFlex,shoulderElev};
+  }
+
+  const NS='http://www.w3.org/2000/svg';
+  function el(tag,attrs,parent,text){
+    const n=document.createElementNS(NS,tag);
+    for(const k in attrs) n.setAttribute(k,attrs[k]);
+    if(text!=null) n.textContent=text;
+    parent.appendChild(n); return n;
+  }
+  const line=(g,a,b,c,w,extra)=>el('line',Object.assign({x1:f1(a[0]),y1:f1(a[1]),x2:f1(b[0]),y2:f1(b[1]),stroke:c,'stroke-width':w,'stroke-linecap':'round'},extra||{}),g);
+  const dot=(g,p,r,c,extra)=>el('circle',Object.assign({cx:f1(p[0]),cy:f1(p[1]),r:r,fill:c},extra||{}),g);
+  const label=(g,x,y,t,c,anchor)=>el('text',{x:x,y:y,fill:c,'font-size':11,'font-weight':400,'text-anchor':anchor||'start'},g,t);
+
+  // ---------- Side view (facing right) ----------
+  const AX=150, MX=156; // ankle x, mid-foot x
+  function sideGeom(e){
+    const A=arm(e);
+    const rel=(MX-8+6*e)-AX;                 // shoulder x relative to ankle
+    const phi=Math.asin(rel/BODY);           // whole-body lean from ankle (tiny)
+    const s=Math.sin(phi), c=Math.cos(phi);
+    const ank=[AX,ANK_Y];
+    const knee=[AX+SHANK*s,ANK_Y-SHANK*c];
+    const hip=[AX+(SHANK+THIGH)*s,ANK_Y-(SHANK+THIGH)*c];
+    const sh=[AX+BODY*s,ANK_Y-BODY*c];
+    const elb=[sh[0]+A.f,sh[1]-A.eu];
+    const wr=[sh[0]+A.wf,sh[1]-A.wu];
+    // head: slightly back while the weight passes the face, then "through" at lockout
+    const hx=-5*Math.sin(Math.PI*Math.min(1,e/0.75))+2*sstep(0.7,1,e);
+    const neck=[sh[0]+1,sh[1]-12];
+    const head=[sh[0]+3+hx,sh[1]-26];
+    return {A,phi,ank,knee,hip,sh,elb,wr,neck,head};
+  }
+
+  function drawSide(e,showMistake){
+    while(svgS.firstChild) svgS.removeChild(svgS.firstChild);
+    const g=el('g',{},svgS);
+    const G=sideGeom(e);
+    // ground
+    line(g,[20,GY],[300,GY],GROUND,2);
+    // teal: weight path over mid-foot
+    line(g,[MX,GY],[MX,34],TEAL,1.5,{'stroke-dasharray':'4 4'});
+    label(g,MX+8,30,'Weight path over mid-foot',TEAL);
+    dot(g,[MX,GY],3,TEAL);
+    // teal: stacked body line (no arch) ankle-hip-shoulder
+    line(g,[G.ank[0]-16,G.ank[1]],[G.sh[0]-16,G.sh[1]+6],TEAL,1.5,{'stroke-dasharray':'2 4'});
+    label(g,20,176,'Ribs down,',TEAL);
+    label(g,20,190,'no low-back arch',TEAL);
+    label(g,20,214,'Glutes + core',TEAL);
+    label(g,20,228,'braced',TEAL);
+
+    // mistake ghost: low back arches, ribs flare, shoulders fall behind the hips
+    if(showMistake){
+      const gg=el('g',{opacity:0.9},g);
+      const dash={'stroke-dasharray':'5 4'};
+      const hipG=[G.hip[0]+9,G.hip[1]+1];
+      const lean=-16*D2R;
+      const shG=[hipG[0]+TRUNK*Math.sin(lean),hipG[1]-TRUNK*Math.cos(lean)];
+      const kneeG=[G.knee[0]+4,G.knee[1]];
+      line(gg,G.ank,kneeG,RED,4,dash);
+      line(gg,kneeG,hipG,RED,4,dash);
+      const mid=[(hipG[0]+shG[0])/2+12,(hipG[1]+shG[1])/2+6];
+      el('path',{d:`M${f1(hipG[0])} ${f1(hipG[1])} Q${f1(mid[0])} ${f1(mid[1])} ${f1(shG[0])} ${f1(shG[1])}`,fill:'none',stroke:RED,'stroke-width':4,'stroke-linecap':'round','stroke-dasharray':'5 4'},gg);
+      const elbG=[shG[0]+G.A.f,shG[1]-G.A.eu], wrG=[shG[0]+G.A.wf,shG[1]-G.A.wu];
+      line(gg,shG,elbG,RED,3,dash);
+      line(gg,elbG,wrG,RED,3,dash);
+      el('circle',{cx:f1(wrG[0]),cy:f1(wrG[1]-5),r:6,fill:'none',stroke:RED,'stroke-width':2,'stroke-dasharray':'3 3'},gg);
+      el('circle',{cx:f1(shG[0]-2),cy:f1(shG[1]-26),r:11,fill:'none',stroke:RED,'stroke-width':2,'stroke-dasharray':'3 3'},gg);
+      label(gg,206,170,'Ribs flare,',RED);
+      label(gg,206,184,'low back arches',RED);
+    }
+
+    // figure
+    // foot
+    el('polygon',{points:`${AX},${ANK_Y} ${AX-10},${GY-1} ${AX+24},${GY-1}`,fill:INK},g);
+    line(g,G.ank,G.knee,INK,6);
+    line(g,G.knee,G.hip,INK,6);
+    line(g,G.hip,G.sh,INK,6);
+    line(g,G.sh,G.neck,INK,5);
+    dot(g,G.head,11,INK);
+    line(g,G.sh,G.elb,INK,4);
+    line(g,G.elb,G.wr,INK,4);
+    [G.ank,G.knee,G.hip,G.sh,G.elb,G.wr].forEach(p=>dot(g,p,3.5,'#F1EFE8',{stroke:INK,'stroke-width':2}));
+    // dumbbell (end-on, held in the hand)
+    dot(g,[G.wr[0],G.wr[1]-5],6.5,INK);
+    dot(g,[G.wr[0],G.wr[1]-5],2.5,'#F1EFE8');
+
+    // teal: wrist stacked over elbow cue (low/mid range)
+    if(e<0.85){
+      label(g,G.elb[0]+12,G.elb[1]+4,'Wrist over elbow',TEAL);
+    } else {
+      label(g,20,64,'Elbows locked,',TEAL);
+      label(g,20,78,'arms by the ears',TEAL);
+    }
+    return G;
+  }
+
+  // ---------- Front view ----------
+  const CX=160, SHW=20, HIPW=12, FOOTW=14;
+  function drawFront(e,showMistake,G){
+    while(svgF.firstChild) svgF.removeChild(svgF.firstChild);
+    const g=el('g',{},svgF);
+    const A=G.A;
+    const shY=G.sh[1], hipY=G.hip[1], kneeY=G.knee[1];
+    line(g,[20,GY],[300,GY],GROUND,2);
+    // teal: hip-width stance bracket
+    line(g,[CX-FOOTW,GY+6],[CX+FOOTW,GY+6],TEAL,1.5);
+    line(g,[CX-FOOTW,GY+2],[CX-FOOTW,GY+10],TEAL,1.5);
+    line(g,[CX+FOOTW,GY+2],[CX+FOOTW,GY+10],TEAL,1.5);
+    label(g,CX+FOOTW+8,GY+14,'Feet hip width',TEAL);
+
+    const sides=[-1,1];
+    // teal vertical stack guides through elbow and wrist
+    sides.forEach(sd=>{
+      const x=CX+sd*(SHW+A.wl);
+      line(g,[x,shY-A.eu+14],[x,shY-A.wu-16],TEAL,1.5,{'stroke-dasharray':'4 4'});
+    });
+    label(g,20,30,e<0.85?'Wrists stacked over elbows':'Arms by the ears, elbows locked',TEAL);
+
+    if(showMistake){
+      const gg=el('g',{},g);
+      sides.forEach(sd=>{
+        el('path',{d:`M${CX+sd*8} ${f1(shY+26)} Q${CX+sd*30} ${f1(shY+30)} ${CX+sd*30} ${f1(shY+52)}`,fill:'none',stroke:RED,'stroke-width':2.5,'stroke-dasharray':'5 4','stroke-linecap':'round'},gg);
+      });
+      label(gg,206,shY+64,'Ribs flare up',RED);
+      label(gg,206,shY+78,'(arch: see side)',RED);
+    }
+
+    // legs
+    sides.forEach(sd=>{
+      const ank=[CX+sd*FOOTW,ANK_Y], knee=[CX+sd*13,kneeY], hip=[CX+sd*HIPW,hipY];
+      el('polygon',{points:`${ank[0]},${ank[1]} ${ank[0]-6},${GY-1} ${ank[0]+6},${GY-1}`,fill:INK},g);
+      line(g,ank,knee,INK,6);
+      line(g,knee,hip,INK,6);
+      dot(g,ank,3.5,'#F1EFE8',{stroke:INK,'stroke-width':2});
+      dot(g,knee,3.5,'#F1EFE8',{stroke:INK,'stroke-width':2});
+    });
+    line(g,[CX-HIPW,hipY],[CX+HIPW,hipY],INK,6);
+    line(g,[CX,hipY],[CX,shY],INK,6);
+    line(g,[CX-SHW,shY],[CX+SHW,shY],INK,6);
+    line(g,[CX,shY],[CX,shY-12],INK,5);
+    dot(g,[CX,shY-26],11,INK);
+    // arms + dumbbells
+    sides.forEach(sd=>{
+      const sh=[CX+sd*SHW,shY];
+      const elb=[CX+sd*(SHW+A.l),shY-A.eu];
+      const wr=[CX+sd*(SHW+A.wl),shY-A.wu];
+      line(g,sh,elb,INK,4);
+      line(g,elb,wr,INK,4);
+      [sh,elb,wr].forEach(p=>dot(g,p,3.5,'#F1EFE8',{stroke:INK,'stroke-width':2}));
+      const dy=wr[1]-5;
+      line(g,[wr[0]-8,dy],[wr[0]+8,dy],INK,3);
+      el('rect',{x:f1(wr[0]-11),y:f1(dy-6),width:5,height:12,rx:1.5,fill:INK},g);
+      el('rect',{x:f1(wr[0]+6),y:f1(dy-6),width:5,height:12,rx:1.5,fill:INK},g);
+    });
+    [[CX-HIPW,hipY],[CX+HIPW,hipY]].forEach(p=>dot(g,p,3.5,'#F1EFE8',{stroke:INK,'stroke-width':2}));
+  }
+
+  let p=0, playing=true, last=null;
+  function render(){
+    const info=phaseInfo(p);
+    const show=mistakeEl.checked;
+    const G=drawSide(info.e,show);
+    drawFront(info.e,show,G);
+    phaseEl.textContent=info.name;
+    elbowEl.textContent=Math.round(G.A.elbowFlex)+'°';
+    shEl.textContent=Math.round(G.A.shoulderElev)+'°';
+    const lean=Math.round(G.phi/D2R);
+    trunkEl.textContent=(lean===0?0:lean)+'°';
+  }
+  function tick(t){
+    if(last==null) last=t;
+    const dt=Math.min(0.1,(t-last)/1000); last=t;
+    if(playing){
+      p=(p+dt*parseFloat(speedEl.value)*0.3)%1;
+      render();
+    }
+    requestAnimationFrame(tick);
+  }
+  btn.addEventListener('click',()=>{playing=!playing;btn.textContent=playing?'Pause':'Play';last=null;});
+  mistakeEl.addEventListener('change',render);
+  speedEl.addEventListener('input',()=>{if(!playing) render();});
+  render();
+  requestAnimationFrame(tick);
+})();</script>
+</section>
+<details style="margin:12px 0 0;font-size:14px;"><summary style="cursor:pointer;color:#5F5E5A;">Cues and common mistakes</summary><p style="margin:8px 0 4px;font-weight:500;color:#0F6E56;">Cues</p><ul style="margin:0;"><li>Feet hip width, glutes and core braced, ribs down</li><li>Start at shoulder height with wrists stacked over elbows (teal guides)</li><li>Press straight up; weight finishes over mid-foot (teal line)</li><li>Head moves slightly back, then through; arms by the ears, elbows locked</li></ul><p style="margin:8px 0 4px;font-weight:500;color:#A32D2D;">Common mistakes</p><ul style="margin:0;"><li>Lower back arches / ribs flare, trunk leans back, weight ends behind mid-foot</li></ul></details><p style="font-size:13px;margin:8px 0 0;"><a href="press.html">Open on its own page</a></p></div>
+<div style="padding:2rem 0;border-top:0.5px solid #D3D1C7;"><section class="ex" id="ex-carry">
+  <h2 style="font-size:18px;font-weight:500;margin:0 0 4px;">Overhead carry (bar-over-head walk)</h2>
+  <p style="font-size:14px;color:#5F5E5A;margin:0 0 12px;">Lock the bar out overhead, stacked over shoulders, hips and mid-foot; ribs down, then walk with short, steady heel-to-toe steps.</p>
+  <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:0 0 12px;">
+    <button id="carry-play" type="button">Pause</button>
+    <label style="display:flex;align-items:center;gap:8px;font-size:14px;color:#5F5E5A;">Speed
+      <input id="carry-speed" type="range" min="0.2" max="1.5" step="0.1" value="0.6">
+    </label>
+    <label style="display:flex;align-items:center;gap:6px;font-size:14px;color:#5F5E5A;">
+      <input id="carry-mistake" type="checkbox"> Show common mistake
+    </label>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;">
+    <div style="background:#F1EFE8;border-radius:12px;padding:8px;">
+      <div style="font-size:13px;color:#5F5E5A;margin:0 0 4px;">Side view</div>
+      <svg id="carry-side" viewBox="0 0 320 330" width="100%" role="img" aria-label="Side view of overhead carry walking gait"></svg>
+    </div>
+    <div style="background:#F1EFE8;border-radius:12px;padding:8px;">
+      <div style="font-size:13px;color:#5F5E5A;margin:0 0 4px;">Front view</div>
+      <svg id="carry-front" viewBox="0 0 320 330" width="100%" role="img" aria-label="Front view of overhead carry with level bar"></svg>
+    </div>
+  </div>
+  <p id="carry-phase" style="font-size:14px;margin:12px 0;">&nbsp;</p>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;">
+    <div style="background:#F1EFE8;border-radius:8px;padding:10px 12px;">
+      <div style="font-size:13px;color:#5F5E5A;">Elbow angle</div>
+      <div id="carry-elbow" style="font-size:20px;font-weight:500;">180°</div>
+    </div>
+    <div style="background:#F1EFE8;border-radius:8px;padding:10px 12px;">
+      <div style="font-size:13px;color:#5F5E5A;">Shoulder flexion</div>
+      <div id="carry-shoulder" style="font-size:20px;font-weight:500;">180°</div>
+    </div>
+    <div style="background:#F1EFE8;border-radius:8px;padding:10px 12px;">
+      <div style="font-size:13px;color:#5F5E5A;">Lead hip / knee flexion</div>
+      <div id="carry-hipknee" style="font-size:20px;font-weight:500;">0° / 0°</div>
+    </div>
+  </div>
+<script>(()=>{
+  const root=document.getElementById('ex-carry');
+  if(!root) return;
+  const $=s=>root.querySelector(s);
+  const sideSvg=$('#carry-side'), frontSvg=$('#carry-front');
+  const playBtn=$('#carry-play'), speedIn=$('#carry-speed'), mistakeIn=$('#carry-mistake');
+  const phaseEl=$('#carry-phase'), elbowEl=$('#carry-elbow'), shEl=$('#carry-shoulder'), hkEl=$('#carry-hipknee');
+
+  const INK='#2C2C2A', GROUND='#D3D1C7', MUTED='#888780', CARD='#F1EFE8', TEAL='#1D9E75', RED='#E24B4A';
+  const GY=310;                       // ground line
+  const TH=54, SH=52, TORSO=70, UA=40, FA=36, NECK=16, HEAD=11;
+  const SIDE_X=150, FRONT_X=160;
+  const D=Math.PI/180;
+  const f1=n=>n.toFixed(1);
+
+  const line=(x1,y1,x2,y2,c,w,extra='')=>`<line x1="${f1(x1)}" y1="${f1(y1)}" x2="${f1(x2)}" y2="${f1(y2)}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" ${extra}/>`;
+  const circ=(x,y,r,fill,extra='')=>`<circle cx="${f1(x)}" cy="${f1(y)}" r="${r}" fill="${fill}" ${extra}/>`;
+  const txt=(x,y,s,c,anchor='start')=>`<text x="${f1(x)}" y="${f1(y)}" font-size="11" fill="${c}" text-anchor="${anchor}" font-weight="400">${s}</text>`;
+  const DASH='stroke-dasharray="5 4"';
+
+  // (1-cos)/2 ease, used for the cyclic hip swing
+  const ease=x=>(1-Math.cos(2*Math.PI*x))/2;
+  const bump=(x,c,s)=>{let d=Math.abs(x-c); d=Math.min(d,1-d); return Math.exp(-(d*d)/(2*s*s));};
+
+  // One leg's joint angles at gait phase ph (0 = heel strike)
+  function legAngles(ph){
+    const hip=18-26*ease(ph);                         // +18 flexion at heel strike, -8 extension at push-off
+    const swingK=46*bump(ph,0.72,0.11);
+    const knee=4+12*bump(ph,0.15,0.07)+swingK;        // loading response bump + swing flexion
+    const foot=0.6*(hip-knee)+0.45*swingK;            // toe up at heel strike, heel rise at push-off
+    return {hip,knee,foot};
+  }
+  // Leg points relative to hip at (0,0); side view, figure faces +x
+  function legPts(a){
+    const h=a.hip*D, s=(a.hip-a.knee)*D, f=a.foot*D;
+    const kx=TH*Math.sin(h), ky=TH*Math.cos(h);
+    const ax=kx+SH*Math.sin(s), ay=ky+SH*Math.cos(s);
+    const rot=(dx,dy)=>[ax+dx*Math.cos(f)+dy*Math.sin(f), ay-dx*Math.sin(f)+dy*Math.cos(f)];
+    const heel=rot(-6,8), toe=rot(18,8);
+    return {kx,ky,ax,ay,heel,toe,low:Math.max(heel[1],toe[1])};
+  }
+
+  function state(p){
+    const phN=((p%1)+1)%1, phF=(phN+0.5)%1;          // near and far leg
+    const aN=legAngles(phN), aF=legAngles(phF);
+    const lN=legPts(aN), lF=legPts(aF);
+    const hipY=GY-Math.max(lN.low,lF.low);            // lowest point of either foot on the ground
+    const lean=0.8*Math.sin(2*Math.PI*2*p);           // tiny trunk sway, degrees (stays upright)
+    const armDev=0.6*Math.sin(2*Math.PI*2*p+0.6);     // upper-arm deviation from vertical
+    const elbowBend=0.8*(1+Math.sin(2*Math.PI*2*p+1.2))/2; // 0..0.8 deg soft give, essentially locked
+    const lead=aN.hip>=aF.hip?aN:aF;
+    return {p,phN,aN,aF,lN,lF,hipY,lean,armDev,elbowBend,lead};
+  }
+
+  function upperBody(hx,hy,leanDeg,armDegFromVert,elbowBend){
+    const L=leanDeg*D;
+    const sx=hx+TORSO*Math.sin(L), sy=hy-TORSO*Math.cos(L);
+    const ua=armDegFromVert*D, fa=(armDegFromVert+elbowBend)*D;
+    const ex=sx+UA*Math.sin(ua), ey=sy-UA*Math.cos(ua);
+    const wx=ex+FA*Math.sin(fa), wy=ey-FA*Math.cos(fa);
+    const nx=sx+NECK*Math.sin(L), ny=sy-NECK*Math.cos(L);
+    return {sx,sy,ex,ey,wx,wy,nx,ny,hdx:nx+3,hdy:ny-HEAD};
+  }
+
+  function drawLegSide(hx,hy,l,color,op){
+    const o=`stroke-opacity="${op}"`;
+    let s='';
+    s+=line(hx,hy,hx+l.kx,hy+l.ky,color,6,o);
+    s+=line(hx+l.kx,hy+l.ky,hx+l.ax,hy+l.ay,color,6,o);
+    s+=`<polygon points="${f1(hx+l.ax)},${f1(hy+l.ay)} ${f1(hx+l.heel[0])},${f1(hy+l.heel[1])} ${f1(hx+l.toe[0])},${f1(hy+l.toe[1])}" fill="${color}" fill-opacity="${op}" stroke="${color}" stroke-opacity="${op}" stroke-width="2" stroke-linejoin="round"/>`;
+    s+=circ(hx+l.kx,hy+l.ky,3.5,color,`fill-opacity="${op}"`);
+    s+=circ(hx+l.ax,hy+l.ay,3,color,`fill-opacity="${op}"`);
+    return s;
+  }
+
+  function renderSide(st,showMistake){
+    const hx=SIDE_X, hy=st.hipY;
+    const u=upperBody(hx,hy,st.lean,st.armDev,st.elbowBend);
+    let s='';
+    // ground with scrolling ticks (walking in place, ground moves back)
+    s+=line(10,GY,310,GY,GROUND,2);
+    const off=((st.p*80)%40+40)%40;
+    for(let i=0;i<9;i++){const x=12+i*40-off; if(x>=10&&x<=310) s+=line(x,GY,x-6,GY+7,GROUND,2);}
+    // teal stack line: bar, shoulder, hip, mid-foot
+    s+=line(hx,20,hx,GY,TEAL,1.5,DASH);
+    s+=txt(hx+30,16,'bar over mid-foot',TEAL);
+    // far leg first (faded), then torso, near leg, arms
+    s+=drawLegSide(hx,hy,st.lF,INK,0.4);
+    s+=line(hx,hy,u.sx,u.sy,INK,6);
+    s+=line(u.sx,u.sy,u.nx,u.ny,INK,5);
+    s+=circ(u.hdx,u.hdy,HEAD,INK);
+    s+=drawLegSide(hx,hy,st.lN,INK,1);
+    s+=circ(hx,hy,4,INK);
+    s+=line(u.sx,u.sy,u.ex,u.ey,INK,4);
+    s+=line(u.ex,u.ey,u.wx,u.wy,INK,4);
+    s+=circ(u.sx,u.sy,3.5,INK)+circ(u.ex,u.ey,3,INK)+circ(u.wx,u.wy,4,INK);
+    // bar end-on: plate and sleeve
+    s+=circ(u.wx,u.wy,22,'none',`stroke="${INK}" stroke-width="3"`);
+    s+=circ(u.wx,u.wy,5,INK);
+    // teal cues
+    const ay=(u.ey+u.wy)/2;
+    s+=line(u.sx-10,ay,u.sx-24,ay,TEAL,1.5);
+    s+=txt(u.sx-28,ay+4,'arms locked',TEAL,'end');
+    s+=line(u.hdx-14,u.hdy,u.hdx-24,u.hdy,TEAL,1.5);
+    s+=txt(u.hdx-28,u.hdy+4,'biceps by ears',TEAL,'end');
+    const my=(hy+u.sy)/2;
+    s+=line(hx-10,my,hx-24,my,TEAL,1.5);
+    s+=txt(hx-28,my-2,'ribs down,',TEAL,'end');
+    s+=txt(hx-28,my+11,'core braced',TEAL,'end');
+    s+=txt(14,326,'short heel-to-toe steps',TEAL);
+    // mistake ghost: bar drifts forward, ribs flare, low back arches
+    if(showMistake){
+      const gl=-12, ga=26;
+      const g=upperBody(hx+6,hy+2,gl,ga,6);
+      const cx=hx+18, cy=hy-TORSO*0.5; // arched lumbar curve bulging forward
+      s+=`<path d="M${f1(hx+6)} ${f1(hy+2)} Q${f1(cx)} ${f1(cy)} ${f1(g.sx)} ${f1(g.sy)}" fill="none" stroke="${RED}" stroke-width="3" stroke-linecap="round" ${DASH}/>`;
+      s+=line(g.sx,g.sy,g.nx,g.ny,RED,3,DASH);
+      s+=circ(g.hdx,g.hdy,HEAD,'none',`stroke="${RED}" stroke-width="2" ${DASH}`);
+      s+=line(g.sx,g.sy,g.ex,g.ey,RED,3,DASH);
+      s+=line(g.ex,g.ey,g.wx,g.wy,RED,3,DASH);
+      s+=circ(g.wx,g.wy,22,'none',`stroke="${RED}" stroke-width="2" ${DASH}`);
+      s+=circ(g.wx,g.wy,4,RED);
+      s+=txt(g.wx+26,g.wy+30,'bar drifts',RED);
+      s+=txt(g.wx+26,g.wy+43,'forward',RED);
+      s+=txt(hx+30,hy-20,'low back arched',RED);
+    }
+    sideSvg.innerHTML=s;
+    return u;
+  }
+
+  function renderFront(st,showMistake){
+    const cx=FRONT_X, hy=st.hipY;
+    const shY=hy-TORSO*Math.cos(st.lean*D);
+    let s='';
+    s+=line(20,GY,300,GY,GROUND,2);
+    // legs: vertical projection of side-view kinematics, narrow stance
+    const legs=[{l:st.lN,x:cx-13},{l:st.lF,x:cx+13}];
+    for(const g of legs){
+      const kx=g.x+0.5, ky=hy+g.l.ky;
+      const ay=hy+g.l.ay, sole=Math.min(GY,hy+g.l.low);
+      s+=line(g.x,hy,kx,ky,INK,6)+line(kx,ky,g.x,ay,INK,6);
+      s+=circ(kx,ky,3.5,INK)+circ(g.x,ay,3,INK);
+      s+=`<polygon points="${f1(g.x-6)},${f1(sole)} ${f1(g.x+6)},${f1(sole)} ${f1(g.x)},${f1(ay)}" fill="${INK}" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/>`;
+    }
+    // pelvis, spine, shoulders
+    s+=line(cx-13,hy,cx+13,hy,INK,6);
+    s+=line(cx,hy,cx,shY,INK,6);
+    s+=line(cx-24,shY,cx+24,shY,INK,6);
+    s+=line(cx,shY,cx,shY-NECK,INK,5);
+    s+=circ(cx,shY-NECK-HEAD,HEAD,INK);
+    // arms: near-vertical, wrists just outside shoulders
+    const ey=shY-UA, wy=shY-UA-FA;
+    for(const sg of [-1,1]){
+      s+=line(cx+sg*24,shY,cx+sg*26,ey,INK,4)+line(cx+sg*26,ey,cx+sg*28,wy,INK,4);
+      s+=circ(cx+sg*24,shY,3.5,INK)+circ(cx+sg*26,ey,3,INK)+circ(cx+sg*28,wy,4,INK);
+    }
+    // bar with plates
+    s+=line(cx-112,wy,cx+112,wy,INK,3);
+    for(const sg of [-1,1]){
+      s+=`<rect x="${f1(cx+sg*96-5)}" y="${f1(wy-22)}" width="10" height="44" rx="2" fill="${INK}"/>`;
+      s+=`<rect x="${f1(cx+sg*86-3)}" y="${f1(wy-8)}" width="6" height="16" rx="1" fill="${MUTED}"/>`;
+    }
+    // teal cues
+    s+=line(26,wy,294,wy,TEAL,1.5,DASH);
+    s+=txt(cx,16,'bar level, no tilt',TEAL,'middle');
+    for(const sg of [-1,1]) s+=line(cx+sg*40,shY,cx+sg*40,wy+26,TEAL,1.5,DASH);
+    s+=txt(cx-44,shY-30,'arms',TEAL,'end');
+    s+=txt(cx-44,shY-17,'vertical',TEAL,'end');
+    s+=line(cx-19,GY+6,cx+19,GY+6,TEAL,1.5)+line(cx-19,GY+2,cx-19,GY+10,TEAL,1.5)+line(cx+19,GY+2,cx+19,GY+10,TEAL,1.5);
+    s+=txt(cx+28,GY+12,'narrow, steady stance',TEAL);
+    if(showMistake){
+      // bar drifting forward reads lower in front view, and rocks with each step
+      const tilt=5*Math.sin(2*Math.PI*st.p)*D, gy=wy+16;
+      const dx=112*Math.cos(tilt), dy=112*Math.sin(tilt);
+      s+=line(cx-dx,gy-dy,cx+dx,gy+dy,RED,3,DASH);
+      for(const sg of [-1,1]){
+        const px=cx+sg*96*Math.cos(tilt), py=gy+sg*96*Math.sin(tilt);
+        s+=line(px,py-22,px,py+22,RED,3,DASH);
+      }
+      s+=txt(cx+120,gy+40,'bar dips',RED,'end');
+      s+=txt(cx+120,gy+53,'and tilts',RED,'end');
+    }
+    frontSvg.innerHTML=s;
+  }
+
+  function angleAt(ax,ay,bx,by,cx,cy){
+    const v1x=ax-bx,v1y=ay-by,v2x=cx-bx,v2y=cy-by;
+    const c=(v1x*v2x+v1y*v2y)/(Math.hypot(v1x,v1y)*Math.hypot(v2x,v2y));
+    return Math.acos(Math.max(-1,Math.min(1,c)))/D;
+  }
+
+  const PHASES=[
+    [0.12,'Near-leg heel strike: short step, heel lands first, bar stays stacked over mid-foot'],
+    [0.45,'Near-leg stance: body rolls over the foot, ribs down and core braced'],
+    [0.6,'Near-leg push-off: toes roll through, bar stays level and steady'],
+    [1.01,'Near-leg swing: knee bends to clear the ground, torso stays tall']
+  ];
+
+  function render(p){
+    const st=state(p), mk=mistakeIn.checked;
+    const u=renderSide(st,mk);
+    renderFront(st,mk);
+    const elbow=angleAt(u.sx,u.sy,u.ex,u.ey,u.wx,u.wy);
+    // shoulder flexion: angle between trunk-downward vector and upper arm
+    const shFlex=angleAt(SIDE_X,st.hipY,u.sx,u.sy,u.ex,u.ey);
+    elbowEl.textContent=Math.round(elbow)+'°';
+    shEl.textContent=Math.round(shFlex)+'°';
+    hkEl.textContent=Math.round(st.lead.hip)+'° / '+Math.round(st.lead.knee)+'°';
+    phaseEl.textContent=PHASES.find(x=>st.phN<x[0])[1];
+  }
+
+  let p=0, playing=true, last=null;
+  function frame(t){
+    if(last===null) last=t;
+    const dt=Math.min(0.05,(t-last)/1000); last=t;
+    if(playing){ p+=dt*parseFloat(speedIn.value)*0.7; render(p); }
+    requestAnimationFrame(frame);
+  }
+  playBtn.addEventListener('click',()=>{playing=!playing; playBtn.textContent=playing?'Pause':'Play'; last=null;});
+  mistakeIn.addEventListener('change',()=>render(p));
+  render(0);
+  requestAnimationFrame(frame);
+})();</script>
+</section>
+<details style="margin:12px 0 0;font-size:14px;"><summary style="cursor:pointer;color:#5F5E5A;">Cues and common mistakes</summary><p style="margin:8px 0 4px;font-weight:500;color:#0F6E56;">Cues</p><ul style="margin:0;"><li>Arms locked straight, biceps by ears</li><li>Bar stacked over shoulders, hips and mid-foot (teal stack line)</li><li>Ribs down, core braced, torso upright</li><li>Short, controlled heel-to-toe steps; bar level and steady</li></ul><p style="margin:8px 0 4px;font-weight:500;color:#A32D2D;">Common mistakes</p><ul style="margin:0;"><li>Bar drifts forward with the lower back arched</li><li>Bar dips and tilts as each step lands (front view)</li></ul></details><p style="font-size:13px;margin:8px 0 0;"><a href="carry.html">Open on its own page</a></p></div>
+<div style="padding:2rem 0;border-top:0.5px solid #D3D1C7;"><section class="ex" id="ex-thruster">
+<h2 style="font-size:18px;font-weight:500;margin:0 0 4px;">Thruster</h2>
+<p style="font-size:14px;color:#5F5E5A;margin:0 0 12px;">Elbows high in the rack, chin tucked, head back then through as you press, and reach tall overhead without shrugging into your ears.</p>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:0 0 12px;">
+  <button id="thruster-play">Pause</button>
+  <label style="font-size:14px;color:#5F5E5A;">Speed</label>
+  <input type="range" id="thruster-speed" min="0.2" max="1.5" step="0.1" value="0.6" style="width:120px;">
+  <label style="font-size:14px;color:#5F5E5A;display:flex;align-items:center;gap:6px;"><input type="checkbox" id="thruster-ghost"> Show common mistake</label>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;">
+  <div style="background:#F1EFE8;border-radius:12px;padding:8px;">
+    <div style="font-size:13px;color:#5F5E5A;padding:4px 8px;">Side view: elbows and neck</div>
+    <svg id="thruster-side" viewBox="0 0 320 330" width="100%" role="img" aria-label="Side view of a thruster"></svg>
+  </div>
+  <div style="background:#F1EFE8;border-radius:12px;padding:8px;">
+    <div style="font-size:13px;color:#5F5E5A;padding:4px 8px;">Back view: shoulder blades and traps</div>
+    <svg id="thruster-back" viewBox="0 0 320 330" width="100%" role="img" aria-label="Back view of a thruster"></svg>
+  </div>
+</div>
+<p id="thruster-phase" style="font-size:14px;margin:12px 0 8px;"></p>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;">
+  <div style="background:#F1EFE8;border-radius:8px;padding:10px 12px;"><div style="font-size:13px;color:#5F5E5A;">Hip flexion</div><div id="thruster-rh" style="font-size:20px;font-weight:500;">0°</div></div>
+  <div style="background:#F1EFE8;border-radius:8px;padding:10px 12px;"><div style="font-size:13px;color:#5F5E5A;">Upper arm elevation</div><div id="thruster-ru" style="font-size:20px;font-weight:500;">0°</div></div>
+  <div style="background:#F1EFE8;border-radius:8px;padding:10px 12px;"><div style="font-size:13px;color:#5F5E5A;">Elbow flexion</div><div id="thruster-re" style="font-size:20px;font-weight:500;">0°</div></div>
+</div>
+<script>
+(()=>{
+const root=document.getElementById('ex-thruster'),$=id=>root.querySelector('#thruster-'+id);
+const D=Math.PI/180,S=Math.sin,C=Math.cos,cl=x=>Math.max(0,Math.min(1,x)),ez=x=>(1-Math.cos(Math.PI*cl(x)))/2;
+const INK="#2C2C2A",MUT="#888780",BRD="#D3D1C7",TL="#1D9E75",RD="#E24B4A",GY=300;
+const mk=(id,c)=>`<marker id="${id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="${c}" stroke-width="2"/></marker>`;
+const defs=`<defs>${mk('thruster-ah',TL)}${mk('thruster-ahr',RD)}</defs>`;
+const f=n=>n.toFixed(1);
+const L=(a,b,c,w,dash)=>`<line x1="${f(a[0])}" y1="${f(a[1])}" x2="${f(b[0])}" y2="${f(b[1])}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"${dash?` stroke-dasharray="${dash}"`:''}/>`;
+const A=(a,b,c,m)=>`<line x1="${f(a[0])}" y1="${f(a[1])}" x2="${f(b[0])}" y2="${f(b[1])}" stroke="${c}" stroke-width="2" marker-end="url(#${m})"/>`;
+const J=(a,c,r)=>`<circle cx="${f(a[0])}" cy="${f(a[1])}" r="${r||3.5}" fill="${c}"/>`;
+const T=(x,y,s,c,anc)=>`<text x="${f(x)}" y="${f(y)}" text-anchor="${anc||'start'}" fill="${c}" style="font-size:11px">${s}</text>`;
+let playing=true,u=0,last=null;
+const shrug=r=>3+12*ez(r/0.6);
+function st(u){
+ const d=u<0.08?0:u<0.38?ez((u-0.08)/0.3):u<0.58?1-ez((u-0.38)/0.2):0;
+ const r=u<0.5?0:u<0.68?ez((u-0.5)/0.18):u<0.76?1:u<0.95?1-ez((u-0.76)/0.19):0;
+ const ph=u<0.08?'Front rack: elbows high, chest up, neck long, shoulders away from ears':
+  u<0.38?'Squat down: hips back and down, elbows stay high, eyes forward':
+  u<0.5?'Drive up through the whole foot, elbows still high':
+  u<0.58?'Let the leg drive start the press as the hips finish extending':
+  u<0.68?'Press: head back slightly, bar straight up past the face, shoulders stay away from ears':
+  u<0.76?'Lockout: bar over mid-foot, head through the window, reach tall without crunching the neck':
+  'Lower the bar to the rack under control, elbows come back up in front';
+ return{d,r,ph};
+}
+function ik(a,b,l1,l2){const dx=b[0]-a[0],dy=b[1]-a[1];const dd=Math.min(Math.hypot(dx,dy),l1+l2-0.01);const p=Math.atan2(dy,dx),al=Math.acos(Math.max(-1,Math.min(1,(l1*l1+dd*dd-l2*l2)/(2*l1*dd))));return[a[0]+l1*C(p+al),a[1]+l1*S(p+al)];}
+function sidePose(d,r,bad){
+ const ax=150,ay=GY-6,s=30*d*D,th=88*d*D,tr=(4+22*d+(bad?6*d:0))*D;
+ const k=[ax+62*S(s),ay-62*C(s)],h=[k[0]-66*S(th),k[1]-66*C(th)];
+ const U=[S(tr),-C(tr)],F=[C(tr),S(tr)];
+ const sh0=[h[0]+72*U[0],h[1]+72*U[1]];
+ const sh=bad?[sh0[0],sh0[1]-shrug(r)]:sh0;
+ const rk=bad?[13,5]:[12,15];
+ const rack=[sh[0]+rk[0]*F[0]+rk[1]*U[0],sh[1]+rk[0]*F[1]+rk[1]*U[1]];
+ const over=[sh[0]+(bad?12:1),sh[1]-57];
+ const bar=[rack[0]+(over[0]-rack[0])*r+(bad?10:5)*S(Math.PI*r),rack[1]+(over[1]-rack[1])*r];
+ const el=ik(sh,bar,30,28);
+ const bk=bad?0:5*S(Math.PI*cl(r/0.85));
+ const hd=bad?[sh0[0]+17*U[0]+9,sh0[1]+17*U[1]+3]:[sh[0]+17*U[0]-bk,sh[1]+17*U[1]];
+ return{ax,ay,k,h,sh,sh0,bar,el,hd,th,tr,U};
+}
+function drawSide(d,r,g){
+ const P=sidePose(d,r,false);
+ let o=defs+L([10,GY],[310,GY],BRD,1);
+ const mx=P.ax+10;o+=L([mx,GY],[mx,24],TL,1.5,'4 4')+T(mx+4,GY+16,'bar stays over mid-foot',TL);
+ o+=`<path d="M${P.ax-14} ${GY}L${P.ax+34} ${GY}L${P.ax} ${P.ay-6}Z" fill="${INK}"/>`;
+ o+=L([P.ax,P.ay],P.k,INK,6)+L(P.k,P.h,INK,6)+L(P.h,P.sh,INK,6);
+ o+=L([P.sh[0]+4*P.U[0],P.sh[1]+4*P.U[1]],P.hd,INK,4)+`<circle cx="${f(P.hd[0])}" cy="${f(P.hd[1])}" r="8" fill="${INK}"/>`;
+ o+=L(P.sh,P.el,INK,4)+L(P.el,P.bar,INK,4);
+ o+=`<circle cx="${f(P.bar[0])}" cy="${f(P.bar[1])}" r="6" fill="none" stroke="${MUT}" stroke-width="3"/>`+J(P.bar,MUT,2.5);
+ o+=J(P.k,INK)+J(P.h,INK,4.5)+J(P.sh,INK)+J(P.el,INK);
+ if(r<0.05){o+=A([P.el[0]+10,P.el[1]+18],[P.el[0]+10,P.el[1]+4],TL,'thruster-ah')+T(P.el[0]+16,P.el[1]+16,'elbows high',TL);
+  o+=T(P.hd[0]+12,P.hd[1]-10,'chin tucked, neck long',TL);}
+ else if(r<0.95)o+=T(P.hd[0]+16,P.hd[1]+30,'head back, bar close',TL);
+ else o+=T(P.bar[0]+12,P.bar[1]+4,'head through, neck long',TL);
+ if(g){const Q=sidePose(d,r,true),ds='5 4';
+  o+=L(Q.h,Q.sh,RD,3,ds)+L([Q.sh[0]+4*Q.U[0],Q.sh[1]+4*Q.U[1]],Q.hd,RD,3,ds)+`<circle cx="${f(Q.hd[0])}" cy="${f(Q.hd[1])}" r="8" fill="none" stroke="${RD}" stroke-width="2" stroke-dasharray="4 3"/>`;
+  o+=L(Q.sh,Q.el,RD,3,ds)+L(Q.el,Q.bar,RD,3,ds)+`<circle cx="${f(Q.bar[0])}" cy="${f(Q.bar[1])}" r="6" fill="none" stroke="${RD}" stroke-width="2" stroke-dasharray="3 3"/>`;
+  o+=T(Q.hd[0]-22,Q.hd[1]-12,'chicken neck',RD,'end');
+  if(r<0.05)o+=T(Q.el[0]+6,Q.el[1]+16,'elbows dropped',RD);
+  if(r>0.15){o+=A([Q.sh0[0]-12,Q.sh0[1]+4],[Q.sh0[0]-12,Q.sh[1]-2],RD,'thruster-ahr')+T(Q.sh0[0]-18,Q.sh0[1]+2,'shoulders shrug',RD,'end')+T(Q.sh0[0]-18,Q.sh0[1]+15,'up to ears',RD,'end');}}
+ $('side').innerHTML=o;return P;
+}
+function upper(cx,sy,hy,r,col,dash,w){
+ let o='';const base=[[6,5],[6,30],[25,8]],a=-28*r*D,dy=-3*r;
+ const rp=base.map(([x,y])=>{const px=x-14,py=y-14;return[14+px*C(a)-py*S(a),14+px*S(a)+py*C(a)+dy];});
+ for(const sg of[1,-1]){const pts=rp.map(([x,y])=>`${f(cx+sg*x)},${f(sy+y)}`).join(' ');
+  o+=`<polygon points="${pts}" fill="none" stroke="${col}" stroke-width="${w>4?2:1.5}"${dash?` stroke-dasharray="${dash}"`:''}/>`;
+  o+=L([cx+sg*5,hy+6],[cx+sg*27,sy-1],col,3,dash);}
+ o+=L([cx-30,sy],[cx+30,sy],col,w,dash);
+ const eR=[31+7*r,3-30*r],hR=[21+20*r,-12-43*r];
+ for(const sg of[1,-1]){const e=[cx+sg*eR[0],sy+eR[1]],hn=[cx+sg*hR[0],sy+hR[1]];o+=L([cx+sg*30,sy],e,col,w>4?4:3,dash)+L(e,hn,col,w>4?4:3,dash);}
+ return{o,by:sy+hR[1]};
+}
+function drawBack(d,r,g){
+ const cx=160,ay=GY-6,s=30*d*D,th=88*d*D,tr=(4+22*d)*D;
+ const ky=ay-62*C(s),hy=ky-66*C(th),sy0=hy-72*C(tr),kx=26+3*d,fx=24,hx=13;
+ const sy=sy0-3*r,headY=sy0-24;
+ let o=defs+L([10,GY],[310,GY],BRD,1);
+ for(const sg of[1,-1]){o+=L([cx+sg*(fx-6),GY],[cx+sg*(fx+6),GY],INK,4)+L([cx+sg*fx,ay],[cx+sg*kx,ky],INK,6)+L([cx+sg*kx,ky],[cx+sg*hx,hy],INK,6)+J([cx+sg*kx,ky],INK);}
+ o+=L([cx-hx,hy],[cx+hx,hy],INK,6)+L([cx,hy],[cx,sy],INK,6);
+ const U=upper(cx,sy,headY,r,INK,'',6);
+ o+=L([cx-62,U.by],[cx+62,U.by],MUT,3);
+ for(const sg of[1,-1])o+=`<rect x="${f(cx+sg*58-3.5)}" y="${f(U.by-15)}" width="7" height="30" rx="2" fill="${MUT}"/>`;
+ o+=U.o+L([cx,sy],[cx,headY],INK,4)+`<circle cx="${cx}" cy="${f(headY)}" r="8" fill="${INK}"/>`;
+ const bx=cx-74;o+=L([bx,headY],[bx,sy],TL,2)+L([bx-4,headY],[bx+4,headY],TL,2)+L([bx-4,sy],[bx+4,sy],TL,2);
+ o+=T(bx-6,(headY+sy)/2+4,r<0.5?'neck long':'reach tall',TL,'end');
+ o+=T(cx+46,sy+24,r<0.5?'blades down/back':'blades rotate up',TL);
+ if(g){const sa=shrug(r),gy=sy-sa,B=upper(cx,gy,headY,r,RD,'5 4',3);o+=B.o;
+  const rx=cx+74;o+=L([rx,headY],[rx,gy],RD,2)+L([rx-4,headY],[rx+4,headY],RD,2)+L([rx-4,gy],[rx+4,gy],RD,2)+T(rx+6,(headY+gy)/2+4,'neck crunched',RD);
+  if(r>0.15)for(const sg of[1,-1])o+=A([cx+sg*20,sy+6],[cx+sg*20,gy+3],RD,'thruster-ahr');
+  o+=T(bx+28,sy+44,r>0.15?'shrug on the press':'shrug = trap strain',RD,'end');
+  if(r>0.15)o+=T(bx+28,sy+57,'= trap strain',RD,'end');}
+ $('back').innerHTML=o;
+}
+function render(){const s=st(u),g=$('ghost').checked;const P=drawSide(s.d,s.r,g);drawBack(s.d,s.r,g);
+ $('phase').textContent=s.ph;
+ $('rh').textContent=Math.round((P.th+P.tr)/D)+'°';
+ const a=[P.el[0]-P.sh[0],P.el[1]-P.sh[1]],b=[P.bar[0]-P.el[0],P.bar[1]-P.el[1]];
+ $('ru').textContent=Math.round(Math.abs(Math.atan2(a[0],a[1])/D))+'°';
+ const cs=(a[0]*b[0]+a[1]*b[1])/(Math.hypot(...a)*Math.hypot(...b));
+ $('re').textContent=Math.round(Math.acos(Math.max(-1,Math.min(1,cs)))/D)+'°';}
+function loop(ts){if(last!==null&&playing)u=(u+(ts-last)/1000*parseFloat($('speed').value)/4)%1;last=ts;render();requestAnimationFrame(loop);}
+$('play').onclick=function(){playing=!playing;this.textContent=playing?'Pause':'Play';};
+$('ghost').onchange=render;
+requestAnimationFrame(loop);
+})();
+</script>
+</section>
+<details style="margin:12px 0 0;font-size:14px;"><summary style="cursor:pointer;color:#5F5E5A;">Cues and common mistakes</summary><p style="margin:8px 0 4px;font-weight:500;color:#0F6E56;">Cues</p><ul style="margin:0;"><li>Front rack: upper arms near parallel to the floor (elbows high), chest up</li><li>Chin slightly tucked, neck long; shoulders away from the ears</li><li>Shoulder blades set down and back in the rack</li><li>Elbows stay high through the squat</li><li>Leg drive starts the press as the hips finish extending</li><li>Head moves back slightly so the bar goes straight up past the face, then head through the window</li><li>Overhead: shoulder blades rotate up, reach tall without crunching the neck; bar over mid-foot</li></ul><p style="margin:8px 0 4px;font-weight:500;color:#A32D2D;">Common mistakes</p><ul style="margin:0;"><li>Chicken neck: chin juts forward to meet the bar</li><li>Elbows drop in the rack, bar rolls forward</li><li>Shoulders shrug toward the ears during the press and stay jammed at lockout (overloads upper traps)</li></ul></details><p style="font-size:13px;margin:8px 0 0;"><a href="thruster.html">Open on its own page</a></p></div>
+<div style="padding:2rem 0;border-top:0.5px solid #D3D1C7;"><section class="ex" id="ex-valgus">
+<h2 style="font-size:18px;font-weight:500;margin:0 0 4px;">Faulty squat: knees past toes and caving in</h2>
+<p style="font-size:14px;color:#5F5E5A;margin:0 0 12px;">Hips and knees flex and extend, ankles dorsiflex on the way down and plantarflex on the way up, but the knees travel past the toes and collapse inward (red). Turn on the aligned form for comparison.</p>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:0 0 12px;">
+  <button id="valgus-play">Pause</button>
+  <label style="font-size:14px;color:#5F5E5A;">Speed</label>
+  <input type="range" id="valgus-speed" min="0.2" max="1.5" step="0.1" value="0.6" style="width:120px;">
+  <label style="font-size:14px;color:#5F5E5A;display:flex;align-items:center;gap:6px;"><input type="checkbox" id="valgus-ghost"> Show aligned form</label>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;">
+  <div style="background:#F1EFE8;border-radius:12px;padding:8px;">
+    <div style="font-size:13px;color:#5F5E5A;padding:4px 8px;">Side view</div>
+    <svg id="valgus-side" viewBox="0 0 320 330" width="100%" role="img" aria-label="Side view of a faulty squat"></svg>
+  </div>
+  <div style="background:#F1EFE8;border-radius:12px;padding:8px;">
+    <div style="font-size:13px;color:#5F5E5A;padding:4px 8px;">Front view</div>
+    <svg id="valgus-front" viewBox="0 0 320 330" width="100%" role="img" aria-label="Front view of a faulty squat"></svg>
+  </div>
+</div>
+<p id="valgus-phase" style="font-size:14px;margin:12px 0 8px;"></p>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;">
+  <div style="background:#F1EFE8;border-radius:8px;padding:10px 12px;"><div style="font-size:13px;color:#5F5E5A;">Hip flexion</div><div id="valgus-rh" style="font-size:20px;font-weight:500;">0°</div></div>
+  <div style="background:#F1EFE8;border-radius:8px;padding:10px 12px;"><div style="font-size:13px;color:#5F5E5A;">Knee flexion</div><div id="valgus-rk" style="font-size:20px;font-weight:500;">0°</div></div>
+  <div style="background:#F1EFE8;border-radius:8px;padding:10px 12px;"><div style="font-size:13px;color:#5F5E5A;">Ankle dorsiflexion</div><div id="valgus-ra" style="font-size:20px;font-weight:500;">0°</div></div>
+</div>
+<script>
+(()=>{
+const root=document.getElementById('ex-valgus'),$=id=>root.querySelector('#valgus-'+id);
+const D=Math.PI/180,S=Math.sin,C=Math.cos;
+const RED="#E24B4A",GRN="#1D9E75",INK="#2C2C2A",MUT="#888780",BRD="#D3D1C7";
+const side=$('side'),front=$('front');
+const defs='<defs><marker id="valgus-ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="'+RED+'" stroke-width="2"/></marker></defs>';
+let playing=true,p=0,last=null;
+const L=(a,b,c,w,d)=>`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" ${d?'stroke-dasharray="5 4"':''}/>`;
+const J=(a,c,r)=>`<circle cx="${a[0]}" cy="${a[1]}" r="${r||4}" fill="${c}"/>`;
+function sidePose(t,g){const ax=140,ay=300,s=(g?20:38)*t*D,th=85*t*D,tr=(10+(g?42:28)*t)*D;
+ const k=[ax+80*S(s),ay-80*C(s)],h=[k[0]-85*S(th),k[1]-85*C(th)],sh=[h[0]+90*S(tr),h[1]-90*C(tr)],hd=[sh[0]+20*S(tr),sh[1]-20*C(tr)],hand=[sh[0]+68,sh[1]+12*(1-t)+4];
+ return{ax,ay,k,h,sh,hd,hand,s,th,tr};}
+function drawSide(t,g){const P=sidePose(t,false),ay=P.ay,toe=P.ax+40;const past=P.k[0]>toe+1;
+ let o=defs+`<line x1="10" y1="${ay+10}" x2="310" y2="${ay+10}" stroke="${BRD}" stroke-width="1"/>`;
+ o+=L([toe,ay+10],[toe,150],MUT,1,true)+`<text x="${toe+4}" y="160" fill="${MUT}" style="font-size:11px">toe line</text>`;
+ if(g){const G=sidePose(t,true);o+=[L([G.ax,G.ay],G.k,GRN,4,1),L(G.k,G.h,GRN,4,1),L(G.h,G.sh,GRN,4,1),L(G.sh,G.hand,GRN,3,1)].join('')+`<circle cx="${G.hd[0]}" cy="${G.hd[1]}" r="11" fill="none" stroke="${GRN}" stroke-width="2" stroke-dasharray="4 3"/>`;}
+ o+=`<path d="M${P.ax-14} ${ay+10}L${toe} ${ay+10}L${P.ax} ${ay-4}Z" fill="${INK}"/>`;
+ o+=L([P.ax,ay],P.k,past?RED:INK,6)+L(P.k,P.h,INK,6)+L(P.h,P.sh,INK,6)+L(P.sh,P.hand,INK,4);
+ o+=`<circle cx="${P.hd[0]}" cy="${P.hd[1]}" r="11" fill="${INK}"/>`+J([P.ax,ay],INK)+J(P.h,INK,5)+J(P.k,past?RED:INK,6);
+ if(past)o+=`<text x="${P.k[0]+10}" y="${P.k[1]-8}" fill="${RED}" style="font-size:12px">knee past toes</text>`;
+ side.innerHTML=o;return P;}
+function frontLegs(t,cx,ay,s,th,tr,valg){const out=[];for(const sg of[-1,1]){const a=[cx+sg*32,ay],kx=cx+sg*(32+valg),k=[kx,ay-80*C(s)],h=[cx+sg*20,k[1]-85*C(th)];out.push({a,k,h,sg});}
+ const hy=out[0].h[1],shy=hy-90*C(tr);return{legs:out,hy,shy};}
+function drawFront(t,g,P){const cx=160,ay=300,v=-20*t;
+ let o=defs+`<line x1="10" y1="${ay+10}" x2="310" y2="${ay+10}" stroke="${BRD}" stroke-width="1"/>`;
+ const F=frontLegs(t,cx,ay,P.s,P.th,P.tr,v);
+ for(const l of F.legs)o+=L([l.a[0],ay+10],[l.a[0],F.hy-10],MUT,1,true);
+ if(g){const G=frontLegs(t,cx,ay,20*t*D,P.th,(10+42*t)*D,4*t);for(const l of G.legs)o+=L(l.a,l.k,GRN,4,1)+L(l.k,l.h,GRN,4,1);}
+ for(const l of F.legs){o+=`<path d="M${l.a[0]+8*l.sg-6} ${ay+10}L${l.a[0]+l.sg*12} ${ay+10}L${l.a[0]} ${ay-4}Z" fill="${INK}"/>`;
+  const bad=t>0.25;o+=L(l.a,l.k,bad?RED:INK,6)+L(l.k,l.h,INK,6)+J(l.k,bad?RED:INK,6);
+  if(bad)o+=`<line x1="${l.k[0]+l.sg*30}" y1="${l.k[1]}" x2="${l.k[0]+l.sg*12}" y2="${l.k[1]}" stroke="${RED}" stroke-width="2" marker-end="url(#valgus-ah)"/>`;}
+ const hl=F.legs[0].h,hr=F.legs[1].h,sl=[cx-30,F.shy],sr=[cx+30,F.shy];
+ o+=L(hl,hr,INK,6)+L([cx,F.hy],[cx,F.shy],INK,6)+L(sl,sr,INK,6)+L(sl,[cx-24,F.shy+22],INK,4)+L(sr,[cx+24,F.shy+22],INK,4);
+ o+=`<circle cx="${cx}" cy="${F.shy-22}" r="12" fill="${INK}"/>`;
+ if(t>0.25)o+=`<text x="${cx}" y="${ay-4-80*C(P.s)+34}" text-anchor="middle" fill="${RED}" style="font-size:12px">knees collapse inward</text>`;
+ front.innerHTML=o;}
+function render(){const t=(1-C(Math.PI*p))/2,down=(p%2)<1,g=$('ghost').checked;
+ const P=drawSide(t,g);drawFront(t,g,P);
+ $('rh').textContent=Math.round((P.th+P.tr)/D)+'°';
+ $('rk').textContent=Math.round((P.th+P.s)/D)+'°';
+ $('ra').textContent=Math.round(P.s/D)+'°';
+ $('phase').textContent=down?'Lowering: hips and knees flex, ankles dorsiflex':'Standing up: hips and knees extend, ankles plantarflex';}
+function loop(ts){if(last!==null&&playing)p=(p+(ts-last)/1000*parseFloat($('speed').value))%2;last=ts;render();requestAnimationFrame(loop);}
+$('play').onclick=function(){playing=!playing;this.textContent=playing?'Pause':'Play';};
+$('ghost').onchange=render;
+requestAnimationFrame(loop);
+})();
+</script>
+</section>
+<p style="font-size:14px;color:#5F5E5A;">The first animation built. Hips and knees flex/extend, ankles dorsiflex down and plantarflex up; knees travel past the toes and collapse inward (shown in red). Toggle shows a green aligned ghost.</p><p style="font-size:13px;margin:8px 0 0;"><a href="squat-valgus.html">Open on its own page</a></p></div></main></body></html>

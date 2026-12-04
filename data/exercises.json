@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "notes": "Stick-figure form animations. Angles come from a simplified forward-kinematics model, not measured motion data. Colors: teal #1D9E75 = correct-form cue, dashed red #E24B4A = common-mistake ghost.",
+  "exercises": [
+    {
+      "slug": "hindu", "name": "Hindu pushup (dand)", "file": "animations/hindu.html",
+      "views": ["side", "front (looking at the head)"],
+      "summary": "Swoop the chest low between your hands, scoop forward into upward dog, then drive the hips back to downward dog.",
+      "cues": ["Start in downward dog: hips high, arms and back in one line, heels toward the floor", "Swoop the chest low and close to the floor between the hands (teal dashed arc)", "Elbows bend back along the ribs", "Scoop forward and up into upward dog: arms straight, hips low, chest open", "Push the hips back up to downward dog", "Hands about shoulder width, feet slightly wider than hips"],
+      "common_mistakes": ["Hips stay high and the chest drops straight down with no scoop", "Elbows flare out (front view)"],
+      "readouts": ["elbow flexion", "shoulder angle (arm to torso)", "hip angle (torso to thigh)"],
+      "model_limitations": ["On the push back to downward dog the shoulders move about 20px ahead of the hands, because hands and feet stay planted with straight arms."]
+    },
+    {
+      "slug": "pushup", "name": "Push-up", "file": "animations/pushup.html",
+      "views": ["side", "top (looking down)"],
+      "summary": "Body in one straight line, core braced, elbows tucked about 45 degrees from the torso, chest to near the floor.",
+      "cues": ["Hands slightly wider than shoulders, wrists under shoulders", "One straight line from head to heels (teal guide), core braced", "Elbows tucked about 45 degrees from the torso", "Lower until the chest is near the floor, press to full extension"],
+      "common_mistakes": ["Hips sag (side view)", "Elbows flared out to about 90 degrees (top view)"],
+      "readouts": ["elbow flexion", "shoulder angle (arm to torso)", "body line (hip angle, stays near 180)"]
+    },
+    {
+      "slug": "squat", "name": "Bodyweight squat", "file": "animations/squat.html",
+      "views": ["side", "front"],
+      "summary": "Sit the hips back and down, chest up, knees tracking over the toes, heels flat.",
+      "cues": ["Feet about shoulder width, toes slightly out", "Hips and shoulders balance over a mid-foot line (teal dashed)", "Shin and torso stay roughly parallel", "Knees track over the toes (front view)", "Heels down; descend to thighs about parallel, drive up through the whole foot"],
+      "common_mistakes": ["Knees cave inward (valgus)", "Heels lift"],
+      "readouts": ["hip flexion (~131 at bottom)", "knee flexion (~130 at bottom)", "ankle dorsiflexion (~35 at bottom)"]
+    },
+    {
+      "slug": "lunge", "name": "Forward lunge", "file": "animations/lunge.html",
+      "views": ["side", "front"],
+      "summary": "Long step, drop straight down to two 90-degree knees with the front knee stacked over the ankle, then push back through the front heel.",
+      "cues": ["Torso upright", "Lower straight down until both knees are about 90 degrees", "Front knee stacked over the ankle (teal vertical guide)", "Back knee hovers just above the floor, front heel down", "Front knee tracks over the second toe, hips level (front view)"],
+      "common_mistakes": ["See the in-page ghost: front knee drifting / collapsing out of line"],
+      "readouts": ["front knee flexion (~90 at bottom)", "back knee flexion (~95)", "front hip flexion (~92)"]
+    },
+    {
+      "slug": "sidesquat", "name": "Side squat (lateral lunge)", "file": "animations/sidesquat.html",
+      "views": ["front", "side (working leg)"],
+      "summary": "Shift to one side and sit the hips back over that foot, knee tracking over the toes, other leg straight with its foot flat, chest up.",
+      "cues": ["Wide stance; shift weight to one side", "Sit the hips back and down over the working leg", "Working knee tracks over the toes", "Other leg straight, foot flat", "Chest up, spine neutral; alternate sides through center"],
+      "common_mistakes": ["Working knee caves in", "Chest collapses forward"],
+      "readouts": ["working knee flexion (~101 at bottom)", "working hip flexion (~110)", "straight-leg knee angle (~180)"]
+    },
+    {
+      "slug": "press", "name": "Standing overhead press", "file": "animations/press.html",
+      "views": ["front", "side"],
+      "summary": "Brace glutes and core, keep ribs down, and press straight up until the weight sits over mid-foot with arms by the ears.",
+      "cues": ["Feet hip width, glutes and core braced, ribs down", "Start at shoulder height with wrists stacked over elbows (teal guides)", "Press straight up; weight finishes over mid-foot (teal line)", "Head moves slightly back, then through; arms by the ears, elbows locked"],
+      "common_mistakes": ["Lower back arches / ribs flare, trunk leans back, weight ends behind mid-foot"],
+      "readouts": ["elbow flexion (120 to 0)", "shoulder flexion/abduction (60 to ~166)", "trunk lean (stays within +/-1)"]
+    },
+    {
+      "slug": "carry", "name": "Overhead carry (bar-over-head walk)", "file": "animations/carry.html",
+      "views": ["side (walking in place, ground scrolls)", "front"],
+      "summary": "Lock the bar out overhead, stacked over shoulders, hips and mid-foot; ribs down, then walk with short, steady heel-to-toe steps.",
+      "cues": ["Arms locked straight, biceps by ears", "Bar stacked over shoulders, hips and mid-foot (teal stack line)", "Ribs down, core braced, torso upright", "Short, controlled heel-to-toe steps; bar level and steady"],
+      "common_mistakes": ["Bar drifts forward with the lower back arched", "Bar dips and tilts as each step lands (front view)"],
+      "readouts": ["elbow angle (179-180)", "shoulder flexion (180)", "lead hip / knee flexion during gait (~18 / ~7 at heel strike)"]
+    },
+    {
+      "slug": "thruster", "name": "Thruster", "file": "animations/thruster.html",
+      "views": ["side (elbows and neck)", "back (shoulder blades and traps)"],
+      "summary": "Elbows high in the rack, chin tucked, head back then through as you press, and reach tall overhead without shrugging into your ears.",
+      "cues": ["Front rack: upper arms near parallel to the floor (elbows high), chest up", "Chin slightly tucked, neck long; shoulders away from the ears", "Shoulder blades set down and back in the rack", "Elbows stay high through the squat", "Leg drive starts the press as the hips finish extending", "Head moves back slightly so the bar goes straight up past the face, then head through the window", "Overhead: shoulder blades rotate up, reach tall without crunching the neck; bar over mid-foot"],
+      "common_mistakes": ["Chicken neck: chin juts forward to meet the bar", "Elbows drop in the rack, bar rolls forward", "Shoulders shrug toward the ears during the press and stay jammed at lockout (overloads upper traps)"],
+      "readouts": ["hip flexion", "upper arm elevation (~72-80 in rack, ~169 at lockout)", "elbow flexion"]
+    }
+  ],
+  "faulty_examples": [
+    {
+      "slug": "squat-valgus", "name": "Faulty squat: knees past toes and knee valgus", "file": "animations/faulty-squat-valgus.html",
+      "views": ["side", "front"],
+      "description": "The first animation built. Hips and knees flex/extend, ankles dorsiflex down and plantarflex up; knees travel past the toes and collapse inward (shown in red). Toggle shows a green aligned ghost.",
+      "readouts": ["hip flexion", "knee flexion", "ankle dorsiflexion"]
+    }
+  ]
+}

@@ -1,0 +1,178 @@
+<section class="ex" id="ex-sidesquat">
+<h2 style="font-size:18px;font-weight:500;margin:0 0 4px;">Side squat (lateral lunge)</h2>
+<p style="font-size:14px;color:#5F5E5A;margin:0 0 12px;">Shift to one side and sit the hips back over that foot, knee tracking over the toes, other leg straight with its foot flat, chest up.</p>
+<div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:0 0 12px;">
+  <button id="sidesquat-play" type="button">Pause</button>
+  <label style="display:flex;gap:6px;align-items:center;font-size:13px;color:#5F5E5A;">Speed <input id="sidesquat-speed" type="range" min="0.2" max="1.5" step="0.1" value="0.6"></label>
+  <label style="display:flex;gap:6px;align-items:center;font-size:13px;color:#5F5E5A;"><input id="sidesquat-mistake" type="checkbox"> Show common mistake</label>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;">
+  <div style="background:#F1EFE8;border-radius:12px;padding:8px;">
+    <div style="font-size:13px;color:#5F5E5A;margin:0 0 4px;">Front view</div>
+    <svg id="sidesquat-front" viewBox="0 0 320 330" width="100%" role="img" aria-label="Front view of a side squat">
+      <defs>
+        <marker id="sidesquat-ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1D9E75"/></marker>
+      </defs>
+      <line x1="10" y1="310" x2="310" y2="310" stroke="#D3D1C7" stroke-width="2"/>
+      <g id="sidesquat-front-g"></g>
+    </svg>
+  </div>
+  <div style="background:#F1EFE8;border-radius:12px;padding:8px;">
+    <div style="font-size:13px;color:#5F5E5A;margin:0 0 4px;">Side view (working leg)</div>
+    <svg id="sidesquat-side" viewBox="0 0 320 330" width="100%" role="img" aria-label="Side view of the working leg in a side squat">
+      <defs>
+        <marker id="sidesquat-ah2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1D9E75"/></marker>
+      </defs>
+      <line x1="10" y1="310" x2="310" y2="310" stroke="#D3D1C7" stroke-width="2"/>
+      <g id="sidesquat-side-g"></g>
+    </svg>
+  </div>
+</div>
+<p id="sidesquat-phase" style="font-size:14px;margin:12px 0;">Lowering</p>
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;">
+  <div style="background:#F1EFE8;border-radius:8px;padding:10px 12px;"><div style="font-size:13px;color:#5F5E5A;">Working knee flexion</div><div id="sidesquat-r1" style="font-size:20px;font-weight:500;">0°</div></div>
+  <div style="background:#F1EFE8;border-radius:8px;padding:10px 12px;"><div style="font-size:13px;color:#5F5E5A;">Working hip flexion</div><div id="sidesquat-r2" style="font-size:20px;font-weight:500;">0°</div></div>
+  <div style="background:#F1EFE8;border-radius:8px;padding:10px 12px;"><div style="font-size:13px;color:#5F5E5A;">Straight-leg knee angle</div><div id="sidesquat-r3" style="font-size:20px;font-weight:500;">180°</div></div>
+</div>
+<script>(()=>{
+  const root=document.getElementById('ex-sidesquat');
+  const $=s=>root.querySelector(s);
+  const gF=$('#sidesquat-front-g'), gS=$('#sidesquat-side-g');
+  const btn=$('#sidesquat-play'), spd=$('#sidesquat-speed'), chk=$('#sidesquat-mistake');
+  const phaseEl=$('#sidesquat-phase'), r1=$('#sidesquat-r1'), r2=$('#sidesquat-r2'), r3=$('#sidesquat-r3');
+  const INK='#2C2C2A', TEAL='#1D9E75', RED='#E24B4A', MUTED='#888780';
+  const TH=75, SH=75, HW=14, ANK=75, TR=95, D2R=Math.PI/180;
+  const add=(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]];
+  const sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]];
+  const mul=(a,k)=>[a[0]*k,a[1]*k,a[2]*k];
+  const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+  const len=a=>Math.sqrt(dot(a,a));
+  const nrm=a=>{const l=len(a)||1;return mul(a,1/l);};
+  const ang=(a,b)=>Math.acos(Math.max(-1,Math.min(1,dot(a,b)/((len(a)*len(b))||1))))/D2R;
+  const ease=f=>(1-Math.cos(Math.PI*f))/2;
+
+  // 3D model: x lateral (viewer's right), y up, z forward (toward viewer in front view)
+  function pose(s,side,bad){
+    const px=side*55*s, pz=-(bad?18:40)*s;
+    const At=[-side*ANK,0,0], Aw=[side*ANK,0,0];
+    const dx=At[0]-(px-side*HW), dz=-pz;
+    const py=Math.sqrt(Math.max(1,(TH+SH)*(TH+SH)-dx*dx-dz*dz));
+    const P=[px,py,pz], Hw=[px+side*HW,py,pz], Ht=[px-side*HW,py,pz];
+    // working leg 2-link IK, knee bends toward the toe direction
+    let v=sub(Aw,Hw), d=Math.min(len(v),TH+SH-0.01); const u=nrm(v);
+    const th=(bad?-32:10)*D2R; const f=[side*Math.sin(th),0,Math.cos(th)];
+    const perp=nrm(sub(f,mul(u,dot(f,u))));
+    const h=Math.sqrt(Math.max(0,TH*TH-(d/2)*(d/2)));
+    const Kw=add(add(Hw,mul(u,d/2)),mul(perp,h));
+    const Kt=mul(add(Ht,At),0.5);
+    const lean=(10+(bad?58:25)*s)*D2R; const t=[0,Math.cos(lean),Math.sin(lean)];
+    const N=add(P,mul(t,TR)), Hd=add(P,mul(t,TR+21));
+    const a=(20+60*s)*D2R, a2=a+25*D2R;
+    const arm=sx=>{const S=add(N,[sx,-4,0]); const inw=-Math.sign(sx);
+      const E=add(S,mul(nrm([inw*0.2,-Math.cos(a),Math.sin(a)]),40));
+      const W=add(E,mul(nrm([inw*0.3,-Math.cos(a2),Math.sin(a2)]),38)); return [S,E,W];};
+    return {P,Hw,Ht,Kw,Kt,Aw,At,N,Hd,t,armL:arm(-20),armR:arm(20),
+      kneeFlex:180-ang(sub(Hw,Kw),sub(Aw,Kw)),
+      hipFlex:180-ang(t,[0,Kw[1]-Hw[1],Kw[2]-Hw[2]]), // sagittal-plane hip flexion
+      trailKnee:ang(sub(Ht,Kt),sub(At,Kt))};
+  }
+  const F=p=>[160+p[0],300-p[1]];
+  const S=p=>[140+p[2],300-p[1]];
+  const r=n=>n.toFixed(1);
+  const ln=(a,b,c,w,ex)=>`<line x1="${r(a[0])}" y1="${r(a[1])}" x2="${r(b[0])}" y2="${r(b[1])}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" ${ex||''}/>`;
+  const dotc=(a,rad,c)=>`<circle cx="${r(a[0])}" cy="${r(a[1])}" r="${rad}" fill="${c}"/>`;
+  const txt=(x,y,s,c,anc)=>`<text x="${r(x)}" y="${r(y)}" font-size="11" fill="${c}" text-anchor="${anc||'middle'}">${s}</text>`;
+  const poly=(pts,c,ex)=>`<polygon points="${pts.map(q=>r(q[0])+','+r(q[1])).join(' ')}" fill="${c}" ${ex||''}/>`;
+
+  function figure(o,V,front,ghost){
+    let out='';
+    const c=ghost?RED:INK;
+    const gx=ghost?'stroke-dasharray="6 5" opacity="0.85"':'';
+    const lw=ghost?3:6, aw=ghost?3:4;
+    const far=(!front&&!ghost)?'opacity="0.35"':'';
+    // trailing leg (far side in side view)
+    out+=ln(V(o.Ht),V(o.Kt),c,lw,ghost?gx:far)+ln(V(o.Kt),V(o.At),c,lw,ghost?gx:far);
+    if(!ghost){
+      const a=V(o.At);
+      out+=front?poly([[a[0]-7,308],[a[0]+7,308],[a[0],299]],INK,far):poly([[a[0]-7,308],[a[0]+24,308],[a[0],299]],INK,far);
+      out+=dotc(V(o.Kt),3.5,'#F1EFE8')+`<circle cx="${r(V(o.Kt)[0])}" cy="${r(V(o.Kt)[1])}" r="3.5" fill="none" stroke="${INK}" stroke-width="1.5" ${far}/>`;
+    }
+    if(front) out+=ln(V(o.Ht),V(o.Hw),c,lw,gx);
+    // trunk + head
+    out+=ln(V(o.P),V(o.N),c,lw,gx);
+    if(ghost){const h=V(o.Hd); out+=`<circle cx="${r(h[0])}" cy="${r(h[1])}" r="11" fill="none" stroke="${RED}" stroke-width="2" stroke-dasharray="4 3"/>`;}
+    else out+=dotc(V(o.Hd),11,INK);
+    // arms
+    if(!ghost){
+      if(front) out+=ln(V(o.armL[0]),V(o.armR[0]),INK,4);
+      [o.armL,o.armR].forEach((A,i)=>{const fx=(!front&&i===0)?'opacity="0.35"':'';
+        out+=ln(V(A[0]),V(A[1]),INK,aw,fx)+ln(V(A[1]),V(A[2]),INK,aw,fx);});
+    }
+    // working leg (near side)
+    out+=ln(V(o.Hw),V(o.Kw),c,lw,gx)+ln(V(o.Kw),V(o.Aw),c,lw,gx);
+    if(!ghost){
+      const a=V(o.Aw);
+      out+=front?poly([[a[0]-7,308],[a[0]+7,308],[a[0],299]],INK):poly([[a[0]-7,308],[a[0]+24,308],[a[0],299]],INK);
+      [o.Hw,o.Kw,o.Aw,o.P,o.N].forEach(j=>{out+=dotc(V(j),3.5,'#F1EFE8')+`<circle cx="${r(V(j)[0])}" cy="${r(V(j)[1])}" r="3.5" fill="none" stroke="${INK}" stroke-width="1.5"/>`;});
+    }
+    return out;
+  }
+
+  let p=0, playing=true, last=null;
+  function render(){
+    const seg=Math.floor(p)%4, f=p-Math.floor(p);
+    const side=seg<2?-1:1, down=(seg%2===0);
+    const s=down?ease(f):1-ease(f);
+    const o=pose(s,side,false), bad=chk.checked?pose(s,side,true):null;
+    const who=side<0?'right':'left', other=side<0?'left':'right';
+    // ---- front view ----
+    let fr='';
+    const aw=F(o.Aw), kw=F(o.Kw), at=F(o.At), pc=F(o.P);
+    fr+=ln([aw[0],302],[aw[0],kw[1]-14],TEAL,1.5,'stroke-dasharray="4 4"');
+    fr+=txt(aw[0],325,'knee over toes',TEAL);
+    fr+=ln([at[0],306],[at[0]+14,306],TEAL,2);
+    fr+=txt(at[0],325,'straight leg, foot flat',TEAL);
+    if(s>0.12){
+      fr+=`<line x1="160" y1="24" x2="${r(pc[0])}" y2="24" stroke="${TEAL}" stroke-width="2" marker-end="url(#sidesquat-ah)" opacity="${Math.min(1,s*1.5).toFixed(2)}"/>`;
+      fr+=txt(160,16,'shift hips to the '+who,TEAL);
+    }
+    if(bad){fr+=figure(bad,F,true,true); fr+=txt(side<0?310:10,44,'knee caves in',RED,side<0?'end':'start');}
+    fr+=figure(o,F,true,false);
+    gF.innerHTML=fr;
+    // ---- side view ----
+    let sd='';
+    const toeX=140+22;
+    sd+=ln([toeX,302],[toeX,S(o.Kw)[1]-14],TEAL,1.5,'stroke-dasharray="4 4"');
+    sd+=txt(toeX,325,'knee ≈ over toes',TEAL);
+    const ps=S(o.P), ns=S(o.N);
+    // back line parallel to the trunk, offset behind it
+    const tx=ns[0]-ps[0], ty=ns[1]-ps[1], tl=Math.hypot(tx,ty)||1, off=12;
+    const bx=ty/tl*off, by=-tx/tl*off; // perpendicular pointing behind the back
+    sd+=ln([ps[0]+bx,ps[1]+by],[ns[0]+bx,ns[1]+by],TEAL,2,'opacity="0.8"');
+    sd+=txt(ns[0]+bx-6,ns[1]+by-6,'chest up, spine neutral',TEAL,'end');
+    if(s>0.25){
+      sd+=`<line x1="${r(ps[0]-6)}" y1="${r(ps[1]+14)}" x2="${r(ps[0]-34)}" y2="${r(ps[1]+14)}" stroke="${TEAL}" stroke-width="2" marker-end="url(#sidesquat-ah2)" opacity="${Math.min(1,s).toFixed(2)}"/>`;
+      sd+=txt(ps[0]-4,ps[1]+30,'hips back',TEAL,'end');
+    }
+    if(bad){sd+=figure(bad,S,false,true); sd+=txt(310,44,'chest collapses',RED,'end');}
+    sd+=figure(o,S,false,false);
+    gS.innerHTML=sd;
+    phaseEl.textContent=down
+      ? `Lowering to the ${who}: hips sit back and down over the ${who} foot, ${other} leg stays straight`
+      : `Pushing back to center: drive through the ${who} foot, chest up, then switch sides`;
+    r1.textContent=Math.round(o.kneeFlex)+'°';
+    r2.textContent=Math.round(o.hipFlex)+'°';
+    r3.textContent=Math.round(o.trailKnee)+'°';
+  }
+  function tick(ts){
+    if(last===null) last=ts;
+    const dt=Math.min(0.1,(ts-last)/1000); last=ts;
+    if(playing){p+=dt*parseFloat(spd.value); if(p>=4) p-=4; render();}
+    requestAnimationFrame(tick);
+  }
+  btn.addEventListener('click',()=>{playing=!playing; btn.textContent=playing?'Pause':'Play';});
+  chk.addEventListener('change',render);
+  render();
+  requestAnimationFrame(tick);
+})();</script>
+</section>

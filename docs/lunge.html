@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Forward lunge</title>
+<style>
+body{margin:0;background:#fff;color:#2C2C2A;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;line-height:1.5}
+main{max-width:760px;margin:0 auto;padding:2rem 1rem 4rem}
+button{font:inherit;font-size:14px;padding:6px 14px;border:0.5px solid #B4B2A9;border-radius:8px;background:transparent;color:#2C2C2A;cursor:pointer}
+button:hover{background:#F1EFE8}
+input[type=range]{accent-color:#1D9E75} input[type=checkbox]{accent-color:#E24B4A}
+a{color:#185FA5}
+</style></head><body><main>
+<p style="font-size:14px;"><a href="index.html">All exercises</a></p><section class="ex" id="ex-lunge">
+<h2 style="font-size:18px;font-weight:500;margin:0 0 4px;">Forward lunge</h2>
+<p style="font-size:14px;color:#5F5E5A;margin:0 0 12px;">Long step, drop straight down to two 90° knees with the front knee stacked over the ankle, then push back through the front heel.</p>
+<div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:0 0 12px;">
+  <button id="lunge-play" type="button">Pause</button>
+  <label style="display:flex;gap:8px;align-items:center;font-size:13px;color:#5F5E5A;">Speed <input id="lunge-speed" type="range" min="0.2" max="1.5" step="0.1" value="0.6"></label>
+  <label style="display:flex;gap:6px;align-items:center;font-size:13px;color:#5F5E5A;"><input id="lunge-mistake" type="checkbox"> Show common mistake</label>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;">
+  <div style="background:#F1EFE8;border-radius:12px;padding:8px;">
+    <div style="font-size:13px;color:#5F5E5A;margin:0 0 4px;">Side view</div>
+    <svg id="lunge-side" viewBox="0 0 320 330" width="100%" role="img" aria-label="Side view of a forward lunge">
+      <defs><marker id="lunge-ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1D9E75"/></marker></defs>
+      <line x1="0" y1="310" x2="320" y2="310" stroke="#D3D1C7" stroke-width="2"/>
+      <g id="lunge-side-g"></g>
+    </svg>
+  </div>
+  <div style="background:#F1EFE8;border-radius:12px;padding:8px;">
+    <div style="font-size:13px;color:#5F5E5A;margin:0 0 4px;">Front view</div>
+    <svg id="lunge-front" viewBox="0 0 320 330" width="100%" role="img" aria-label="Front view of a forward lunge">
+      <rect x="0" y="270" width="320" height="40" fill="#D3D1C7" opacity="0.3"/>
+      <line x1="0" y1="310" x2="320" y2="310" stroke="#D3D1C7" stroke-width="2"/>
+      <g id="lunge-front-g"></g>
+    </svg>
+  </div>
+</div>
+<p id="lunge-phase" style="font-size:14px;margin:12px 0;">Standing tall: feet hip-width apart, torso upright, core braced</p>
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;">
+  <div style="background:#F1EFE8;border-radius:8px;padding:10px 12px;"><div style="font-size:13px;color:#5F5E5A;">Front knee flexion</div><div id="lunge-fk" style="font-size:20px;font-weight:500;">0°</div></div>
+  <div style="background:#F1EFE8;border-radius:8px;padding:10px 12px;"><div style="font-size:13px;color:#5F5E5A;">Back knee flexion</div><div id="lunge-bk" style="font-size:20px;font-weight:500;">0°</div></div>
+  <div style="background:#F1EFE8;border-radius:8px;padding:10px 12px;"><div style="font-size:13px;color:#5F5E5A;">Front hip flexion</div><div id="lunge-fh" style="font-size:20px;font-weight:500;">0°</div></div>
+</div>
+<script>(()=>{
+const root=document.getElementById('ex-lunge');
+const $=s=>root.querySelector(s);
+const sideG=$('#lunge-side-g'),frontG=$('#lunge-front-g'),phaseEl=$('#lunge-phase');
+const btn=$('#lunge-play'),spd=$('#lunge-speed'),chk=$('#lunge-mistake');
+const fkEl=$('#lunge-fk'),bkEl=$('#lunge-bk'),fhEl=$('#lunge-fh');
+const INK='#2C2C2A',TEAL='#1D9E75',RED='#E24B4A';
+const D2R=Math.PI/180,L=70,TOR=80,BACKX=110,CYCLE=5;
+const SEG=[[0,0.5,'stand'],[0.5,1.4,'step'],[1.4,2.3,'lower'],[2.3,2.7,'hold'],[2.7,3.6,'rise'],[3.6,4.5,'back'],[4.5,5,'stand']];
+const TEXT={stand:'Standing tall: feet hip-width apart, torso upright, core braced',
+ step:'Step forward: long stride, land heel first, feet stay hip-width apart',
+ lower:'Lowering: drop straight down, front knee stays stacked over the ankle',
+ hold:'Bottom: both knees about 90°, back knee hovers just above the floor',
+ rise:'Rising: push through the front heel, torso stays upright',
+ back:'Step back: drive off the front foot and return to standing'};
+const CFG={
+ good:{k0:[110,160],k1:[195,195],k2:[200,230],step:160,lean1:0,lean2:2,heel:0,phi1:30,phi2:45},
+ bad:{k0:[110,160],k1:[160,188],k2:[165,222],step:95,lean1:12,lean2:28,heel:16,phi1:25,phi2:40}};
+const clamp01=t=>Math.max(0,Math.min(1,t));
+const ease=t=>(1-Math.cos(Math.PI*clamp01(t)))/2;
+const rot=(v,a)=>{const c=Math.cos(a*D2R),s=Math.sin(a*D2R);return[v[0]*c-v[1]*s,v[0]*s+v[1]*c];};
+const add=(a,b)=>[a[0]+b[0],a[1]+b[1]];
+const f1=n=>n.toFixed(1);
+function state(c){
+  for(const [a,b,n] of SEG){ if(c>=a&&c<b){const t=(c-a)/(b-a);
+    if(n==='step')return{s:ease(t),dep:0,n};
+    if(n==='lower')return{s:1,dep:ease(t),n};
+    if(n==='hold')return{s:1,dep:1,n};
+    if(n==='rise')return{s:1,dep:1-ease(t),n};
+    if(n==='back')return{s:1-ease(t),dep:0,n};
+    return{s:0,dep:0,n};}}
+  return{s:0,dep:0,n:'stand'};
+}
+function foot(a0,psi){const toe=[a0[0]+24,a0[1]+9];return{toe,ankle:add(toe,rot([-24,-9],psi)),heel:add(toe,rot([-30,0],psi))};}
+function ik(h,a){
+  const dx=a[0]-h[0],dy=a[1]-h[1],D=Math.hypot(dx,dy)||1e-6,d=Math.min(D,2*L-0.01);
+  const ux=dx/D,uy=dy/D,m=d/2,hh=Math.sqrt(L*L-m*m);
+  return[h[0]+ux*m+uy*hh,h[1]+uy*m-ux*hh];
+}
+function pose(cfg,s,dep){
+  const hip=[cfg.k0[0]+(cfg.k1[0]-cfg.k0[0])*s+(cfg.k2[0]-cfg.k1[0])*dep,cfg.k0[1]+(cfg.k1[1]-cfg.k0[1])*s+(cfg.k2[1]-cfg.k1[1])*dep];
+  const ff=foot([BACKX+cfg.step*s,300-22*Math.sin(Math.PI*s)],cfg.heel*dep);
+  const bf=foot([BACKX,300],cfg.phi1*s+(cfg.phi2-cfg.phi1)*dep);
+  const lean=(cfg.lean1*s+(cfg.lean2-cfg.lean1)*dep)*D2R;
+  const up=[Math.sin(lean),-Math.cos(lean)];
+  const sh=[hip[0]+up[0]*TOR,hip[1]+up[1]*TOR];
+  const head=[hip[0]+up[0]*(TOR+19),hip[1]+up[1]*(TOR+19)];
+  const arm=(a1,a2)=>{const e=[sh[0]+48*Math.sin(lean+a1*D2R),sh[1]+48*Math.cos(lean+a1*D2R)];return[e,[e[0]+44*Math.sin(lean+a2*D2R),e[1]+44*Math.cos(lean+a2*D2R)]];};
+  return{hip,sh,head,ff,bf,fk:ik(hip,ff.ankle),bk:ik(hip,bf.ankle),na:arm(8,24),fa:arm(-6,8),lean};
+}
+function ang(a,o,b){const v1=[a[0]-o[0],a[1]-o[1]],v2=[b[0]-o[0],b[1]-o[1]];
+  const c=(v1[0]*v2[0]+v1[1]*v2[1])/(Math.hypot(...v1)*Math.hypot(...v2));return Math.acos(Math.max(-1,Math.min(1,c)))/D2R;}
+const flex=(a,o,b)=>180-ang(a,o,b);
+function ln(a,b,col,w,extra){return`<line x1="${f1(a[0])}" y1="${f1(a[1])}" x2="${f1(b[0])}" y2="${f1(b[1])}" stroke="${col}" stroke-width="${w}" stroke-linecap="round" ${extra||''}/>`;}
+function dot(p,r,col,ghost){return ghost?`<circle cx="${f1(p[0])}" cy="${f1(p[1])}" r="${r}" fill="none" stroke="${col}" stroke-width="1.5" stroke-dasharray="3 3"/>`:`<circle cx="${f1(p[0])}" cy="${f1(p[1])}" r="${r}" fill="${col}"/>`;}
+function poly(pts,col,ghost){const d=pts.map(p=>f1(p[0])+','+f1(p[1])).join(' ');return ghost?`<polygon points="${d}" fill="none" stroke="${col}" stroke-width="1.5" stroke-dasharray="3 3"/>`:`<polygon points="${d}" fill="${col}" stroke="${col}" stroke-width="2" stroke-linejoin="round"/>`;}
+function txt(x,y,s,col,anchor){return`<text x="${f1(x)}" y="${f1(y)}" font-size="11" fill="${col}" text-anchor="${anchor||'middle'}">${s}</text>`;}
+function figSide(P,ghost){
+  const col=ghost?RED:INK,ex=ghost?'stroke-dasharray="6 5"':'',fo=ghost?'':'opacity="0.45"';
+  let o='';
+  o+=`<g ${fo}>`+ln(P.hip,P.bk,col,6,ex)+ln(P.bk,P.bf.ankle,col,6,ex)+poly([P.bf.ankle,P.bf.heel,P.bf.toe],col,ghost)+ln(P.sh,P.fa[0],col,4,ex)+ln(P.fa[0],P.fa[1],col,4,ex)+(ghost?'':dot(P.bk,3.5,col))+'</g>';
+  o+=ln(P.hip,P.sh,col,6,ex);
+  o+=ln(P.hip,P.fk,col,6,ex)+ln(P.fk,P.ff.ankle,col,6,ex)+poly([P.ff.ankle,P.ff.heel,P.ff.toe],col,ghost);
+  o+=ln(P.sh,P.na[0],col,4,ex)+ln(P.na[0],P.na[1],col,4,ex);
+  if(!ghost)o+=dot(P.hip,4,col)+dot(P.fk,4,col)+dot(P.sh,3.5,col)+dot(P.na[0],3,col)+dot(P.ff.ankle,3,col);
+  o+=dot(P.head,11,col,ghost);
+  return o;
+}
+function rightMark(j,a,b,size){const u=[a[0]-j[0],a[1]-j[1]],w=[b[0]-j[0],b[1]-j[1]],lu=Math.hypot(...u),lw=Math.hypot(...w);
+  const p1=[j[0]+u[0]/lu*size,j[1]+u[1]/lu*size],p3=[j[0]+w[0]/lw*size,j[1]+w[1]/lw*size],p2=[p1[0]+p3[0]-j[0],p1[1]+p3[1]-j[1]];
+  return`<polyline points="${f1(p1[0])},${f1(p1[1])} ${f1(p2[0])},${f1(p2[1])} ${f1(p3[0])},${f1(p3[1])}" fill="none" stroke="${TEAL}" stroke-width="1.5"/>`;}
+function guidesSide(P,st){
+  let o='';
+  const headTop=P.head[1]-11;
+  o+=ln([P.hip[0],P.hip[1]],[P.hip[0],headTop-4],TEAL,1.5,'stroke-dasharray="4 4" opacity="0.8"');
+  o+=txt(P.hip[0],headTop-10,'torso upright',TEAL);
+  if(st.s>0.95){const ax=P.ff.ankle[0],op=Math.min(1,(st.s-0.95)/0.05);
+    o+=`<g opacity="${op.toFixed(2)}">`+ln([ax,214],[ax,309],TEAL,1.5,'stroke-dasharray="4 4"')+txt(Math.min(314,ax+40),206,'knee over ankle',TEAL,'end')+'</g>';}
+  if(st.dep>0.6){const op=((st.dep-0.6)/0.4).toFixed(2);
+    o+=`<g opacity="${op}">`+rightMark(P.fk,P.hip,P.ff.ankle,10)+txt(P.fk[0]+10,P.fk[1]-6,'90°',TEAL,'start')
+      +rightMark(P.bk,P.hip,P.bf.ankle,10)+txt(P.bk[0]+14,P.bk[1]-10,'90°',TEAL,'start')
+      +ln([P.bk[0]-10,306],[P.bk[0]+10,306],TEAL,1.5)+txt(P.bk[0]-14,324,'back knee hovers',TEAL,'end')+'</g>';}
+  if(st.n==='rise'){const hx=P.ff.heel[0]-8;
+    o+=ln([hx,298],[hx,264],TEAL,2,'marker-end="url(#lunge-ah)"')+txt(314,324,'push through heel',TEAL,'end');}
+  return o;
+}
+const Y=p=>0.9*(p[1]-300)+282+0.18*(p[0]-190);
+function frontPts(P,dep,ghost){
+  const v=ghost?16*dep:0,tilt=ghost?5*dep:0,hy=Y(P.hip);
+  return{hipF:[142,hy-tilt],hipB:[178,hy+tilt],pel:[160,hy],kF:[142+v,Y(P.fk)],aF:[142,Y(P.ff.ankle)],tF:Y(P.ff.toe),
+    kB:[178,Y(P.bk)],aB:[178,Y(P.bf.ankle)],tB:Y(P.bf.toe),neck:[160,Y(P.sh)],head:[160,Y(P.head)],
+    shL:[135,Y(P.sh)],shR:[185,Y(P.sh)],eL:[131,Y(P.na[0])],wL:[129,Y(P.na[1])],eR:[189,Y(P.fa[0])],wR:[191,Y(P.fa[1])]};
+}
+function figFront(F,ghost){
+  const col=ghost?RED:INK,ex=ghost?'stroke-dasharray="6 5"':'';
+  let o='';
+  o+=ln(F.hipB,F.kB,col,6,ex)+ln(F.kB,F.aB,col,6,ex)+poly([F.aB,[F.aB[0]-7,F.tB],[F.aB[0]+7,F.tB]],col,ghost);
+  o+=ln(F.hipF,F.kF,col,6,ex)+ln(F.kF,F.aF,col,6,ex)+poly([F.aF,[F.aF[0]-8,F.tF],[F.aF[0]+8,F.tF]],col,ghost);
+  o+=ln(F.hipF,F.hipB,col,6,ex)+ln(F.pel,F.neck,col,6,ex)+ln(F.shL,F.shR,col,6,ex);
+  o+=ln(F.shL,F.eL,col,4,ex)+ln(F.eL,F.wL,col,4,ex)+ln(F.shR,F.eR,col,4,ex)+ln(F.eR,F.wR,col,4,ex);
+  if(!ghost)o+=dot(F.kF,4,col)+dot(F.kB,4,col)+dot(F.hipF,3.5,col)+dot(F.hipB,3.5,col);
+  o+=dot(F.head,11,col,ghost);
+  return o;
+}
+function guidesFront(F){
+  let o='';
+  o+=ln([142,F.hipF[1]-8],[142,309],TEAL,1.5,'stroke-dasharray="4 4" opacity="0.8"')+txt(142,324,'knee over 2nd toe',TEAL);
+  o+=ln([118,F.pel[1]],[202,F.pel[1]],TEAL,1.5,'stroke-dasharray="4 4" opacity="0.8"')+txt(206,F.pel[1]+4,'hips level',TEAL,'start');
+  return o;
+}
+let p=0,running=true,last=null,lastName='';
+function render(){
+  const c=p%CYCLE,st=state(c),P=pose(CFG.good,st.s,st.dep),F=frontPts(P,st.dep,false);
+  let s='',f='';
+  if(chk.checked){const G=pose(CFG.bad,st.s,st.dep),GF=frontPts(G,st.dep,true);
+    s+=figSide(G,true)+txt(8,20,'mistake: short step, knee past toes, torso tips',RED,'start');
+    f+=figFront(GF,true)+txt(8,20,'mistake: knee caves in, hip drops',RED,'start');}
+  s+=guidesSide(P,st)+figSide(P,false);
+  f+=guidesFront(F)+figFront(F,false);
+  sideG.innerHTML=s;frontG.innerHTML=f;
+  if(st.n!==lastName){phaseEl.textContent=TEXT[st.n];lastName=st.n;}
+  const down=[P.hip[0]-(P.sh[0]-P.hip[0]),P.hip[1]-(P.sh[1]-P.hip[1])];
+  fkEl.textContent=Math.round(flex(P.hip,P.fk,P.ff.ankle))+'°';
+  bkEl.textContent=Math.round(flex(P.hip,P.bk,P.bf.ankle))+'°';
+  fhEl.textContent=Math.round(ang(P.fk,P.hip,down))+'°';
+}
+function loop(t){
+  if(last===null)last=t;
+  const dt=Math.min(0.1,(t-last)/1000);last=t;
+  if(running){p+=dt*parseFloat(spd.value);render();}
+  requestAnimationFrame(loop);
+}
+btn.addEventListener('click',()=>{running=!running;btn.textContent=running?'Pause':'Play';});
+chk.addEventListener('change',render);
+render();requestAnimationFrame(loop);
+})();</script>
+</section>
+<details style="margin:12px 0 0;font-size:14px;"><summary style="cursor:pointer;color:#5F5E5A;">Cues and common mistakes</summary><p style="margin:8px 0 4px;font-weight:500;color:#0F6E56;">Cues</p><ul style="margin:0;"><li>Torso upright</li><li>Lower straight down until both knees are about 90 degrees</li><li>Front knee stacked over the ankle (teal vertical guide)</li><li>Back knee hovers just above the floor, front heel down</li><li>Front knee tracks over the second toe, hips level (front view)</li></ul><p style="margin:8px 0 4px;font-weight:500;color:#A32D2D;">Common mistakes</p><ul style="margin:0;"><li>See the in-page ghost: front knee drifting / collapsing out of line</li></ul></details></main></body></html>

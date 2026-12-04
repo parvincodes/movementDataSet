@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Standing overhead press</title>
+<style>
+body{margin:0;background:#fff;color:#2C2C2A;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;line-height:1.5}
+main{max-width:760px;margin:0 auto;padding:2rem 1rem 4rem}
+button{font:inherit;font-size:14px;padding:6px 14px;border:0.5px solid #B4B2A9;border-radius:8px;background:transparent;color:#2C2C2A;cursor:pointer}
+button:hover{background:#F1EFE8}
+input[type=range]{accent-color:#1D9E75} input[type=checkbox]{accent-color:#E24B4A}
+a{color:#185FA5}
+</style></head><body><main>
+<p style="font-size:14px;"><a href="index.html">All exercises</a></p><section class="ex" id="ex-press">
+  <h2 style="font-size:18px;font-weight:500;margin:0 0 4px;">Standing overhead press</h2>
+  <p style="font-size:14px;color:#5F5E5A;margin:0 0 12px;">Brace glutes and core, keep ribs down, and press straight up until the weight sits over mid-foot with arms by the ears.</p>
+  <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:0 0 12px;">
+    <button id="press-play" type="button">Pause</button>
+    <label style="display:flex;gap:8px;align-items:center;font-size:13px;color:#5F5E5A;">Speed
+      <input id="press-speed" type="range" min="0.2" max="1.5" step="0.1" value="0.6">
+    </label>
+    <label style="display:flex;gap:6px;align-items:center;font-size:13px;color:#5F5E5A;">
+      <input id="press-mistake" type="checkbox"> Show common mistake
+    </label>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;">
+    <div style="background:#F1EFE8;border-radius:12px;padding:8px;">
+      <div style="font-size:13px;color:#5F5E5A;margin:0 0 4px;">Front view</div>
+      <svg id="press-front" viewBox="0 0 320 330" width="100%" role="img" aria-label="Front view of the overhead press"></svg>
+    </div>
+    <div style="background:#F1EFE8;border-radius:12px;padding:8px;">
+      <div style="font-size:13px;color:#5F5E5A;margin:0 0 4px;">Side view</div>
+      <svg id="press-side" viewBox="0 0 320 330" width="100%" role="img" aria-label="Side view of the overhead press"></svg>
+    </div>
+  </div>
+  <p id="press-phase" style="font-size:14px;margin:12px 0;">Set: weight at shoulder height, wrists stacked over elbows</p>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;">
+    <div style="background:#F1EFE8;border-radius:8px;padding:10px 12px;">
+      <div style="font-size:13px;color:#5F5E5A;">Elbow flexion</div>
+      <div id="press-elbow" style="font-size:20px;font-weight:500;">0°</div>
+    </div>
+    <div style="background:#F1EFE8;border-radius:8px;padding:10px 12px;">
+      <div style="font-size:13px;color:#5F5E5A;">Shoulder flexion/abduction</div>
+      <div id="press-shoulder" style="font-size:20px;font-weight:500;">0°</div>
+    </div>
+    <div style="background:#F1EFE8;border-radius:8px;padding:10px 12px;">
+      <div style="font-size:13px;color:#5F5E5A;">Trunk lean</div>
+      <div id="press-trunk" style="font-size:20px;font-weight:500;">0°</div>
+    </div>
+  </div>
+<script>(()=>{
+  const root=document.getElementById('ex-press');
+  if(!root) return;
+  const $=s=>root.querySelector(s);
+  const svgF=$('#press-front'), svgS=$('#press-side');
+  const btn=$('#press-play'), speedEl=$('#press-speed'), mistakeEl=$('#press-mistake');
+  const phaseEl=$('#press-phase'), elbowEl=$('#press-elbow'), shEl=$('#press-shoulder'), trunkEl=$('#press-trunk');
+
+  const INK='#2C2C2A', GROUND='#D3D1C7', MUTED='#888780', TEAL='#1D9E75', RED='#E24B4A';
+  const GY=310, ANK_Y=300;
+  const SHANK=50, THIGH=52, TRUNK=80, BODY=SHANK+THIGH+TRUNK, UA=36, FA=34;
+  const D2R=Math.PI/180;
+
+  const ease=t=>(1-Math.cos(Math.PI*Math.max(0,Math.min(1,t))))/2;
+  const sstep=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t);};
+  const f1=v=>Math.round(v*10)/10;
+
+  // phase p in [0,1): hold, press, lockout, lower, hold
+  function phaseInfo(p){
+    if(p<0.08) return {e:0,name:'Set: weight at shoulder height, wrists stacked over elbows, glutes and core braced'};
+    if(p<0.45) return {e:ease((p-0.08)/0.37),name:'Pressing: shoulders flex and abduct, elbows extend, weight travels straight up'};
+    if(p<0.55) return {e:1,name:'Lockout: elbows straight, arms by the ears, weight over mid-foot'};
+    if(p<0.92) return {e:1-ease((p-0.55)/0.37),name:'Lowering: control the weight back to shoulder height, ribs stay down'};
+    return {e:0,name:'Set: weight at shoulder height, wrists stacked over elbows, glutes and core braced'};
+  }
+
+  // Arm in body frame relative to the shoulder: f forward, u up, l lateral (outward).
+  // Forearm stays vertical (wrist stacked over elbow) in both views.
+  function arm(e){
+    const f=8-7*e;                 // elbow forward of shoulder
+    const wuV=16+53*e;             // wrist height if forearm vertical
+    const eu=wuV-FA;               // elbow height above shoulder
+    const l=Math.sqrt(Math.max(0,UA*UA-f*f-eu*eu));
+    // forearm vertical through the press, aligning with the upper arm at lockout
+    const k=sstep(0.75,1,e);
+    let d=[k*f/UA,(1-k)+k*eu/UA,k*l/UA];
+    const m=Math.hypot(d[0],d[1],d[2]); d=d.map(v=>v/m);
+    const wf=f+FA*d[0], wu=eu+FA*d[1], wl=l+FA*d[2];
+    const cosE=(f*d[0]+eu*d[1]+l*d[2])/UA;
+    const elbowFlex=Math.acos(Math.max(-1,Math.min(1,cosE)))/D2R;       // 0 = locked out
+    const shoulderElev=Math.acos(Math.max(-1,Math.min(1,-eu/UA)))/D2R;  // upper arm vs. hanging position
+    return {f,eu,l,wf,wu,wl,elbowFlex,shoulderElev};
+  }
+
+  const NS='http://www.w3.org/2000/svg';
+  function el(tag,attrs,parent,text){
+    const n=document.createElementNS(NS,tag);
+    for(const k in attrs) n.setAttribute(k,attrs[k]);
+    if(text!=null) n.textContent=text;
+    parent.appendChild(n); return n;
+  }
+  const line=(g,a,b,c,w,extra)=>el('line',Object.assign({x1:f1(a[0]),y1:f1(a[1]),x2:f1(b[0]),y2:f1(b[1]),stroke:c,'stroke-width':w,'stroke-linecap':'round'},extra||{}),g);
+  const dot=(g,p,r,c,extra)=>el('circle',Object.assign({cx:f1(p[0]),cy:f1(p[1]),r:r,fill:c},extra||{}),g);
+  const label=(g,x,y,t,c,anchor)=>el('text',{x:x,y:y,fill:c,'font-size':11,'font-weight':400,'text-anchor':anchor||'start'},g,t);
+
+  // ---------- Side view (facing right) ----------
+  const AX=150, MX=156; // ankle x, mid-foot x
+  function sideGeom(e){
+    const A=arm(e);
+    const rel=(MX-8+6*e)-AX;                 // shoulder x relative to ankle
+    const phi=Math.asin(rel/BODY);           // whole-body lean from ankle (tiny)
+    const s=Math.sin(phi), c=Math.cos(phi);
+    const ank=[AX,ANK_Y];
+    const knee=[AX+SHANK*s,ANK_Y-SHANK*c];
+    const hip=[AX+(SHANK+THIGH)*s,ANK_Y-(SHANK+THIGH)*c];
+    const sh=[AX+BODY*s,ANK_Y-BODY*c];
+    const elb=[sh[0]+A.f,sh[1]-A.eu];
+    const wr=[sh[0]+A.wf,sh[1]-A.wu];
+    // head: slightly back while the weight passes the face, then "through" at lockout
+    const hx=-5*Math.sin(Math.PI*Math.min(1,e/0.75))+2*sstep(0.7,1,e);
+    const neck=[sh[0]+1,sh[1]-12];
+    const head=[sh[0]+3+hx,sh[1]-26];
+    return {A,phi,ank,knee,hip,sh,elb,wr,neck,head};
+  }
+
+  function drawSide(e,showMistake){
+    while(svgS.firstChild) svgS.removeChild(svgS.firstChild);
+    const g=el('g',{},svgS);
+    const G=sideGeom(e);
+    // ground
+    line(g,[20,GY],[300,GY],GROUND,2);
+    // teal: weight path over mid-foot
+    line(g,[MX,GY],[MX,34],TEAL,1.5,{'stroke-dasharray':'4 4'});
+    label(g,MX+8,30,'Weight path over mid-foot',TEAL);
+    dot(g,[MX,GY],3,TEAL);
+    // teal: stacked body line (no arch) ankle-hip-shoulder
+    line(g,[G.ank[0]-16,G.ank[1]],[G.sh[0]-16,G.sh[1]+6],TEAL,1.5,{'stroke-dasharray':'2 4'});
+    label(g,20,176,'Ribs down,',TEAL);
+    label(g,20,190,'no low-back arch',TEAL);
+    label(g,20,214,'Glutes + core',TEAL);
+    label(g,20,228,'braced',TEAL);
+
+    // mistake ghost: low back arches, ribs flare, shoulders fall behind the hips
+    if(showMistake){
+      const gg=el('g',{opacity:0.9},g);
+      const dash={'stroke-dasharray':'5 4'};
+      const hipG=[G.hip[0]+9,G.hip[1]+1];
+      const lean=-16*D2R;
+      const shG=[hipG[0]+TRUNK*Math.sin(lean),hipG[1]-TRUNK*Math.cos(lean)];
+      const kneeG=[G.knee[0]+4,G.knee[1]];
+      line(gg,G.ank,kneeG,RED,4,dash);
+      line(gg,kneeG,hipG,RED,4,dash);
+      const mid=[(hipG[0]+shG[0])/2+12,(hipG[1]+shG[1])/2+6];
+      el('path',{d:`M${f1(hipG[0])} ${f1(hipG[1])} Q${f1(mid[0])} ${f1(mid[1])} ${f1(shG[0])} ${f1(shG[1])}`,fill:'none',stroke:RED,'stroke-width':4,'stroke-linecap':'round','stroke-dasharray':'5 4'},gg);
+      const elbG=[shG[0]+G.A.f,shG[1]-G.A.eu], wrG=[shG[0]+G.A.wf,shG[1]-G.A.wu];
+      line(gg,shG,elbG,RED,3,dash);
+      line(gg,elbG,wrG,RED,3,dash);
+      el('circle',{cx:f1(wrG[0]),cy:f1(wrG[1]-5),r:6,fill:'none',stroke:RED,'stroke-width':2,'stroke-dasharray':'3 3'},gg);
+      el('circle',{cx:f1(shG[0]-2),cy:f1(shG[1]-26),r:11,fill:'none',stroke:RED,'stroke-width':2,'stroke-dasharray':'3 3'},gg);
+      label(gg,206,170,'Ribs flare,',RED);
+      label(gg,206,184,'low back arches',RED);
+    }
+
+    // figure
+    // foot
+    el('polygon',{points:`${AX},${ANK_Y} ${AX-10},${GY-1} ${AX+24},${GY-1}`,fill:INK},g);
+    line(g,G.ank,G.knee,INK,6);
+    line(g,G.knee,G.hip,INK,6);
+    line(g,G.hip,G.sh,INK,6);
+    line(g,G.sh,G.neck,INK,5);
+    dot(g,G.head,11,INK);
+    line(g,G.sh,G.elb,INK,4);
+    line(g,G.elb,G.wr,INK,4);
+    [G.ank,G.knee,G.hip,G.sh,G.elb,G.wr].forEach(p=>dot(g,p,3.5,'#F1EFE8',{stroke:INK,'stroke-width':2}));
+    // dumbbell (end-on, held in the hand)
+    dot(g,[G.wr[0],G.wr[1]-5],6.5,INK);
+    dot(g,[G.wr[0],G.wr[1]-5],2.5,'#F1EFE8');
+
+    // teal: wrist stacked over elbow cue (low/mid range)
+    if(e<0.85){
+      label(g,G.elb[0]+12,G.elb[1]+4,'Wrist over elbow',TEAL);
+    } else {
+      label(g,20,64,'Elbows locked,',TEAL);
+      label(g,20,78,'arms by the ears',TEAL);
+    }
+    return G;
+  }
+
+  // ---------- Front view ----------
+  const CX=160, SHW=20, HIPW=12, FOOTW=14;
+  function drawFront(e,showMistake,G){
+    while(svgF.firstChild) svgF.removeChild(svgF.firstChild);
+    const g=el('g',{},svgF);
+    const A=G.A;
+    const shY=G.sh[1], hipY=G.hip[1], kneeY=G.knee[1];
+    line(g,[20,GY],[300,GY],GROUND,2);
+    // teal: hip-width stance bracket
+    line(g,[CX-FOOTW,GY+6],[CX+FOOTW,GY+6],TEAL,1.5);
+    line(g,[CX-FOOTW,GY+2],[CX-FOOTW,GY+10],TEAL,1.5);
+    line(g,[CX+FOOTW,GY+2],[CX+FOOTW,GY+10],TEAL,1.5);
+    label(g,CX+FOOTW+8,GY+14,'Feet hip width',TEAL);
+
+    const sides=[-1,1];
+    // teal vertical stack guides through elbow and wrist
+    sides.forEach(sd=>{
+      const x=CX+sd*(SHW+A.wl);
+      line(g,[x,shY-A.eu+14],[x,shY-A.wu-16],TEAL,1.5,{'stroke-dasharray':'4 4'});
+    });
+    label(g,20,30,e<0.85?'Wrists stacked over elbows':'Arms by the ears, elbows locked',TEAL);
+
+    if(showMistake){
+      const gg=el('g',{},g);
+      sides.forEach(sd=>{
+        el('path',{d:`M${CX+sd*8} ${f1(shY+26)} Q${CX+sd*30} ${f1(shY+30)} ${CX+sd*30} ${f1(shY+52)}`,fill:'none',stroke:RED,'stroke-width':2.5,'stroke-dasharray':'5 4','stroke-linecap':'round'},gg);
+      });
+      label(gg,206,shY+64,'Ribs flare up',RED);
+      label(gg,206,shY+78,'(arch: see side)',RED);
+    }
+
+    // legs
+    sides.forEach(sd=>{
+      const ank=[CX+sd*FOOTW,ANK_Y], knee=[CX+sd*13,kneeY], hip=[CX+sd*HIPW,hipY];
+      el('polygon',{points:`${ank[0]},${ank[1]} ${ank[0]-6},${GY-1} ${ank[0]+6},${GY-1}`,fill:INK},g);
+      line(g,ank,knee,INK,6);
+      line(g,knee,hip,INK,6);
+      dot(g,ank,3.5,'#F1EFE8',{stroke:INK,'stroke-width':2});
+      dot(g,knee,3.5,'#F1EFE8',{stroke:INK,'stroke-width':2});
+    });
+    line(g,[CX-HIPW,hipY],[CX+HIPW,hipY],INK,6);
+    line(g,[CX,hipY],[CX,shY],INK,6);
+    line(g,[CX-SHW,shY],[CX+SHW,shY],INK,6);
+    line(g,[CX,shY],[CX,shY-12],INK,5);
+    dot(g,[CX,shY-26],11,INK);
+    // arms + dumbbells
+    sides.forEach(sd=>{
+      const sh=[CX+sd*SHW,shY];
+      const elb=[CX+sd*(SHW+A.l),shY-A.eu];
+      const wr=[CX+sd*(SHW+A.wl),shY-A.wu];
+      line(g,sh,elb,INK,4);
+      line(g,elb,wr,INK,4);
+      [sh,elb,wr].forEach(p=>dot(g,p,3.5,'#F1EFE8',{stroke:INK,'stroke-width':2}));
+      const dy=wr[1]-5;
+      line(g,[wr[0]-8,dy],[wr[0]+8,dy],INK,3);
+      el('rect',{x:f1(wr[0]-11),y:f1(dy-6),width:5,height:12,rx:1.5,fill:INK},g);
+      el('rect',{x:f1(wr[0]+6),y:f1(dy-6),width:5,height:12,rx:1.5,fill:INK},g);
+    });
+    [[CX-HIPW,hipY],[CX+HIPW,hipY]].forEach(p=>dot(g,p,3.5,'#F1EFE8',{stroke:INK,'stroke-width':2}));
+  }
+
+  let p=0, playing=true, last=null;
+  function render(){
+    const info=phaseInfo(p);
+    const show=mistakeEl.checked;
+    const G=drawSide(info.e,show);
+    drawFront(info.e,show,G);
+    phaseEl.textContent=info.name;
+    elbowEl.textContent=Math.round(G.A.elbowFlex)+'°';
+    shEl.textContent=Math.round(G.A.shoulderElev)+'°';
+    const lean=Math.round(G.phi/D2R);
+    trunkEl.textContent=(lean===0?0:lean)+'°';
+  }
+  function tick(t){
+    if(last==null) last=t;
+    const dt=Math.min(0.1,(t-last)/1000); last=t;
+    if(playing){
+      p=(p+dt*parseFloat(speedEl.value)*0.3)%1;
+      render();
+    }
+    requestAnimationFrame(tick);
+  }
+  btn.addEventListener('click',()=>{playing=!playing;btn.textContent=playing?'Pause':'Play';last=null;});
+  mistakeEl.addEventListener('change',render);
+  speedEl.addEventListener('input',()=>{if(!playing) render();});
+  render();
+  requestAnimationFrame(tick);
+})();</script>
+</section>
+<details style="margin:12px 0 0;font-size:14px;"><summary style="cursor:pointer;color:#5F5E5A;">Cues and common mistakes</summary><p style="margin:8px 0 4px;font-weight:500;color:#0F6E56;">Cues</p><ul style="margin:0;"><li>Feet hip width, glutes and core braced, ribs down</li><li>Start at shoulder height with wrists stacked over elbows (teal guides)</li><li>Press straight up; weight finishes over mid-foot (teal line)</li><li>Head moves slightly back, then through; arms by the ears, elbows locked</li></ul><p style="margin:8px 0 4px;font-weight:500;color:#A32D2D;">Common mistakes</p><ul style="margin:0;"><li>Lower back arches / ribs flare, trunk leans back, weight ends behind mid-foot</li></ul></details></main></body></html>

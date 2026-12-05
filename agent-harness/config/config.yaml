@@ -1,0 +1,61 @@
+# Agent Harness Configuration for Movement Dataset
+
+# Model mappings - cheaper models for simpler tasks
+models:
+  research: "claude-sonnet-4-5-20250929"      # Deep research work
+  animation: "claude-haiku-4-5-20251001"      # Code generation
+  validation: "claude-haiku-4-5-20251001"     # Validation logic
+  dataset: "claude-haiku-4-5-20251001"        # JSON manipulation
+
+# Agent configurations
+agents:
+  research:
+    name: "Exercise Research Agent"
+    model: "claude-sonnet-4-5-20250929"
+    purpose: "Research and compile functional exercise specifications"
+    temperature: 0.7
+    max_tokens: 4000
+
+  animation:
+    name: "Animation Generation Agent"
+    model: "claude-haiku-4-5-20251001"
+    purpose: "Generate SVG animation HTML code following SPEC.md"
+    temperature: 0.5
+    max_tokens: 8000
+
+  validation:
+    name: "Animation Validation Agent"
+    model: "claude-haiku-4-5-20251001"
+    purpose: "Validate animation HTML against SPEC.md conventions"
+    temperature: 0.3
+    max_tokens: 2000
+
+  dataset:
+    name: "Dataset Management Agent"
+    model: "claude-haiku-4-5-20251001"
+    purpose: "Update exercises.json with new exercise metadata"
+    temperature: 0.3
+    max_tokens: 2000
+
+# Paths
+paths:
+  repo_root: "../.."
+  spec_file: "../../animations/SPEC.md"
+  dataset_file: "../../data/exercises.json"
+  animations_dir: "../../animations"
+  docs_dir: "../../docs"
+  output_dir: "./output"
+
+# Workflow settings
+workflow:
+  parallel_animations: true
+  max_parallel_agents: 3
+  validate_before_commit: true
+  auto_build: true
+  auto_commit: true
+
+# API settings
+api:
+  timeout: 60
+  retries: 3
+  retry_delay: 2

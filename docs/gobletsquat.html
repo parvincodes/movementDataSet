@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Goblet squat</title>
+<style>
+body{margin:0;background:#fff;color:#2C2C2A;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;line-height:1.5}
+main{max-width:760px;margin:0 auto;padding:2rem 1rem 4rem}
+button{font:inherit;font-size:14px;padding:6px 14px;border:0.5px solid #B4B2A9;border-radius:8px;background:transparent;color:#2C2C2A;cursor:pointer}
+button:hover{background:#F1EFE8}
+input[type=range]{accent-color:#1D9E75} input[type=checkbox]{accent-color:#E24B4A}
+a{color:#185FA5}
+</style></head><body><main>
+<p style="font-size:14px;"><a href="index.html">All exercises</a></p><section class="ex" id="ex-gobletsquat">
+  <h2 style="font-size:18px;font-weight:500;margin:0 0 4px;">Goblet squat</h2>
+  <p style="font-size:14px;color:#5F5E5A;margin:0 0 12px;">Upright torso, elbows tucked, full depth, knees tracking over toes, chest up.</p>
+  <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:0 0 12px;">
+    <button id="gobletsquat-play" type="button">Pause</button>
+    <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:#5F5E5A;">Speed
+      <input id="gobletsquat-speed" type="range" min="0.2" max="1.5" step="0.1" value="0.6">
+    </label>
+    <label style="display:flex;align-items:center;gap:6px;font-size:13px;color:#5F5E5A;">
+      <input id="gobletsquat-ghost" type="checkbox"> Show common mistake
+    </label>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;">
+    <div style="background:#F1EFE8;border-radius:12px;padding:8px;">
+      <div style="font-size:13px;color:#5F5E5A;margin:0 0 4px;">Front view</div>
+      <svg id="gobletsquat-front" viewBox="0 0 320 330" width="100%" role="img" aria-label="Front view of goblet squat"></svg>
+    </div>
+    <div style="background:#F1EFE8;border-radius:12px;padding:8px;">
+      <div style="font-size:13px;color:#5F5E5A;margin:0 0 4px;">Side view</div>
+      <svg id="gobletsquat-side" viewBox="0 0 320 330" width="100%" role="img" aria-label="Side view of goblet squat"></svg>
+    </div>
+  </div>
+  <p id="gobletsquat-phase" style="font-size:14px;margin:12px 0;">Lowering: chest stays up, full depth</p>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;">
+    <div style="background:#F1EFE8;border-radius:8px;padding:10px 12px;">
+      <div style="font-size:13px;color:#5F5E5A;">Torso angle</div>
+      <div id="gobletsquat-torso" style="font-size:20px;font-weight:500;">0°</div>
+    </div>
+    <div style="background:#F1EFE8;border-radius:8px;padding:10px 12px;">
+      <div style="font-size:13px;color:#5F5E5A;">Knee angle</div>
+      <div id="gobletsquat-knee" style="font-size:20px;font-weight:500;">0°</div>
+    </div>
+    <div style="background:#F1EFE8;border-radius:8px;padding:10px 12px;">
+      <div style="font-size:13px;color:#5F5E5A;">Hip angle</div>
+      <div id="gobletsquat-hip" style="font-size:20px;font-weight:500;">0°</div>
+    </div>
+  </div>
+<script>(()=>{
+  const root=document.getElementById('ex-gobletsquat');
+  if(!root) return;
+  const $=s=>root.querySelector(s);
+  const front=$('#gobletsquat-front'), side=$('#gobletsquat-side');
+  const btn=$('#gobletsquat-play'), speedEl=$('#gobletsquat-speed'), ghostEl=$('#gobletsquat-ghost');
+  const phaseEl=$('#gobletsquat-phase'), torsoEl=$('#gobletsquat-torso'), kneeEl=$('#gobletsquat-knee'), hipEl=$('#gobletsquat-hip');
+
+  const INK='#2C2C2A', GROUND='#D3D1C7', MUTED='#888780', TEAL='#1D9E75', RED='#E24B4A';
+  const GY=310;
+  const SHIN=78, THIGH=85, TORSO=95, UARM=48, FARM=46, NECK=10, HR=11;
+  const R=Math.PI/180;
+  const f=n=>n.toFixed(1);
+
+  const ln=(x1,y1,x2,y2,c,w,dash,op)=>`<line x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2)}" y2="${f(y2)}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"${dash?` stroke-dasharray="${dash}"`:''}${op!=null?` opacity="${op}"`:''}/>`;
+  const dot=(x,y,r,c,fill)=>`<circle cx="${f(x)}" cy="${f(y)}" r="${r}" fill="${fill||c}" stroke="${c}" stroke-width="2"/>`;
+  const txt=(x,y,s,c,anchor)=>`<text x="${f(x)}" y="${f(y)}" font-size="11" fill="${c}" text-anchor="${anchor||'start'}">${s}</text>`;
+  const defs=`<defs><marker id="gobletsquat-ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="${TEAL}"/></marker></defs>`;
+
+  function pose(s){
+    const a=2+33*s;
+    const th=95*s;
+    const ph=a+1;
+    const psi=5+70*s;
+    return {a,th,ph,psi};
+  }
+
+  function sideFK(P,ax,ay){
+    const K={x:ax+SHIN*Math.sin(P.a*R),y:ay-SHIN*Math.cos(P.a*R)};
+    const H={x:K.x-THIGH*Math.sin(P.th*R),y:K.y-THIGH*Math.cos(P.th*R)};
+    const S={x:H.x+TORSO*Math.sin(P.ph*R),y:H.y-TORSO*Math.cos(P.ph*R)};
+    const hl=P.ph*0.75;
+    const Hd={x:S.x+(NECK+HR)*Math.sin(hl*R),y:S.y-(NECK+HR)*Math.cos(hl*R)};
+    const E={x:S.x+UARM*Math.sin(P.psi*R),y:S.y+UARM*Math.cos(P.psi*R)};
+    const fa=P.psi+6;
+    const W={x:E.x+FARM*Math.sin(fa*R),y:E.y+FARM*Math.cos(fa*R)};
+    return {A:{x:ax,y:ay},K,H,S,Hd,E,W};
+  }
+
+  function angleAt(p,q,r){
+    const v1x=p.x-q.x,v1y=p.y-q.y,v2x=r.x-q.x,v2y=r.y-q.y;
+    const c=(v1x*v2x+v1y*v2y)/(Math.hypot(v1x,v1y)*Math.hypot(v2x,v2y));
+    return Math.acos(Math.max(-1,Math.min(1,c)))/R;
+  }
+
+  function drawSide(s,ghost,J){
+    const AX=160, AY=298;
+    let o=defs;
+    o+=ln(10,GY,310,GY,GROUND,2);
+    o+=ln(170,GY,170,22,TEAL,1.5,'5 4');
+    o+=txt(174,318,'midfoot',TEAL,'start');
+    o+=txt(166,30,'chest up',TEAL,'end');
+
+    const off=(p,q,d)=>{const dx=q.x-p.x,dy=q.y-p.y,L=Math.hypot(dx,dy),nx=-dy/L*d,ny=dx/L*d;return [p.x+nx,p.y+ny,q.x+nx,q.y+ny];};
+    const sh=off(J.A,J.K,-11);
+    o+=ln(sh[0]+(sh[2]-sh[0])*0.15,sh[1]+(sh[3]-sh[1])*0.15,sh[0]+(sh[2]-sh[0])*0.9,sh[1]+(sh[3]-sh[1])*0.9,TEAL,2.5);
+    const tb=off(J.H,J.S,11);
+    o+=ln(tb[0]+(tb[2]-tb[0])*0.15,tb[1]+(tb[3]-tb[1])*0.15,tb[0]+(tb[2]-tb[0])*0.75,tb[1]+(tb[3]-tb[1])*0.75,TEAL,2.5);
+
+    const fig=(c,dash,off_x)=>{
+      let q='';
+      const foot=`<polygon points="${AX-10+off_x},${GY} ${AX+26+off_x},${GY} ${AX+off_x},${AY}" fill="${c}"/>`;
+      q+=foot;
+      q+=ln(J.A.x+off_x,J.A.y,J.K.x+off_x,J.K.y,c,6,dash);
+      q+=ln(J.K.x+off_x,J.K.y,J.H.x+off_x,J.H.y,c,6,dash);
+      q+=ln(J.H.x+off_x,J.H.y,J.S.x+off_x,J.S.y,c,6,dash);
+      q+=ln(J.S.x+off_x,J.S.y,J.E.x+off_x,J.E.y,c,4,dash);
+      q+=ln(J.E.x+off_x,J.E.y,J.W.x+off_x,J.W.y,c,4,dash);
+      const kettlebell_x=J.W.x+off_x+8, kettlebell_y=J.W.y+10;
+      q+=`<rect x="${f(kettlebell_x-8)}" y="${f(kettlebell_y-6)}" width="16" height="12" fill="${c}" rx="1"/>`;
+      if(dash) q+=`<circle cx="${f(J.Hd.x+off_x)}" cy="${f(J.Hd.y)}" r="${HR}" fill="none" stroke="${c}" stroke-width="2" stroke-dasharray="${dash}"/>`;
+      else {
+        q+=`<circle cx="${f(J.Hd.x+off_x)}" cy="${f(J.Hd.y)}" r="${HR}" fill="${c}"/>`;
+        [J.A,J.K,J.H,J.S,J.E].forEach(p=>{q+=dot(p.x+off_x,p.y,3.5,c,'#F1EFE8');});
+      }
+      o+=q;
+    };
+
+    if(ghost){
+      const G={a:pose(s).a+15*s,th:pose(s).th*0.9,ph:pose(s).ph*0.5,psi:pose(s).psi*0.6};
+      const GJ=sideFK(G,AX,AY);
+      fig(RED,'4 4',0);
+      if(s>0.3) o+=txt(GJ.S.x+15,GJ.S.y-20,'rounded back',RED,'start');
+    }else{
+      fig(INK,null,0);
+    }
+
+    side.innerHTML=o;
+  }
+
+  function drawFront(s,J){
+    const C=160, ankL=32, hipL=18, shL=30;
+    const kStand=hipL+(ankL-hipL)*THIGH/(THIGH+SHIN);
+    const kneeL=kStand+(ankL-1-kStand)*s;
+    let o=defs;
+    o+=ln(10,GY,310,GY,GROUND,2);
+    [-1,1].forEach(sg=>{
+      const tx=C+sg*(ankL);
+      o+=ln(tx,GY-2,tx,192,TEAL,1.5,'5 4');
+    });
+    o+=txt(C+ankL+4,190,'knees over toes',TEAL,'start');
+
+    const fig=(c,dash,kL)=>{
+      let q='';
+      [-1,1].forEach(sg=>{
+        const A={x:C+sg*ankL,y:GY};
+        const K={x:C+sg*kL,y:J.K.y};
+        const H={x:C+sg*hipL,y:J.H.y};
+        const S={x:C+sg*shL,y:J.S.y};
+        const E={x:C+sg*(shL-2),y:S.y+UARM*Math.cos(J.psi*R)};
+        const W={x:C+sg*(shL-6),y:E.y+FARM*Math.cos((J.psi+6)*R)};
+        const kettlebell_x=C+sg*(shL-6), kettlebell_y=S.y+UARM+8;
+
+        if(dash){
+          q+=`<polyline points="${f(A.x)},${f(A.y)} ${f(A.x+sg*5)},${f(GY)}" fill="none" stroke="${c}" stroke-width="4" stroke-linecap="round" stroke-dasharray="${dash}"/>`;
+        }else{
+          q+=`<polygon points="${f(A.x-sg*5)},${GY} ${f(A.x+sg*5)},${GY} ${f(A.x)},${f(A.y)}" fill="${c}"/>`;
+        }
+        q+=ln(A.x,A.y,K.x,K.y,c,6,dash);
+        q+=ln(K.x,K.y,H.x,H.y,c,6,dash);
+        q+=ln(S.x,S.y,E.x,E.y,c,4,dash);
+        q+=ln(E.x,E.y,W.x,W.y,c,4,dash);
+        q+=`<rect x="${f(kettlebell_x-6)}" y="${f(kettlebell_y-5)}" width="12" height="10" fill="${c}" rx="1"/>`;
+      });
+      const L={A:{x:C-ankL,y:GY},K:{x:C-kneeL,y:J.K.y},H:{x:C-hipL,y:J.H.y},S:{x:C-shL,y:J.S.y}};
+      const Rt={A:{x:C+ankL,y:GY},K:{x:C+kneeL,y:J.K.y},H:{x:C+hipL,y:J.H.y},S:{x:C+shL,y:J.S.y}};
+      q+=ln(L.H.x,L.H.y,Rt.H.x,Rt.H.y,c,6,dash);
+      q+=ln(L.S.x,L.S.y,Rt.S.x,Rt.S.y,c,6,dash);
+      q+=ln(C,(L.H.y+Rt.H.y)/2,C,L.S.y,c,6,dash);
+      const hy=L.S.y-(NECK+HR);
+      if(dash) q+=`<circle cx="${C}" cy="${f(hy)}" r="${HR}" fill="none" stroke="${c}" stroke-width="2" stroke-dasharray="${dash}"/>`;
+      else {
+        q+=`<circle cx="${C}" cy="${f(hy)}" r="${HR}" fill="${c}"/>`;
+        [[L,Rt],[L,Rt]].forEach(pair=>{pair[0]={A:L.A,K:L.K,H:L.H,S:L.S};pair[1]={A:Rt.A,K:Rt.K,H:Rt.H,S:Rt.S};
+          [pair[0],pair[1]].forEach(p=>[p.A,p.K,p.H,p.S].forEach(z=>{q+=dot(z.x,z.y,3.5,c,'#F1EFE8');}));});
+      }
+      o+=q;
+    };
+
+    const P=pose(s);
+    fig(INK,null,kneeL);
+    front.innerHTML=o;
+  }
+
+  const ease=u=>(1-Math.cos(Math.PI*u))/2;
+  function depthAt(p){
+    if(p<0.1) return [0,'top'];
+    if(p<0.5) return [ease((p-0.1)/0.4),'down'];
+    if(p<0.6) return [1,'bottom'];
+    if(p<0.95) return [1-ease((p-0.6)/0.35),'up'];
+    return [0,'top'];
+  }
+
+  let p=0, playing=true, last=null;
+  function render(){
+    const [s,ph]=depthAt(p);
+    const P=pose(s);
+    const J=sideFK(P,160,298);
+    J.psi=P.psi;
+    drawSide(s,ghostEl.checked,J);
+    drawFront(s,J);
+    phaseEl.textContent=ph==='down'?'Lowering: chest stays up':'Driving: full depth achieved';
+    torsoEl.textContent=Math.round(P.ph)+'°';
+    kneeEl.textContent=Math.round(180-angleAt(J.H,J.K,J.A))+'°';
+    hipEl.textContent=Math.round(180-angleAt(J.S,J.H,J.K))+'°';
+  }
+  function tick(t){
+    if(last==null) last=t;
+    const dt=Math.min(0.1,(t-last)/1000); last=t;
+    if(playing){ p=(p+dt*parseFloat(speedEl.value)/4)%1; render(); }
+    requestAnimationFrame(tick);
+  }
+  btn.addEventListener('click',()=>{playing=!playing;btn.textContent=playing?'Pause':'Play';});
+  ghostEl.addEventListener('change',render);
+  render();
+  requestAnimationFrame(tick);
+})();</script>
+</section><details style="margin:12px 0 0;font-size:14px;"><summary style="cursor:pointer;color:#5F5E5A;">Cues and common mistakes</summary><p style="margin:8px 0 4px;font-weight:500;color:#0F6E56;">Cues</p><ul style="margin:0;"><li>Hold kettlebell or weight at chest with both hands</li><li>Elbows tucked near ribs</li><li>Chest stays up throughout</li><li>Full depth squat with thighs at or below parallel</li><li>Knees track over toes (front view)</li></ul><p style="margin:8px 0 4px;font-weight:500;color:#A32D2D;">Common mistakes</p><ul style="margin:0;"><li>Upper back rounds and collapses</li><li>Elbows flare out to sides</li><li>Knees cave inward (valgus)</li><li>Insufficient depth</li><li>Weight pulls torso forward</li></ul></details></main></body></html>

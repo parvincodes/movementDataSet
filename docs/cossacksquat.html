@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cossack squat</title>
+<style>
+body{margin:0;background:#fff;color:#2C2C2A;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;line-height:1.5}
+main{max-width:760px;margin:0 auto;padding:2rem 1rem 4rem}
+button{font:inherit;font-size:14px;padding:6px 14px;border:0.5px solid #B4B2A9;border-radius:8px;background:transparent;color:#2C2C2A;cursor:pointer}
+button:hover{background:#F1EFE8}
+input[type=range]{accent-color:#1D9E75} input[type=checkbox]{accent-color:#E24B4A}
+a{color:#185FA5}
+</style></head><body><main>
+<p style="font-size:14px;"><a href="index.html">All exercises</a></p><section class="ex" id="ex-cossacksquat">
+  <h2 style="font-size:18px;font-weight:500;margin:0 0 4px;">Cossack squat</h2>
+  <p style="font-size:14px;color:#5F5E5A;margin:0 0 12px;">Deep bend on loaded side, extended leg stays straight, pelvis neutral, forward lean minimal.</p>
+  <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:0 0 12px;">
+    <button id="cossacksquat-play" type="button">Pause</button>
+    <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:#5F5E5A;">Speed
+      <input id="cossacksquat-speed" type="range" min="0.2" max="1.5" step="0.1" value="0.6">
+    </label>
+    <label style="display:flex;align-items:center;gap:6px;font-size:13px;color:#5F5E5A;">
+      <input id="cossacksquat-ghost" type="checkbox"> Show common mistake
+    </label>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;">
+    <div style="background:#F1EFE8;border-radius:12px;padding:8px;">
+      <div style="font-size:13px;color:#5F5E5A;margin:0 0 4px;">Front view</div>
+      <svg id="cossacksquat-front" viewBox="0 0 320 330" width="100%" role="img" aria-label="Front view of cossack squat"></svg>
+    </div>
+    <div style="background:#F1EFE8;border-radius:12px;padding:8px;">
+      <div style="font-size:13px;color:#5F5E5A;margin:0 0 4px;">Top view</div>
+      <svg id="cossacksquat-top" viewBox="0 0 320 330" width="100%" role="img" aria-label="Top view of cossack squat"></svg>
+    </div>
+  </div>
+  <p id="cossacksquat-phase" style="font-size:14px;margin:12px 0;">Shifting: load one side, extend opposite leg</p>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;">
+    <div style="background:#F1EFE8;border-radius:8px;padding:10px 12px;">
+      <div style="font-size:13px;color:#5F5E5A;">Bent knee</div>
+      <div id="cossacksquat-knee" style="font-size:20px;font-weight:500;">0°</div>
+    </div>
+    <div style="background:#F1EFE8;border-radius:8px;padding:10px 12px;">
+      <div style="font-size:13px;color:#5F5E5A;">Extended leg</div>
+      <div id="cossacksquat-ext" style="font-size:20px;font-weight:500;">0°</div>
+    </div>
+    <div style="background:#F1EFE8;border-radius:8px;padding:10px 12px;">
+      <div style="font-size:13px;color:#5F5E5A;">Forward lean</div>
+      <div id="cossacksquat-lean" style="font-size:20px;font-weight:500;">0°</div>
+    </div>
+  </div>
+<script>(()=>{
+  const root=document.getElementById('ex-cossacksquat');
+  if(!root) return;
+  const $=s=>root.querySelector(s);
+  const front=$('#cossacksquat-front'), top=$('#cossacksquat-top');
+  const btn=$('#cossacksquat-play'), speedEl=$('#cossacksquat-speed'), ghostEl=$('#cossacksquat-ghost');
+  const phaseEl=$('#cossacksquat-phase'), kneeEl=$('#cossacksquat-knee'), extEl=$('#cossacksquat-ext'), leanEl=$('#cossacksquat-lean');
+
+  const INK='#2C2C2A', GROUND='#D3D1C7', MUTED='#888780', TEAL='#1D9E75', RED='#E24B4A';
+  const GY=310;
+  const SHIN=78, THIGH=85, TORSO=95, UARM=48, FARM=46, NECK=10, HR=11;
+  const R=Math.PI/180;
+  const f=n=>n.toFixed(1);
+
+  const ln=(x1,y1,x2,y2,c,w,dash,op)=>`<line x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2)}" y2="${f(y2)}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"${dash?` stroke-dasharray="${dash}"`:''}${op!=null?` opacity="${op}"`:''}/>`;
+  const dot=(x,y,r,c,fill)=>`<circle cx="${f(x)}" cy="${f(y)}" r="${r}" fill="${fill||c}" stroke="${c}" stroke-width="2"/>`;
+  const txt=(x,y,s,c,anchor)=>`<text x="${f(x)}" y="${f(y)}" font-size="11" fill="${c}" text-anchor="${anchor||'start'}">${s}</text>`;
+  const defs=`<defs><marker id="cossacksquat-ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="${TEAL}"/></marker></defs>`;
+
+  function pose(p){
+    // p = cycle position (0-1)
+    // 0-0.5: shift to right, 0.5-1: shift to left
+    let s=0;
+    let side=1; // 1 for right, -1 for left
+    if(p<0.5){
+      s=p*2;
+      side=1;
+    }else{
+      s=(1-p)*2;
+      side=-1;
+    }
+    const bent_knee_angle=90+40*s;
+    const ext_hip_angle=180-45*s;
+    const lean=5*s;
+    return {s,side,bent_knee_angle,ext_hip_angle,lean};
+  }
+
+  function drawFront(p,ghost){
+    const P=pose(p);
+    const C=160;
+    let o=defs;
+    o+=ln(10,GY,310,GY,GROUND,2);
+    o+=txt(C,326,'feet wide',TEAL,'middle');
+
+    const fig=(c,dash,knee_ang,ext_ang,leanAmt)=>{
+      let q='';
+      const bent_x=C+P.side*45;
+      const ext_x=C-P.side*50;
+
+      // Bent side
+      const bent_A={x:bent_x,y:GY};
+      const bent_K={x:bent_x+P.side*8,y:GY-SHIN*Math.cos(knee_ang*0.5*R)};
+      const bent_H={x:bent_x+P.side*12,y:bent_K.y-THIGH*0.8};
+
+      // Extended side
+      const ext_A={x:ext_x,y:GY};
+      const ext_K={x:ext_x,y:GY-SHIN*0.3};
+      const ext_H={x:ext_x,y:GY-THIGH*0.5};
+
+      // Torso
+      const mid_H={x:(bent_H.x+ext_H.x)/2,y:(bent_H.y+ext_H.y)/2-15};
+      const S={x:mid_H.x+leanAmt*3,y:mid_H.y-TORSO};
+
+      if(dash){
+        q+=`<polyline points="${f(bent_A.x)},${f(bent_A.y)} ${f(bent_A.x+P.side*5)},${f(GY)}" fill="none" stroke="${c}" stroke-width="4" stroke-linecap="round" stroke-dasharray="${dash}"/>`;
+        q+=`<polyline points="${f(ext_A.x)},${f(ext_A.y)} ${f(ext_A.x-P.side*5)},${f(GY)}" fill="none" stroke="${c}" stroke-width="4" stroke-linecap="round" stroke-dasharray="${dash}"/>`;
+      }else{
+        q+=`<polygon points="${f(bent_A.x-P.side*5)},${GY} ${f(bent_A.x+P.side*5)},${GY} ${f(bent_A.x)},${f(bent_A.y)}" fill="${c}"/>`;
+        q+=`<polygon points="${f(ext_A.x-5)},${GY} ${f(ext_A.x+5)},${GY} ${f(ext_A.x)},${f(ext_A.y)}" fill="${c}"/>`;
+      }
+
+      // Bent leg
+      q+=ln(bent_A.x,bent_A.y,bent_K.x,bent_K.y,c,6,dash);
+      q+=ln(bent_K.x,bent_K.y,bent_H.x,bent_H.y,c,6,dash);
+
+      // Extended leg
+      q+=ln(ext_A.x,ext_A.y,ext_K.x,ext_K.y,c,6,dash);
+      q+=ln(ext_K.x,ext_K.y,ext_H.x,ext_H.y,c,6,dash);
+
+      // Torso
+      q+=ln(bent_H.x,bent_H.y,ext_H.x,ext_H.y,c,6,dash);
+      q+=ln((bent_H.x+ext_H.x)/2,(bent_H.y+ext_H.y)/2,S.x,S.y,c,6,dash);
+
+      // Arms
+      const E={x:S.x+UARM*Math.sin(80*R),y:S.y+UARM*Math.cos(80*R)};
+      const W={x:E.x+FARM*Math.sin(90*R),y:E.y+FARM*Math.cos(90*R)};
+      q+=ln(S.x,S.y,E.x,E.y,c,4,dash);
+      q+=ln(E.x,E.y,W.x,W.y,c,4,dash);
+
+      // Head
+      const hy=S.y-(NECK+HR);
+      if(dash) q+=`<circle cx="${f(S.x)}" cy="${f(hy)}" r="${HR}" fill="none" stroke="${c}" stroke-width="2" stroke-dasharray="${dash}"/>`;
+      else q+=`<circle cx="${f(S.x)}" cy="${f(hy)}" r="${HR}" fill="${c}"/>`;
+
+      o+=q;
+    };
+
+    if(ghost){
+      const cave_knee=P.bent_knee_angle+15;
+      const fwd_lean=P.lean+8;
+      fig(RED,'4 4',cave_knee,P.ext_hip_angle,fwd_lean);
+    }
+    fig(INK,null,P.bent_knee_angle,P.ext_hip_angle,P.lean);
+    front.innerHTML=o;
+  }
+
+  function drawTop(p,ghost){
+    const P=pose(p);
+    const C=160;
+    const cy=160;
+    let o=defs;
+    o+=txt(C,20,'View from above',MUTED,'middle');
+    o+=ln(10,cy,310,cy,GROUND,1);
+    o+=ln(C,10,C,310,GROUND,1);
+
+    const fig=(c,dash)=>{
+      let q='';
+      const bent_x=C+P.side*50;
+      const bent_y=cy+30;
+      const ext_x=C-P.side*50;
+      const ext_y=cy-40;
+
+      // Bent leg
+      const bent_A={x:bent_x,y:bent_y};
+      const bent_K={x:bent_x+P.side*12,y:bent_y+8};
+
+      // Extended leg
+      const ext_A={x:ext_x,y:ext_y};
+      const ext_K={x:ext_x,y:ext_y-50};
+
+      // Center (torso)
+      const ctr={x:C,y:cy};
+
+      if(dash){
+        q+=`<circle cx="${f(bent_A.x)}" cy="${f(bent_A.y)}" r="6" fill="none" stroke="${c}" stroke-width="2" stroke-dasharray="${dash}"/>`;
+        q+=`<circle cx="${f(ext_A.x)}" cy="${f(ext_A.y)}" r="6" fill="none" stroke="${c}" stroke-width="2" stroke-dasharray="${dash}"/>`;
+      }else{
+        q+=`<circle cx="${f(bent_A.x)}" cy="${f(bent_A.y)}" r="6" fill="${c}"/>`;
+        q+=`<circle cx="${f(ext_A.x)}" cy="${f(ext_A.y)}" r="6" fill="${c}"/>`;
+      }
+
+      q+=ln(ctr.x,ctr.y,bent_K.x,bent_K.y,c,5,dash);
+      q+=ln(ctr.x,ctr.y,ext_K.x,ext_K.y,c,5,dash);
+      q+=ln(bent_A.x,bent_A.y,bent_K.x,bent_K.y,c,6,dash);
+      q+=ln(ext_A.x,ext_A.y,ext_K.x,ext_K.y,c,6,dash);
+
+      o+=q;
+    };
+
+    if(ghost){
+      fig(RED,'4 4');
+    }
+    fig(INK,null);
+    top.innerHTML=o;
+  }
+
+  let p_cycle=0, playing=true, last=null;
+  function render(){
+    const ghost=ghostEl.checked;
+    drawFront(p_cycle,ghost);
+    drawTop(p_cycle,ghost);
+    phaseEl.textContent='Shifting: load one side, extend opposite leg';
+    kneeEl.textContent=Math.round(pose(p_cycle).bent_knee_angle)+'°';
+    extEl.textContent=Math.round(pose(p_cycle).ext_hip_angle)+'°';
+    leanEl.textContent=Math.round(pose(p_cycle).lean)+'°';
+  }
+  function tick(t){
+    if(last==null) last=t;
+    const dt=Math.min(0.1,(t-last)/1000); last=t;
+    if(playing){ p_cycle=(p_cycle+dt*parseFloat(speedEl.value)/4)%1; render(); }
+    requestAnimationFrame(tick);
+  }
+  btn.addEventListener('click',()=>{playing=!playing;btn.textContent=playing?'Pause':'Play';});
+  ghostEl.addEventListener('change',render);
+  render();
+  requestAnimationFrame(tick);
+})();</script>
+</section><details style="margin:12px 0 0;font-size:14px;"><summary style="cursor:pointer;color:#5F5E5A;">Cues and common mistakes</summary><p style="margin:8px 0 4px;font-weight:500;color:#0F6E56;">Cues</p><ul style="margin:0;"><li>Wide stance with feet flat</li><li>Deep squat on loaded side, shin stays vertical</li><li>Extended leg stays straight with hip extended</li><li>Pelvis stays level and neutral</li><li>Minimal forward lean from the hips</li></ul><p style="margin:8px 0 4px;font-weight:500;color:#A32D2D;">Common mistakes</p><ul style="margin:0;"><li>Insufficient depth on bent leg</li><li>Extended leg bends or collapses</li><li>Excessive forward lean</li><li>Knees cave inward on bent side</li></ul></details></main></body></html>

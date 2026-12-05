@@ -1,0 +1,204 @@
+<section class="ex" id="ex-farmerswalk">
+  <h2 style="font-size:18px;font-weight:500;margin:0 0 4px;">Farmers walk</h2>
+  <p style="font-size:14px;color:#5F5E5A;margin:0 0 12px;">Upright posture, shoulders packed down, core engaged, steady walk with weights at sides.</p>
+  <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:0 0 12px;">
+    <button id="farmerswalk-play" type="button">Pause</button>
+    <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:#5F5E5A;">Speed
+      <input id="farmerswalk-speed" type="range" min="0.2" max="1.5" step="0.1" value="0.6">
+    </label>
+    <label style="display:flex;align-items:center;gap:6px;font-size:13px;color:#5F5E5A;">
+      <input id="farmerswalk-ghost" type="checkbox"> Show common mistake
+    </label>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;">
+    <div style="background:#F1EFE8;border-radius:12px;padding:8px;">
+      <div style="font-size:13px;color:#5F5E5A;margin:0 0 4px;">Front view</div>
+      <svg id="farmerswalk-front" viewBox="0 0 320 330" width="100%" role="img" aria-label="Front view of farmers walk"></svg>
+    </div>
+    <div style="background:#F1EFE8;border-radius:12px;padding:8px;">
+      <div style="font-size:13px;color:#5F5E5A;margin:0 0 4px;">Side view</div>
+      <svg id="farmerswalk-side" viewBox="0 0 320 330" width="100%" role="img" aria-label="Side view of farmers walk"></svg>
+    </div>
+  </div>
+  <p id="farmerswalk-phase" style="font-size:14px;margin:12px 0;">Walking: steady pace, shoulders level, chest up</p>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;">
+    <div style="background:#F1EFE8;border-radius:8px;padding:10px 12px;">
+      <div style="font-size:13px;color:#5F5E5A;">Torso lean</div>
+      <div id="farmerswalk-torso" style="font-size:20px;font-weight:500;">0°</div>
+    </div>
+    <div style="background:#F1EFE8;border-radius:8px;padding:10px 12px;">
+      <div style="font-size:13px;color:#5F5E5A;">Shoulder L-R</div>
+      <div id="farmerswalk-shoulder" style="font-size:20px;font-weight:500;">0°</div>
+    </div>
+    <div style="background:#F1EFE8;border-radius:8px;padding:10px 12px;">
+      <div style="font-size:13px;color:#5F5E5A;">Arm angle</div>
+      <div id="farmerswalk-arm" style="font-size:20px;font-weight:500;">0°</div>
+    </div>
+  </div>
+<script>(()=>{
+  const root=document.getElementById('ex-farmerswalk');
+  if(!root) return;
+  const $=s=>root.querySelector(s);
+  const front=$('#farmerswalk-front'), side=$('#farmerswalk-side');
+  const btn=$('#farmerswalk-play'), speedEl=$('#farmerswalk-speed'), ghostEl=$('#farmerswalk-ghost');
+  const phaseEl=$('#farmerswalk-phase'), torsoEl=$('#farmerswalk-torso'), shoulderEl=$('#farmerswalk-shoulder'), armEl=$('#farmerswalk-arm');
+
+  const INK='#2C2C2A', GROUND='#D3D1C7', MUTED='#888780', TEAL='#1D9E75', RED='#E24B4A';
+  const GY=310;
+  const SHIN=78, THIGH=85, TORSO=95, UARM=48, FARM=46, NECK=10, HR=11;
+  const R=Math.PI/180;
+  const f=n=>n.toFixed(1);
+
+  const ln=(x1,y1,x2,y2,c,w,dash,op)=>`<line x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2)}" y2="${f(y2)}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"${dash?` stroke-dasharray="${dash}"`:''}${op!=null?` opacity="${op}"`:''}/>`;
+  const dot=(x,y,r,c,fill)=>`<circle cx="${f(x)}" cy="${f(y)}" r="${r}" fill="${fill||c}" stroke="${c}" stroke-width="2"/>`;
+  const txt=(x,y,s,c,anchor)=>`<text x="${f(x)}" y="${f(y)}" font-size="11" fill="${c}" text-anchor="${anchor||'start'}">${s}</text>`;
+  const defs=`<defs><marker id="farmerswalk-ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="${TEAL}"/></marker></defs>`;
+
+  function pose(w){
+    // w = walk cycle position (0-1)
+    // Simple gait: alternating leg lift
+    const swing=Math.sin(w*2*Math.PI)*25; // leg swing in degrees
+    return {
+      leftHipFlex: 5+Math.max(0,swing),
+      rightHipFlex: 5+Math.max(0,-swing),
+      torsoLean: 0,
+      armAngle: 0
+    };
+  }
+
+  function sideFK(P,ax,ay,legSide){
+    // legSide: 1 for right, -1 for left
+    const hipFlex = legSide > 0 ? P.rightHipFlex : P.leftHipFlex;
+    const K={x:ax+SHIN*Math.sin(5*R), y:ay-SHIN*Math.cos(5*R)};
+    const H={x:K.x-THIGH*Math.sin(hipFlex*R), y:K.y-THIGH*Math.cos(hipFlex*R)};
+    const S={x:H.x+TORSO*Math.sin(P.torsoLean*R), y:H.y-TORSO*Math.cos(P.torsoLean*R)};
+    const hl=P.torsoLean*0.75;
+    const Hd={x:S.x+(NECK+HR)*Math.sin(hl*R), y:S.y-(NECK+HR)*Math.cos(hl*R)};
+    const E={x:S.x+UARM*Math.sin(P.armAngle*R), y:S.y+UARM*Math.cos(P.armAngle*R)};
+    const fa=P.armAngle+8;
+    const W={x:E.x+FARM*Math.sin(fa*R), y:E.y+FARM*Math.cos(fa*R)};
+    const weight={x:W.x+12, y:W.y+8};
+    return {A:{x:ax,y:ay},K,H,S,Hd,E,W,weight};
+  }
+
+  function angleAt(p,q,r){
+    const v1x=p.x-q.x,v1y=p.y-q.y,v2x=r.x-q.x,v2y=r.y-q.y;
+    const c=(v1x*v2x+v1y*v2y)/(Math.hypot(v1x,v1y)*Math.hypot(v2x,v2y));
+    return Math.acos(Math.max(-1,Math.min(1,c)))/R;
+  }
+
+  function drawFront(w,ghost,P){
+    const C=160;
+    const ankL=28, hipL=22, shL=32;
+    let o=defs;
+    o+=ln(10,GY,310,GY,GROUND,2);
+    o+=txt(C,326,'shoulders level',TEAL,'middle');
+    o+=ln(C,GY,C,80,TEAL,1.5,'5 4');
+    o+=txt(C-8,70,'center line',TEAL,'end');
+
+    const fig=(c,dash,shrug)=>{
+      let q='';
+      [-1,1].forEach(sg=>{
+        const A={x:C+sg*ankL,y:GY-2};
+        const K={x:C+sg*ankL,y:GY-SHIN*0.9};
+        const hip_shift = (sg>0 ? P.rightHipFlex : P.leftHipFlex) * 0.8;
+        const H={x:C+sg*(hipL-hip_shift*0.3),y:GY-SHIN*0.9-THIGH*0.95};
+        const S={x:C+sg*shL,y:H.y-TORSO};
+        const E={x:C+sg*(shL-6),y:S.y+UARM*Math.cos(10*R)+shrug};
+        const W={x:E.x+FARM*0.6,y:E.y+FARM*0.8+shrug};
+        const weight={x:W.x+10,y:W.y+6};
+
+        if(dash){
+          q+=`<polyline points="${f(A.x)},${f(A.y)} ${f(A.x+sg*5)},${f(GY)}" fill="none" stroke="${c}" stroke-width="4" stroke-linecap="round" stroke-dasharray="${dash}"/>`;
+        }else{
+          q+=`<polygon points="${f(A.x-sg*5)},${GY} ${f(A.x+sg*5)},${GY} ${f(A.x)},${f(A.y)}" fill="${c}"/>`;
+        }
+        q+=ln(A.x,A.y,K.x,K.y,c,6,dash);
+        q+=ln(K.x,K.y,H.x,H.y,c,6,dash);
+        q+=ln(H.x,H.y,S.x,S.y,c,6,dash);
+        q+=ln(S.x,S.y,E.x,E.y,c,4,dash);
+        q+=ln(E.x,E.y,W.x,W.y,c,4,dash);
+        if(!dash){
+          q+=`<rect x="${f(weight.x-6)}" y="${f(weight.y-4)}" width="12" height="8" fill="${c}" rx="1"/>`;
+        }
+      });
+      const L_sh=C-shL, R_sh=C+shL;
+      o+=q;
+      if(ghost && w>0.3 && w<0.7){
+        o+=txt(C,S.y-30,'shoulders hiked',RED,'middle');
+      }
+    };
+
+    if(ghost){
+      const shrug = Math.abs(Math.sin(w*2*Math.PI))*18;
+      fig(RED,'4 4',shrug);
+    }
+    fig(INK,null,0);
+    front.innerHTML=o;
+  }
+
+  function drawSide(w,ghost,P){
+    const ax=160, ay=298;
+    const mid=170;
+    const J=sideFK(P,ax,ay,1);
+    let o=defs;
+    o+=ln(10,GY,310,GY,GROUND,2);
+    o+=ln(mid,GY,mid,20,TEAL,1.5,'5 4');
+    o+=txt(mid+4,318,'midfoot',TEAL,'start');
+    o+=txt(mid-4,30,'upright posture',TEAL,'end');
+
+    const foot=`<polygon points="${ax-10},${GY} ${ax+20},${GY} ${ax},${ay}" fill="${INK}"/>`;
+    let q=foot;
+    q+=ln(J.A.x,J.A.y,J.K.x,J.K.y,INK,6);
+    q+=ln(J.K.x,J.K.y,J.H.x,J.H.y,INK,6);
+    q+=ln(J.H.x,J.H.y,J.S.x,J.S.y,INK,6);
+    q+=ln(J.S.x,J.S.y,J.E.x,J.E.y,INK,4);
+    q+=ln(J.E.x,J.E.y,J.W.x,J.W.y,INK,4);
+    q+=`<rect x="${f(J.weight.x-8)}" y="${f(J.weight.y-5)}" width="16" height="10" fill="${INK}" rx="1"/>`;
+    q+=`<circle cx="${f(J.Hd.x)}" cy="${f(J.Hd.y)}" r="${HR}" fill="${INK}"/>`;
+    [J.A,J.K,J.H,J.S,J.E].forEach(p=>{q+=dot(p.x,p.y,3.5,INK,'#F1EFE8');});
+
+    if(ghost){
+      const slump=Math.abs(Math.sin(w*2*Math.PI))*8;
+      const G_S={x:J.S.x+slump,y:J.S.y+slump*0.5};
+      const G_H={x:J.H.x+slump*0.3,y:J.H.y};
+      const G_Hd={x:G_S.x,y:G_S.y-NECK-HR-5};
+      let gq=`<polyline points="${f(ax-10)},${f(GY)} ${f(ax+20)},${f(GY)} ${f(ax)},${f(ay)}" fill="none" stroke="${RED}" stroke-width="4" stroke-linecap="round" stroke-dasharray="4 4"/>`;
+      gq+=ln(J.A.x,J.A.y,J.K.x,J.K.y,RED,6,'4 4');
+      gq+=ln(J.K.x,J.K.y,G_H.x,G_H.y,RED,6,'4 4');
+      gq+=ln(G_H.x,G_H.y,G_S.x,G_S.y,RED,6,'4 4');
+      gq+=ln(G_S.x,G_S.y,J.E.x+slump,J.E.y,RED,4,'4 4');
+      gq+=ln(J.E.x+slump,J.E.y,J.W.x+slump,J.W.y,RED,4,'4 4');
+      gq+=`<circle cx="${f(G_Hd.x)}" cy="${f(G_Hd.y)}" r="${HR}" fill="none" stroke="${RED}" stroke-width="2" stroke-dasharray="4 4"/>`;
+      gq+=txt(G_S.x+15,G_S.y-25,'rounded shoulders',RED,'start');
+      o=defs+gq+q;
+    }else{
+      o+=q;
+    }
+    side.innerHTML=o;
+  }
+
+  const ease=u=>(1-Math.cos(Math.PI*u))/2;
+  let p=0, playing=true, last=null;
+  function render(){
+    const P=pose(p);
+    const ghost=ghostEl.checked;
+    drawFront(p,ghost,P);
+    drawSide(p,ghost,P);
+    phaseEl.textContent='Walking: steady pace, shoulders level, chest up';
+    torsoEl.textContent='0°';
+    shoulderEl.textContent='0°';
+    armEl.textContent=Math.round(10)+'°';
+  }
+  function tick(t){
+    if(last==null) last=t;
+    const dt=Math.min(0.1,(t-last)/1000); last=t;
+    if(playing){ p=(p+dt*parseFloat(speedEl.value)/4)%1; render(); }
+    requestAnimationFrame(tick);
+  }
+  btn.addEventListener('click',()=>{playing=!playing;btn.textContent=playing?'Pause':'Play';});
+  ghostEl.addEventListener('change',render);
+  render();
+  requestAnimationFrame(tick);
+})();</script>
+</section>

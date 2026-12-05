@@ -66,6 +66,70 @@
       "cues": ["Front rack: upper arms near parallel to the floor (elbows high), chest up", "Chin slightly tucked, neck long; shoulders away from the ears", "Shoulder blades set down and back in the rack", "Elbows stay high through the squat", "Leg drive starts the press as the hips finish extending", "Head moves back slightly so the bar goes straight up past the face, then head through the window", "Overhead: shoulder blades rotate up, reach tall without crunching the neck; bar over mid-foot"],
       "common_mistakes": ["Chicken neck: chin juts forward to meet the bar", "Elbows drop in the rack, bar rolls forward", "Shoulders shrug toward the ears during the press and stay jammed at lockout (overloads upper traps)"],
       "readouts": ["hip flexion", "upper arm elevation (~72-80 in rack, ~169 at lockout)", "elbow flexion"]
+    },
+    {
+      "slug": "farmerswalk", "name": "Farmers walk", "file": "animations/farmerswalk.html",
+      "views": ["front", "side"],
+      "summary": "Upright posture with weights at sides, shoulders packed down, core engaged, steady walk.",
+      "cues": ["Upright posture, chest up", "Shoulders packed down, not hunched", "Core braced against sway", "Steady pace with controlled steps", "Equal weight distribution on both sides"],
+      "common_mistakes": ["Rounded shoulders (shoulder shrug)", "Slouched posture", "Uneven carry causing spine to lean"],
+      "readouts": ["torso lean", "shoulder L-R difference", "arm angle"]
+    },
+    {
+      "slug": "suitcasecarry", "name": "Suitcase carry", "file": "animations/suitcasecarry.html",
+      "views": ["front", "side"],
+      "summary": "Carry weight in one hand, spine stays vertical, opposite shoulder doesn't hike, core braced.",
+      "cues": ["Spine stays vertical; resist leaning toward the weight", "Shoulders stay level, opposite shoulder doesn't hike to compensate", "Core engaged to prevent rotation", "Steady walk with controlled breathing"],
+      "common_mistakes": ["Spine leans toward weighted side", "Opposite shoulder hikes up", "Uneven posture and core instability"],
+      "readouts": ["spine lean angle", "shoulder height difference", "core tension"]
+    },
+    {
+      "slug": "cossacksquat", "name": "Cossack squat", "file": "animations/cossacksquat.html",
+      "views": ["front", "top"],
+      "summary": "Shift weight side to side, one leg bends deeply, opposite leg extends straight, pelvis neutral.",
+      "cues": ["Wide stance with feet flat", "Deep squat on loaded side, shin stays vertical", "Extended leg stays straight with hip extended", "Pelvis stays level and neutral", "Minimal forward lean from the hips"],
+      "common_mistakes": ["Insufficient depth on bent leg", "Extended leg bends or collapses", "Excessive forward lean", "Knees cave inward on bent side"],
+      "readouts": ["bent knee angle", "extended hip angle", "forward lean"]
+    },
+    {
+      "slug": "bulgariansquat", "name": "Bulgarian squat", "file": "animations/bulgariansquat.html",
+      "views": ["side", "front"],
+      "summary": "Front knee stacked over ankle, torso upright, back leg elevated on bench, controlled descent.",
+      "cues": ["Front foot far enough forward that knee stacks over ankle at bottom", "Torso stays upright throughout", "Back foot elevated on platform behind", "Lower under control until front thigh is parallel", "Front knee tracks over second toe"],
+      "common_mistakes": ["Front knee caves inward (valgus)", "Front knee slides forward past toes", "Torso leans excessively", "Back foot not firmly positioned"],
+      "readouts": ["front knee angle", "hip angle", "knee over ankle alignment"]
+    },
+    {
+      "slug": "gobletsquat", "name": "Goblet squat", "file": "animations/gobletsquat.html",
+      "views": ["front", "side"],
+      "summary": "Hold weight at chest, upright torso, elbows tucked, full depth, knees track over toes.",
+      "cues": ["Hold kettlebell or weight at chest with both hands", "Elbows tucked near ribs", "Chest stays up throughout", "Full depth squat with thighs at or below parallel", "Knees track over toes (front view)"],
+      "common_mistakes": ["Upper back rounds and collapses", "Elbows flare out to sides", "Knees cave inward (valgus)", "Insufficient depth", "Weight pulls torso forward"],
+      "readouts": ["torso angle", "knee angle", "hip angle"]
+    },
+    {
+      "slug": "wallsit", "name": "Wall sit", "file": "animations/wallsit.html",
+      "views": ["side", "front"],
+      "summary": "Isometric hold with back flat against wall, knees at 90 degrees over ankles, core engaged.",
+      "cues": ["Back flat against wall, shoulders and hips touching", "Knees bent to approximately 90 degrees", "Feet hip-width apart and directly under knees (not forward)", "Core braced, weight distributed evenly", "Thighs parallel to the floor"],
+      "common_mistakes": ["Knees slide forward, not stacked over ankles", "Hips too high or too low", "Back not flat against wall", "Asymmetrical weight distribution", "Knees caving inward"],
+      "readouts": ["knee angle", "hip angle", "back flatness"]
+    },
+    {
+      "slug": "rabbitjumps", "name": "Rabbit jumps", "file": "animations/rabbitjumps.html",
+      "views": ["front", "side"],
+      "summary": "Crouched position with hands and feet moving forward, coordinated hops, hips level, core engaged.",
+      "cues": ["Hands and feet coordinate together on each hop", "Hips stay level throughout movement", "Core stays braced, spine neutral", "Smooth forward propulsion with each hop", "Hands and feet land together"],
+      "common_mistakes": ["Hips too high or sagging low", "Hands and feet out of sync", "Excessive spinal flexion or extension", "Asymmetrical movement", "Uncontrolled forward progress"],
+      "readouts": ["hip height", "spinal angle", "coordination"]
+    },
+    {
+      "slug": "duckwalk", "name": "Duck walk", "file": "animations/duckwalk.html",
+      "views": ["front", "side"],
+      "summary": "Deep squat position maintained throughout walk, feet shoulder-width, chest up, consistent depth.",
+      "cues": ["Start in deep squat with thighs at or below parallel", "Maintain depth throughout the walk", "Feet shoulder-width apart and straight ahead", "Chest stays up, posture upright", "Steps are small and controlled"],
+      "common_mistakes": ["Rising out of deep squat as you walk (hips come up)", "Forward lean causing chest to collapse", "Knees caving inward", "Feet too close or too wide", "Uneven depth from side to side"],
+      "readouts": ["hip angle", "knee angle", "torso angle"]
     }
   ],
   "faulty_examples": [

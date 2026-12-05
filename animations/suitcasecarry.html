@@ -1,0 +1,218 @@
+<section class="ex" id="ex-suitcasecarry">
+  <h2 style="font-size:18px;font-weight:500;margin:0 0 4px;">Suitcase carry</h2>
+  <p style="font-size:14px;color:#5F5E5A;margin:0 0 12px;">Spine stays vertical, shoulders don't hike, core braced against rotation.</p>
+  <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:0 0 12px;">
+    <button id="suitcasecarry-play" type="button">Pause</button>
+    <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:#5F5E5A;">Speed
+      <input id="suitcasecarry-speed" type="range" min="0.2" max="1.5" step="0.1" value="0.6">
+    </label>
+    <label style="display:flex;align-items:center;gap:6px;font-size:13px;color:#5F5E5A;">
+      <input id="suitcasecarry-ghost" type="checkbox"> Show common mistake
+    </label>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;">
+    <div style="background:#F1EFE8;border-radius:12px;padding:8px;">
+      <div style="font-size:13px;color:#5F5E5A;margin:0 0 4px;">Front view</div>
+      <svg id="suitcasecarry-front" viewBox="0 0 320 330" width="100%" role="img" aria-label="Front view of suitcase carry"></svg>
+    </div>
+    <div style="background:#F1EFE8;border-radius:12px;padding:8px;">
+      <div style="font-size:13px;color:#5F5E5A;margin:0 0 4px;">Side view</div>
+      <svg id="suitcasecarry-side" viewBox="0 0 320 330" width="100%" role="img" aria-label="Side view of suitcase carry"></svg>
+    </div>
+  </div>
+  <p id="suitcasecarry-phase" style="font-size:14px;margin:12px 0;">Walking: core resists rotation, shoulders level</p>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;">
+    <div style="background:#F1EFE8;border-radius:8px;padding:10px 12px;">
+      <div style="font-size:13px;color:#5F5E5A;">Spine lean</div>
+      <div id="suitcasecarry-spine" style="font-size:20px;font-weight:500;">0°</div>
+    </div>
+    <div style="background:#F1EFE8;border-radius:8px;padding:10px 12px;">
+      <div style="font-size:13px;color:#5F5E5A;">Shoulder L-R</div>
+      <div id="suitcasecarry-shoudiff" style="font-size:20px;font-weight:500;">0°</div>
+    </div>
+    <div style="background:#F1EFE8;border-radius:8px;padding:10px 12px;">
+      <div style="font-size:13px;color:#5F5E5A;">Core tension</div>
+      <div id="suitcasecarry-core" style="font-size:20px;font-weight:500;">Good</div>
+    </div>
+  </div>
+<script>(()=>{
+  const root=document.getElementById('ex-suitcasecarry');
+  if(!root) return;
+  const $=s=>root.querySelector(s);
+  const front=$('#suitcasecarry-front'), side=$('#suitcasecarry-side');
+  const btn=$('#suitcasecarry-play'), speedEl=$('#suitcasecarry-speed'), ghostEl=$('#suitcasecarry-ghost');
+  const phaseEl=$('#suitcasecarry-phase'), spineEl=$('#suitcasecarry-spine'), shouldiffEl=$('#suitcasecarry-shoudiff'), coreEl=$('#suitcasecarry-core');
+
+  const INK='#2C2C2A', GROUND='#D3D1C7', MUTED='#888780', TEAL='#1D9E75', RED='#E24B4A';
+  const GY=310;
+  const SHIN=78, THIGH=85, TORSO=95, UARM=48, FARM=46, NECK=10, HR=11;
+  const R=Math.PI/180;
+  const f=n=>n.toFixed(1);
+
+  const ln=(x1,y1,x2,y2,c,w,dash,op)=>`<line x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2)}" y2="${f(y2)}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"${dash?` stroke-dasharray="${dash}"`:''}${op!=null?` opacity="${op}"`:''}/>`;
+  const dot=(x,y,r,c,fill)=>`<circle cx="${f(x)}" cy="${f(y)}" r="${r}" fill="${fill||c}" stroke="${c}" stroke-width="2"/>`;
+  const txt=(x,y,s,c,anchor)=>`<text x="${f(x)}" y="${f(y)}" font-size="11" fill="${c}" text-anchor="${anchor||'start'}">${s}</text>`;
+  const defs=`<defs><marker id="suitcasecarry-ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="${TEAL}"/></marker></defs>`;
+
+  function pose(w){
+    // w = walk cycle position (0-1)
+    const swing=Math.sin(w*2*Math.PI)*20;
+    return {
+      leftHipFlex: 5+Math.max(0,swing),
+      rightHipFlex: 5+Math.max(0,-swing),
+      torsoLean: 0,
+      leftArmAngle: -20,
+      rightArmAngle: 0
+    };
+  }
+
+  function sideFK(P,ax,ay,armSide){
+    const hipFlex = armSide > 0 ? P.rightHipFlex : P.leftHipFlex;
+    const armAngle = armSide > 0 ? P.rightArmAngle : P.leftArmAngle;
+    const K={x:ax+SHIN*Math.sin(5*R), y:ay-SHIN*Math.cos(5*R)};
+    const H={x:K.x-THIGH*Math.sin(hipFlex*R), y:K.y-THIGH*Math.cos(hipFlex*R)};
+    const S={x:H.x+TORSO*Math.sin(P.torsoLean*R), y:H.y-TORSO*Math.cos(P.torsoLean*R)};
+    const hl=P.torsoLean*0.75;
+    const Hd={x:S.x+(NECK+HR)*Math.sin(hl*R), y:S.y-(NECK+HR)*Math.cos(hl*R)};
+    const E={x:S.x+UARM*Math.sin(armAngle*R), y:S.y+UARM*Math.cos(armAngle*R)};
+    const fa=armAngle+8;
+    const W={x:E.x+FARM*Math.sin(fa*R), y:E.y+FARM*Math.cos(fa*R)};
+    const weight={x:W.x+10, y:W.y+8};
+    return {A:{x:ax,y:ay},K,H,S,Hd,E,W,weight};
+  }
+
+  function drawFront(w,ghost,P){
+    const C=160;
+    const ankL=28, hipL=22, shL=32;
+    let o=defs;
+    o+=ln(10,GY,310,GY,GROUND,2);
+    o+=txt(C,326,'spine vertical',TEAL,'middle');
+    o+=ln(C,GY,C,80,TEAL,1.5,'5 4');
+
+    const fig=(c,dash,spineLean)=>{
+      let q='';
+      const L_sh=C-shL+spineLean*2, R_sh=C+shL+spineLean;
+      const L_hip=C-hipL, R_hip=C+hipL+spineLean*0.5;
+      const L_ank=C-ankL, R_ank=C+ankL;
+
+      // Right leg (carrying side)
+      const A_r={x:R_ank,y:GY};
+      const K_r={x:R_ank,y:GY-SHIN*0.9};
+      const H_r={x:R_hip,y:GY-SHIN*0.9-THIGH*0.95};
+      const S_r={x:R_sh,y:H_r.y-TORSO};
+      const E_r={x:R_sh-8,y:S_r.y+UARM*Math.cos(10*R)};
+      const W_r={x:E_r.x+FARM*0.6,y:E_r.y+FARM*0.8};
+      const weight_r={x:W_r.x+12,y:W_r.y+6};
+
+      // Left leg (opposite side)
+      const A_l={x:L_ank,y:GY};
+      const K_l={x:L_ank,y:GY-SHIN*0.9};
+      const H_l={x:L_hip,y:GY-SHIN*0.9-THIGH*0.95};
+      const S_l={x:L_sh,y:H_l.y-TORSO};
+      const E_l={x:L_sh+22,y:S_l.y+UARM*Math.cos(-20*R)};
+      const W_l={x:E_l.x+FARM*0.6,y:E_l.y+FARM*0.8};
+
+      if(dash){
+        q+=`<polyline points="${f(A_r.x)},${f(A_r.y)} ${f(A_r.x+5)},${f(GY)}" fill="none" stroke="${c}" stroke-width="4" stroke-linecap="round" stroke-dasharray="${dash}"/>`;
+        q+=`<polyline points="${f(A_l.x)},${f(A_l.y)} ${f(A_l.x-5)},${f(GY)}" fill="none" stroke="${c}" stroke-width="4" stroke-linecap="round" stroke-dasharray="${dash}"/>`;
+      }else{
+        q+=`<polygon points="${f(A_r.x-5)},${GY} ${f(A_r.x+5)},${GY} ${f(A_r.x)},${f(A_r.y)}" fill="${c}"/>`;
+        q+=`<polygon points="${f(A_l.x-5)},${GY} ${f(A_l.x+5)},${GY} ${f(A_l.x)},${f(A_l.y)}" fill="${c}"/>`;
+      }
+
+      // Right side
+      q+=ln(A_r.x,A_r.y,K_r.x,K_r.y,c,6,dash);
+      q+=ln(K_r.x,K_r.y,H_r.x,H_r.y,c,6,dash);
+      // Left side
+      q+=ln(A_l.x,A_l.y,K_l.x,K_l.y,c,6,dash);
+      q+=ln(K_l.x,K_l.y,H_l.x,H_l.y,c,6,dash);
+      // Spine
+      q+=ln(H_l.x,H_l.y,S_l.x,S_l.y,c,6,dash);
+      q+=ln(S_l.x,S_l.y,E_l.x,E_l.y,c,4,dash);
+      q+=ln(E_l.x,E_l.y,W_l.x,W_l.y,c,4,dash);
+      q+=ln(S_r.x,S_r.y,E_r.x,E_r.y,c,4,dash);
+      q+=ln(E_r.x,E_r.y,W_r.x,W_r.y,c,4,dash);
+      q+=`<rect x="${f(weight_r.x-6)}" y="${f(weight_r.y-4)}" width="12" height="8" fill="${c}" rx="1"/>`;
+
+      const hy_mid=(H_l.y+H_r.y)/2;
+      q+=ln(H_l.x,H_l.y,H_r.x,H_r.y,c,6,dash);
+      const h_spine_x=(S_l.x+S_r.x)/2;
+      q+=ln(h_spine_x,hy_mid,h_spine_x,S_l.y,c,6,dash);
+      const hy=S_l.y-(NECK+HR);
+      if(dash) q+=`<circle cx="${f(h_spine_x)}" cy="${f(hy)}" r="${HR}" fill="none" stroke="${c}" stroke-width="2" stroke-dasharray="${dash}"/>`;
+      else q+=`<circle cx="${f(h_spine_x)}" cy="${f(hy)}" r="${HR}" fill="${c}"/>`;
+
+      o+=q;
+    };
+
+    if(ghost){
+      const leanAmt = Math.abs(Math.sin(w*2*Math.PI))*12;
+      fig(RED,'4 4',leanAmt);
+    }
+    fig(INK,null,0);
+    front.innerHTML=o;
+  }
+
+  function drawSide(w,ghost,P){
+    const ax=160, ay=298;
+    const mid=170;
+    const J=sideFK(P,ax,ay,-1);
+    let o=defs;
+    o+=ln(10,GY,310,GY,GROUND,2);
+    o+=ln(mid,GY,mid,20,TEAL,1.5,'5 4');
+    o+=txt(mid+4,318,'midfoot',TEAL,'start');
+
+    const foot=`<polygon points="${ax-10},${GY} ${ax+20},${GY} ${ax},${ay}" fill="${INK}"/>`;
+    let q=foot;
+    q+=ln(J.A.x,J.A.y,J.K.x,J.K.y,INK,6);
+    q+=ln(J.K.x,J.K.y,J.H.x,J.H.y,INK,6);
+    q+=ln(J.H.x,J.H.y,J.S.x,J.S.y,INK,6);
+    q+=ln(J.S.x,J.S.y,J.E.x,J.E.y,INK,4);
+    q+=ln(J.E.x,J.E.y,J.W.x,J.W.y,INK,4);
+    q+=`<rect x="${f(J.weight.x-8)}" y="${f(J.weight.y-5)}" width="16" height="10" fill="${INK}" rx="1"/>`;
+    q+=`<circle cx="${f(J.Hd.x)}" cy="${f(J.Hd.y)}" r="${HR}" fill="${INK}"/>`;
+    [J.A,J.K,J.H,J.S,J.E].forEach(p=>{q+=dot(p.x,p.y,3.5,INK,'#F1EFE8');});
+
+    if(ghost){
+      const leanAmt = Math.abs(Math.sin(w*2*Math.PI))*14;
+      const G_S={x:J.S.x+leanAmt,y:J.S.y};
+      const G_H={x:J.H.x+leanAmt*0.3,y:J.H.y};
+      const G_Hd={x:G_S.x,y:G_S.y-NECK-HR-5};
+      let gq=`<polyline points="${f(ax-10)},${f(GY)} ${f(ax+20)},${f(GY)} ${f(ax)},${f(ay)}" fill="none" stroke="${RED}" stroke-width="4" stroke-linecap="round" stroke-dasharray="4 4"/>`;
+      gq+=ln(J.A.x,J.A.y,J.K.x,J.K.y,RED,6,'4 4');
+      gq+=ln(J.K.x,J.K.y,G_H.x,G_H.y,RED,6,'4 4');
+      gq+=ln(G_H.x,G_H.y,G_S.x,G_S.y,RED,6,'4 4');
+      gq+=ln(G_S.x,G_S.y,J.E.x+leanAmt,J.E.y,RED,4,'4 4');
+      gq+=ln(J.E.x+leanAmt,J.E.y,J.W.x+leanAmt,J.W.y,RED,4,'4 4');
+      gq+=`<circle cx="${f(G_Hd.x)}" cy="${f(G_Hd.y)}" r="${HR}" fill="none" stroke="${RED}" stroke-width="2" stroke-dasharray="4 4"/>`;
+      gq+=txt(G_S.x+15,G_S.y-28,'spine leans',RED,'start');
+      o=defs+gq+q;
+    }else{
+      o+=q;
+    }
+    side.innerHTML=o;
+  }
+
+  let p=0, playing=true, last=null;
+  function render(){
+    const P=pose(p);
+    const ghost=ghostEl.checked;
+    drawFront(p,ghost,P);
+    drawSide(p,ghost,P);
+    phaseEl.textContent='Walking: core resists rotation, shoulders level';
+    spineEl.textContent='0°';
+    shouldiffEl.textContent='0°';
+    coreEl.textContent='Good';
+  }
+  function tick(t){
+    if(last==null) last=t;
+    const dt=Math.min(0.1,(t-last)/1000); last=t;
+    if(playing){ p=(p+dt*parseFloat(speedEl.value)/4)%1; render(); }
+    requestAnimationFrame(tick);
+  }
+  btn.addEventListener('click',()=>{playing=!playing;btn.textContent=playing?'Pause':'Play';});
+  ghostEl.addEventListener('change',render);
+  render();
+  requestAnimationFrame(tick);
+})();</script>
+</section>

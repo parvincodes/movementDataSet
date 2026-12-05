@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Duck walk</title>
+<style>
+body{margin:0;background:#fff;color:#2C2C2A;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;line-height:1.5}
+main{max-width:760px;margin:0 auto;padding:2rem 1rem 4rem}
+button{font:inherit;font-size:14px;padding:6px 14px;border:0.5px solid #B4B2A9;border-radius:8px;background:transparent;color:#2C2C2A;cursor:pointer}
+button:hover{background:#F1EFE8}
+input[type=range]{accent-color:#1D9E75} input[type=checkbox]{accent-color:#E24B4A}
+a{color:#185FA5}
+</style></head><body><main>
+<p style="font-size:14px;"><a href="index.html">All exercises</a></p><section class="ex" id="ex-duckwalk">
+  <h2 style="font-size:18px;font-weight:500;margin:0 0 4px;">Duck walk</h2>
+  <p style="font-size:14px;color:#5F5E5A;margin:0 0 12px;">Deep squat position maintained throughout, feet shoulder-width, chest up, consistent depth.</p>
+  <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:0 0 12px;">
+    <button id="duckwalk-play" type="button">Pause</button>
+    <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:#5F5E5A;">Speed
+      <input id="duckwalk-speed" type="range" min="0.2" max="1.5" step="0.1" value="0.6">
+    </label>
+    <label style="display:flex;align-items:center;gap:6px;font-size:13px;color:#5F5E5A;">
+      <input id="duckwalk-ghost" type="checkbox"> Show common mistake
+    </label>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;">
+    <div style="background:#F1EFE8;border-radius:12px;padding:8px;">
+      <div style="font-size:13px;color:#5F5E5A;margin:0 0 4px;">Front view</div>
+      <svg id="duckwalk-front" viewBox="0 0 320 330" width="100%" role="img" aria-label="Front view of duck walk"></svg>
+    </div>
+    <div style="background:#F1EFE8;border-radius:12px;padding:8px;">
+      <div style="font-size:13px;color:#5F5E5A;margin:0 0 4px;">Side view</div>
+      <svg id="duckwalk-side" viewBox="0 0 320 330" width="100%" role="img" aria-label="Side view of duck walk"></svg>
+    </div>
+  </div>
+  <p id="duckwalk-phase" style="font-size:14px;margin:12px 0;">Walking in deep squat: maintain depth and chest up</p>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;">
+    <div style="background:#F1EFE8;border-radius:8px;padding:10px 12px;">
+      <div style="font-size:13px;color:#5F5E5A;">Hip angle</div>
+      <div id="duckwalk-hip" style="font-size:20px;font-weight:500;">0°</div>
+    </div>
+    <div style="background:#F1EFE8;border-radius:8px;padding:10px 12px;">
+      <div style="font-size:13px;color:#5F5E5A;">Knee angle</div>
+      <div id="duckwalk-knee" style="font-size:20px;font-weight:500;">0°</div>
+    </div>
+    <div style="background:#F1EFE8;border-radius:8px;padding:10px 12px;">
+      <div style="font-size:13px;color:#5F5E5A;">Torso angle</div>
+      <div id="duckwalk-torso" style="font-size:20px;font-weight:500;">0°</div>
+    </div>
+  </div>
+<script>(()=>{
+  const root=document.getElementById('ex-duckwalk');
+  if(!root) return;
+  const $=s=>root.querySelector(s);
+  const front=$('#duckwalk-front'), side=$('#duckwalk-side');
+  const btn=$('#duckwalk-play'), speedEl=$('#duckwalk-speed'), ghostEl=$('#duckwalk-ghost');
+  const phaseEl=$('#duckwalk-phase'), hipEl=$('#duckwalk-hip'), kneeEl=$('#duckwalk-knee'), torsoEl=$('#duckwalk-torso');
+
+  const INK='#2C2C2A', GROUND='#D3D1C7', MUTED='#888780', TEAL='#1D9E75', RED='#E24B4A';
+  const GY=310;
+  const SHIN=72, THIGH=78, TORSO=90, UARM=45, FARM=42, NECK=9, HR=11;
+  const R=Math.PI/180;
+  const f=n=>n.toFixed(1);
+
+  const ln=(x1,y1,x2,y2,c,w,dash,op)=>`<line x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2)}" y2="${f(y2)}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"${dash?` stroke-dasharray="${dash}"`:''}${op!=null?` opacity="${op}"`:''}/>`;
+  const dot=(x,y,r,c,fill)=>`<circle cx="${f(x)}" cy="${f(y)}" r="${r}" fill="${fill||c}" stroke="${c}" stroke-width="2"/>`;
+  const txt=(x,y,s,c,anchor)=>`<text x="${f(x)}" y="${f(y)}" font-size="11" fill="${c}" text-anchor="${anchor||'start'}">${s}</text>`;
+  const defs=`<defs><marker id="duckwalk-ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="${TEAL}"/></marker></defs>`;
+
+  function pose(w){
+    const swing=Math.sin(w*2*Math.PI)*18;
+    return {
+      left_hip_flex: 110,
+      right_hip_flex: 110,
+      left_knee: 125+Math.max(0,swing),
+      right_knee: 125+Math.max(0,-swing),
+      torso_lean: 8,
+      fwd_offset: (w-0.5)*30
+    };
+  }
+
+  function drawFront(w,ghost){
+    const P=pose(w);
+    const C=160;
+    let o=defs;
+    o+=ln(10,GY,310,GY,GROUND,2);
+    o+=txt(C,326,'feet shoulder-width',TEAL,'middle');
+
+    const ankL=32, hipL=24, shL=35;
+    const hip_y=GY-SHIN*0.75-THIGH*0.65;
+
+    const fig=(c,dash,knee_cave,hips_up)=>{
+      let q='';
+      [-1,1].forEach(sg=>{
+        const A={x:C+sg*ankL+Math.sin(w*Math.PI)*10,y:GY};
+        const K={x:C+sg*(ankL-knee_cave*sg),y:GY-SHIN*0.75};
+        const H={x:C+sg*hipL,y:hip_y+hips_up};
+        const S={x:C+sg*shL,y:H.y-TORSO};
+
+        if(dash){
+          q+=`<polyline points="${f(A.x)},${f(A.y)} ${f(A.x+sg*5)},${f(GY)}" fill="none" stroke="${c}" stroke-width="4" stroke-linecap="round" stroke-dasharray="${dash}"/>`;
+        }else{
+          q+=`<polygon points="${f(A.x-sg*5)},${GY} ${f(A.x+sg*5)},${GY} ${f(A.x)},${f(A.y)}" fill="${c}"/>`;
+        }
+
+        q+=ln(A.x,A.y,K.x,K.y,c,6,dash);
+        q+=ln(K.x,K.y,H.x,H.y,c,6,dash);
+      });
+
+      const L_H={x:C-hipL,y:hip_y+hips_up}, R_H={x:C+hipL,y:hip_y+hips_up};
+      const L_S={x:C-shL,y:L_H.y-TORSO}, R_S={x:C+shL,y:R_H.y-TORSO};
+
+      q+=ln(L_H.x,L_H.y,R_H.x,R_H.y,c,6,dash);
+      q+=ln(L_S.x,L_S.y,R_S.x,R_S.y,c,6,dash);
+      q+=ln(C,(L_H.y+R_H.y)/2,C,L_S.y,c,6,dash);
+
+      const hy=L_S.y-(NECK+HR);
+      if(dash) q+=`<circle cx="${C}" cy="${f(hy)}" r="${HR}" fill="none" stroke="${c}" stroke-width="2" stroke-dasharray="${dash}"/>`;
+      else {
+        q+=`<circle cx="${C}" cy="${f(hy)}" r="${HR}" fill="${c}"/>`;
+        [[C-ankL,A.y],[C+ankL,A.y],[C-ankL,K.y],[C+ankL,K.y]].forEach(p=>{q+=dot(p[0],p[1],3.5,c,'#F1EFE8');});
+      }
+
+      o+=q;
+    };
+
+    if(ghost){
+      const cave=Math.abs(Math.sin(w*Math.PI))*12;
+      const up=Math.sin(w*Math.PI)*25;
+      fig(RED,'4 4',cave,up);
+    }else{
+      fig(INK,null,0,0);
+    }
+
+    front.innerHTML=o;
+  }
+
+  function drawSide(w,ghost){
+    const P=pose(w);
+    const ax=160, ay=200;
+    let o=defs;
+    o+=ln(10,GY,310,GY,GROUND,2);
+    o+=ln(ax,GY,ax,30,TEAL,1.5,'5 4');
+    o+=txt(ax+4,40,'maintain depth',TEAL,'start');
+
+    const K={x:ax+SHIN*Math.sin(5*R),y:ay-SHIN*Math.cos(5*R)};
+    const H={x:K.x-THIGH*Math.sin(110*R),y:K.y-THIGH*Math.cos(110*R)};
+    const S={x:H.x+TORSO*Math.sin(8*R),y:H.y-TORSO*Math.cos(8*R)};
+    const hl=8*0.75;
+    const Hd={x:S.x+(NECK+HR)*Math.sin(hl*R),y:S.y-(NECK+HR)*Math.cos(hl*R)};
+    const E={x:S.x+UARM*Math.sin(70*R),y:S.y+UARM*Math.cos(70*R)};
+    const W={x:E.x+FARM*Math.sin(76*R),y:E.y+FARM*Math.cos(76*R)};
+
+    const fig=(c,dash,hips_rise,lean)=>{
+      let q='';
+      const foot_y=ay+hips_rise;
+      const foot_K={x:ax+SHIN*Math.sin(5*R),y:foot_y-SHIN*Math.cos(5*R)};
+      const foot_H={x:foot_K.x-THIGH*Math.sin(110*R),y:foot_K.y-THIGH*Math.cos(110*R)};
+      const foot_S={x:foot_H.x+TORSO*Math.sin(lean*R),y:foot_H.y-TORSO*Math.cos(lean*R)};
+      const foot_Hd={x:foot_S.x+(NECK+HR)*Math.sin((lean*0.75)*R),y:foot_S.y-(NECK+HR)*Math.cos((lean*0.75)*R)};
+
+      const foot=`<polygon points="${f(ax-10)},${GY} ${f(ax+22)},${GY} ${f(ax)},${f(ay)}" fill="${c}"/>`;
+      q+=foot;
+      q+=ln(ax,ay,foot_K.x,foot_K.y,c,6,dash);
+      q+=ln(foot_K.x,foot_K.y,foot_H.x,foot_H.y,c,6,dash);
+      q+=ln(foot_H.x,foot_H.y,foot_S.x,foot_S.y,c,6,dash);
+      q+=ln(foot_S.x,foot_S.y,E.x,E.y,c,4,dash);
+      q+=ln(E.x,E.y,W.x,W.y,c,4,dash);
+
+      if(dash) q+=`<circle cx="${f(foot_Hd.x)}" cy="${f(foot_Hd.y)}" r="${HR}" fill="none" stroke="${c}" stroke-width="2" stroke-dasharray="${dash}"/>`;
+      else {
+        q+=`<circle cx="${f(foot_Hd.x)}" cy="${f(foot_Hd.y)}" r="${HR}" fill="${c}"/>`;
+        [ax,ay,foot_K,foot_H,foot_S,E].forEach(p=>{if(typeof p==='object') q+=dot(p.x,p.y,3.5,c,'#F1EFE8');});
+      }
+
+      o+=q;
+    };
+
+    if(ghost){
+      const rise=Math.sin(w*Math.PI)*35;
+      const fwd_lean=15+Math.sin(w*Math.PI)*5;
+      fig(RED,'4 4',rise,fwd_lean);
+      o+=txt(ax+40,H.y-50,'hips rise too high',RED,'start');
+    }else{
+      fig(INK,null,0,8);
+    }
+
+    side.innerHTML=o;
+  }
+
+  const ease=u=>(1-Math.cos(Math.PI*u))/2;
+  let p=0, playing=true, last=null;
+  function render(){
+    const ghost=ghostEl.checked;
+    drawFront(p,ghost);
+    drawSide(p,ghost);
+    phaseEl.textContent='Walking in deep squat: maintain depth and chest up';
+    hipEl.textContent=Math.round(110)+'°';
+    kneeEl.textContent=Math.round(125)+'°';
+    torsoEl.textContent=Math.round(8)+'°';
+  }
+  function tick(t){
+    if(last==null) last=t;
+    const dt=Math.min(0.1,(t-last)/1000); last=t;
+    if(playing){ p=(p+dt*parseFloat(speedEl.value)/4)%1; render(); }
+    requestAnimationFrame(tick);
+  }
+  btn.addEventListener('click',()=>{playing=!playing;btn.textContent=playing?'Pause':'Play';});
+  ghostEl.addEventListener('change',render);
+  render();
+  requestAnimationFrame(tick);
+})();</script>
+</section><details style="margin:12px 0 0;font-size:14px;"><summary style="cursor:pointer;color:#5F5E5A;">Cues and common mistakes</summary><p style="margin:8px 0 4px;font-weight:500;color:#0F6E56;">Cues</p><ul style="margin:0;"><li>Start in deep squat with thighs at or below parallel</li><li>Maintain depth throughout the walk</li><li>Feet shoulder-width apart and straight ahead</li><li>Chest stays up, posture upright</li><li>Steps are small and controlled</li></ul><p style="margin:8px 0 4px;font-weight:500;color:#A32D2D;">Common mistakes</p><ul style="margin:0;"><li>Rising out of deep squat as you walk (hips come up)</li><li>Forward lean causing chest to collapse</li><li>Knees caving inward</li><li>Feet too close or too wide</li><li>Uneven depth from side to side</li></ul></details></main></body></html>

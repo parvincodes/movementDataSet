@@ -105,14 +105,14 @@
     // Midfoot balance line
     o+=ln(MID,GY,MID,22,TEAL,1.5,'5 4');
     o+=txt(MID+4,318+8,'midfoot','#1D9E75','middle');
-    o+=txt(MID-4,30,'balance over midfoot',TEAL,'end');
+    o+=txt(MID-24,30,'balance over midfoot',TEAL,'end');
     // Shin / torso parallel cue: teal lines offset beside shin (front) and back
     const off=(p,q,d)=>{const dx=q.x-p.x,dy=q.y-p.y,L=Math.hypot(dx,dy),nx=-dy/L*d,ny=dx/L*d;return [p.x+nx,p.y+ny,q.x+nx,q.y+ny];};
     const sh=off(J.A,J.K,-11); // in front of shin
     o+=ln(sh[0]+(sh[2]-sh[0])*0.15,sh[1]+(sh[3]-sh[1])*0.15,sh[0]+(sh[2]-sh[0])*0.9,sh[1]+(sh[3]-sh[1])*0.9,TEAL,2.5);
     const tb=off(J.H,J.S,11);  // behind the back
     o+=ln(tb[0]+(tb[2]-tb[0])*0.15,tb[1]+(tb[3]-tb[1])*0.15,tb[0]+(tb[2]-tb[0])*0.75,tb[1]+(tb[3]-tb[1])*0.75,TEAL,2.5);
-    if(s>0.25){
+    if(s>0.25&&!ghost){
       o+=txt(Math.min(J.K.x+12,300),J.K.y-6,'shin ∥ torso',TEAL,'start');
     }
     // Heels down cue
@@ -132,7 +132,7 @@
       const GJ=sideFK(G,gax,gay);
       const gfoot=`<polyline points="${f(gax-8)},${f(gay+10)} ${f(186)},${f(GY-2)}" fill="none" stroke="${RED}" stroke-width="4" stroke-linecap="round" stroke-dasharray="4 4"/>`;
       o+=stick(GJ,RED,'4 4',gfoot);
-      o+=txt(Math.min(GJ.K.x+6,300),GJ.K.y-14,'heels up',RED,'end');
+      if(s>0.3) o+=txt(gax+34,GY-16,'heels lift',RED,'start');
     }
     const foot=`<polygon points="${AX-10},${GY-2} ${AX+26},${GY-2} ${AX},${AY-1}" fill="${INK}"/>`;
     o+=stick(J,INK,null,foot);
@@ -193,7 +193,7 @@
       const gk=kStand+(10-kStand)*s; // knees cave inward
       const g=fig(RED,'4 4',gk,12*s,0);
       o+=g.q;
-      if(s>0.3) o+=txt(C,g.pts[0].K.y+24,'knees cave in',RED,'middle');
+      if(s>0.3) o+=txt(C+ankL+toeOut+4,208,'red: knees cave in',RED,'start');
     }
     const m=fig(INK,null,kneeL,0,0);
     o+=m.q;

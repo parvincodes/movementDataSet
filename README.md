@@ -24,6 +24,14 @@ To publish with GitHub Pages: **Settings → Pages → Deploy from branch → `m
 | Standing overhead press | `press` | front, side | lower back arches, ribs flare |
 | Overhead carry | `carry` | side (walking), front | bar drifts forward, low back arches; bar dips per step |
 | Thruster | `thruster` | side, back | chicken neck; elbows drop in the rack; shoulders shrug to the ears on the press |
+| Goblet squat | `gobletsquat` | front, side | chest drops and weight drifts away; knees fall inward |
+| Wall sit | `wallsit` | side, front | feet too close to the wall; back peels away |
+| Farmers walk | `farmerswalk` | front, side | back rounds; shoulders creep up to the ears |
+| Suitcase carry | `suitcasecarry` | front, side | body tips toward the weight; other shoulder hikes |
+| Cossack squat | `cossacksquat` | front, side (bent leg nearest) | heel lifts; bent knee falls inward; chest drops |
+| Bulgarian squat | `bulgariansquat` | side, front | front knee past the toes, heel lifts, knee falls inward |
+| Rabbit jumps | `rabbitjumps` | side, front | hips shoot up high, weight tips onto the hands |
+| Duck walk | `duckwalk` | side, front | hips rise with each step; chest drops |
 | Faulty squat (example of bad form) | `squat-valgus` | side, front | knees past toes and caving in, with a green aligned-form ghost for comparison |
 
 The full cues, mistakes and readouts for every exercise are in [`data/exercises.json`](data/exercises.json).

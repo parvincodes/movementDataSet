@@ -153,14 +153,14 @@ function renderSide(P,G,A){
     s+=`<line x1="${f1(P.heel.x)}" y1="${f1(P.heel.y-12)}" x2="${f1(P.heel.x)}" y2="${f1(P.heel.y+2)}" stroke="${TEAL}" stroke-width="1.5" marker-end="url(#hindu-ah)" opacity="${wD.toFixed(2)}"/>`;
   }
   if(wS>0.02){
-    s+=txt(WR.x-8,299,'elbows back along ribs',TEAL,'end',wS);
+    s+=txt(WR.x-34,299,'elbows back along ribs',TEAL,'end',wS);
   }
   if(wU>0.02){
     s+=ln({x:P.wr.x,y:P.wr.y},{x:P.sh.x,y:P.sh.y-6},TEAL,1.5,` stroke-dasharray="3 3" opacity="${wU.toFixed(2)}"`);
     s+=txt(WR.x+10,292,'arms straight',TEAL,'start',wU);
     s+=txt(P.hip.x-40,P.hip.y-9,'hips low',TEAL,'middle',wU);
     s+=`<line x1="${f1(P.head.x+13)}" y1="${f1(P.head.y)}" x2="${f1(P.head.x+34)}" y2="${f1(P.head.y)}" stroke="${TEAL}" stroke-width="1.5" marker-end="url(#hindu-ah)" opacity="${wU.toFixed(2)}"/>`;
-    s+=txt(P.head.x+12,P.head.y-14,'gaze forward',TEAL,'start',wU);
+    s+=txt(Math.min(P.head.x+12,248),P.head.y-14,'gaze forward',TEAL,'start',wU);
     s+=txt(P.sh.x-30,P.sh.y+18,'chest open',TEAL,'end',wU);
   }
   if(G){s+=sideFigure(G,true);s+=txt(8,18,'Mistake: hips stay high, chest drops straight down',RED,'start');}

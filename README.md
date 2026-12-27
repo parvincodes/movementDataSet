@@ -32,6 +32,11 @@ To publish with GitHub Pages: **Settings → Pages → Deploy from branch → `m
 | Bulgarian squat | `bulgariansquat` | side, front | front knee past the toes, heel lifts, knee falls inward |
 | Rabbit jumps | `rabbitjumps` | side, front | hips shoot up high, weight tips onto the hands |
 | Duck walk | `duckwalk` | side, front | hips rise with each step; chest drops |
+| Shoulder wall slides | `wallslides` | front, side | low back arches; hands come off the wall |
+| Chair squat | `chairsquat` | side, front | chest folds over; knees fall inward |
+| Supported squat | `supportedsquat` | side, front | leans on the counter; heels lift |
+| Step-up and step-down | `stepup` | side, front | heel lifts; knee falls inward; body tips forward |
+| Floor to countertop lift | `counterlift` | side, front | legs stay straight, back rounds, object drifts away |
 | Faulty squat (example of bad form) | `squat-valgus` | side, front | knees past toes and caving in, with a green aligned-form ghost for comparison |
 
 The full cues, mistakes and readouts for every exercise are in [`data/exercises.json`](data/exercises.json).

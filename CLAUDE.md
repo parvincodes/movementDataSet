@@ -17,6 +17,7 @@ Parvin is a software engineer who does daily strength work (Indian wrestling-sty
    - the shrug mistake **builds during the press**, which is when it usually happens: red arrows show the shoulders rising, and a "neck crunched" bracket sits beside a teal "reach tall" bracket in the back view. The point is to avoid overloading the upper traps.
 4. All of these were combined into one gallery page, published as a private claude.ai artifact: https://claude.ai/artifact/D4AcuuwXKAC79WDSt8tbxM (the "Exercise form animations" page; `docs/index.html` here is the same content plus the faulty squat and the cue lists).
 5. **Eight more movements**: goblet squat, wall sit, farmers walk, suitcase carry, cossack squat, Bulgarian squat, rabbit jumps, duck walk. Redrawn on 2026-12-27 because the first versions had missing or disconnected body parts. Each now poses one 3D skeleton and projects it into both views, so the views always agree. The helper code at the top of each script is the same in all eight; copy it when adding a movement. Labels use everyday words, and "Show common mistake" also shows a sentence saying what is wrong and how to fix it.
+6. **Five beginner movements** (2026-12-27): shoulder wall slides, chair squat, supported squat, step-up and step-down, floor to countertop lift. For adults new to exercise, built on the same 3D skeleton code as item 5.
 
 ## Conventions (keep these)
 

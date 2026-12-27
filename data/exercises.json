@@ -130,6 +130,46 @@
       "cues": ["Start in a deep squat, chest tall", "Hips stay at one height the whole way", "Knees point the same way as your toes", "Small steps; the back heel can lift"],
       "common_mistakes": ["Hips rise with each step", "Chest drops forward", "Knees fall inward"],
       "readouts": ["right knee bend", "right hip bend", "forward lean (~20)"]
+    },
+    {
+      "slug": "wallslides", "name": "Shoulder wall slides", "file": "animations/wallslides.html",
+      "views": ["front", "side"],
+      "summary": "Stand with your back on a wall and slide your arms up and down it, like a slow snow angel.",
+      "cues": ["Back on the wall, feet a small step out, knees soft", "Elbows bent, backs of your hands on the wall", "Slide up and reach tall, ribs down", "Stop where your arms still touch the wall", "Shoulders stay away from your ears"],
+      "common_mistakes": ["Low back arches off the wall", "Hands come off the wall", "Shoulders creep up to the ears"],
+      "readouts": ["arm raise", "elbow bend", "arms off the wall (0)"]
+    },
+    {
+      "slug": "chairsquat", "name": "Chair squat", "file": "animations/chairsquat.html",
+      "views": ["side", "front"],
+      "summary": "Reach your hips back until they lightly touch the chair, then stand up tall.",
+      "cues": ["Stand just in front of a sturdy chair, feet hip width apart", "Reach your hips back for the seat, slowly", "Tap the seat lightly, feet flat", "Knees follow your toes", "Lean a little, press your feet down and stand tall", "A higher seat makes it easier"],
+      "common_mistakes": ["Chest folds over and the back rounds", "Knees fall inward", "Dropping onto the seat"],
+      "readouts": ["knee bend", "hip bend", "forward lean (~34 at the seat)"]
+    },
+    {
+      "slug": "supportedsquat", "name": "Supported squat", "file": "animations/supportedsquat.html",
+      "views": ["side", "front"],
+      "summary": "Rest your fingertips on a sturdy counter for balance and sit back as low as feels comfortable.",
+      "cues": ["Stand close to a sturdy counter, fingertips resting on it", "Sit back, keep the hold light", "Heels flat, knees follow your toes", "Stop at a depth that feels comfortable", "Press up through your feet, not your hands"],
+      "common_mistakes": ["Leaning on the counter", "Heels lift and the knees push forward"],
+      "readouts": ["knee bend", "shin tilt", "forward lean (~26 at the bottom)"]
+    },
+    {
+      "slug": "stepup", "name": "Step-up and step-down", "file": "animations/stepup.html",
+      "views": ["side", "front"],
+      "summary": "Put your whole foot on a low step, stand up through it, then lower yourself back down slowly.",
+      "cues": ["Whole foot on the step", "Push through that foot to stand up", "Knee follows your toes", "Stand tall at the top", "Step back down slowly, one foot at a time; then switch the leading foot", "Start with a low step, near a rail or wall if you need balance"],
+      "common_mistakes": ["Heel hangs off or lifts from the step", "Knee falls inward", "Body tips forward", "Dropping down fast"],
+      "readouts": ["right knee bend", "right hip bend", "forward lean"]
+    },
+    {
+      "slug": "counterlift", "name": "Floor to countertop lift", "file": "animations/counterlift.html",
+      "views": ["side", "front"],
+      "summary": "Pick an object up from the floor, set it on the countertop, then bring it back down with control.",
+      "cues": ["Stand close to the object, feet a little wider than your hips", "Bend your hips and knees, back long, firm hold", "Push the floor away and keep the object close", "Slide it onto the countertop", "Pull it close before you lower it", "Start with something light"],
+      "common_mistakes": ["Legs stay straight and the back rounds", "Object drifts away from the body"],
+      "readouts": ["knee bend", "hip bend", "forward lean (~60 at the bottom)"]
     }
   ],
   "faulty_examples": [

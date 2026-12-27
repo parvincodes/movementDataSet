@@ -1,6 +1,6 @@
 <section class="ex" id="ex-rabbitjumps">
   <h2 style="font-size:18px;font-weight:500;margin:0 0 4px;">Rabbit jumps</h2>
-  <p style="font-size:14px;color:#5F5E5A;margin:0 0 12px;">From a low crouch, reach both hands forward to the floor, then hop both feet up behind them.</p>
+  <p style="font-size:14px;color:#5F5E5A;margin:0 0 12px;">From a low crouch, hop forward so your hands and feet leave the floor together and land together.</p>
   <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:0 0 12px;">
     <button id="rabbitjumps-play" type="button">Pause</button>
     <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:#5F5E5A;">Speed
@@ -21,7 +21,7 @@
     </div>
   </div>
   <p id="rabbitjumps-phase" style="font-size:14px;margin:12px 0;">Crouch: hands flat on the floor, weight shared between hands and feet</p>
-  <p id="rabbitjumps-fix" style="display:none;font-size:14px;color:#A32D2D;margin:0 0 12px;"><span style="font-weight:500;">Red figure:</span> The hips shoot up high, which tips the body weight onto the hands and makes the landing hard. To fix it, make the hop smaller and keep your knees bent the whole time.</p>
+  <p id="rabbitjumps-fix" style="display:none;font-size:14px;color:#A32D2D;margin:0 0 12px;"><span style="font-weight:500;">Red figure:</span> The hands land first and take all the weight while the hips shoot up and the feet are still in the air. To fix it, make the hop smaller, keep your hips low and land on hands and feet at the same time.</p>
   <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;">
     <div style="background:#F1EFE8;border-radius:8px;padding:10px 12px;">
       <div style="font-size:13px;color:#5F5E5A;">Knee bend</div>
@@ -122,46 +122,44 @@
     return legs+seg(J.R.H,J.L.H,wl)+spine+seg(J.R.S,J.N,wl)+seg(J.N,J.L.S,wl)+pip(J.R.H)+pip(J.L.H)+head+arm('R')+arm('L')+pip(J.R.S)+pip(J.L.S);
   }
 
-  // Hands travel first, then the feet. The view follows the figure and the floor scrolls.
-  const PERIOD=3.2, HOP=40;
-  // time, hip height, hip z, lean, feet z, foot lift, hands z, hand lift
-  const KEYS=[
-    [0,   48,-32,63, 0,  0, 40, 0],
-    [0.12,48,-32,63, 0,  0, 40, 0],
-    [0.24,55,-18,60, 0,  0, 60, 16],
-    [0.36,56, -4,74, 0,  0, 80, 0],
-    [0.46,60,  2,78, 0,  0, 80, 0],
-    [0.60,76, 12,86,20, 16, 80, 0],
-    [0.74,52, 10,67,40,  0, 80, 0],
-    [0.86,48,  8,63,40,  0, 80, 0],
-    [1,   48,  8,63,40,  0, 80, 0]];
-  function key(p){
-    let i=0; while(i<KEYS.length-2&&p>KEYS[i+1][0]) i++;
-    const a=KEYS[i], b=KEYS[i+1], t=ease((p-a[0])/(b[0]-a[0]));
-    return a.map((v,j)=>mix(v,b[j],t));
+  // Hands and feet leave the floor together and land together. The view follows the figure and the floor scrolls.
+  const PERIOD=3, HOP=40, OFF=0.36, LAND=0.66;
+  // Value of one moving part at time p, eased between [time, value] keys
+  function track(p,keys){
+    if(p<=keys[0][0]) return keys[0][1];
+    for(let i=1;i<keys.length;i++) if(p<=keys[i][0]) return mix(keys[i-1][1],keys[i][1],ease((p-keys[i-1][0])/(keys[i][0]-keys[i-1][0])));
+    return keys[keys.length-1][1];
   }
-  const travel=p=>HOP*ease((p-0.12)/0.7);
+  const travel=p=>HOP*ease((p-0.28)/0.48);
+  // Forward distance and height of a hand or foot that is in the air between times a and b
+  const flight=(p,a,b,high)=>{const u=Math.max(0,Math.min(1,(p-a)/(b-a)));return [HOP*u,high*4*u*(1-u)];};
   function pose(p,bad){
-    const [,hy,hz,lean,fz,fl,wz,wl]=key(p), cam=travel(p), air=ease((p-0.36)/0.24)*(1-ease((p-0.66)/0.2));
+    const at=keys=>track(p,keys), cam=travel(p);
+    const [fz,fl]=flight(p,OFF,bad?0.78:LAND,bad?22:18), [wz,wl]=flight(p,OFF,bad?0.56:LAND,18);
+    const pike=bad?ease((p-0.4)/0.18)*(1-ease((p-0.66)/0.18)):0;
     const feet={}, knee={};
-    [['R',-1],['L',1]].forEach(([k,sg])=>{feet[k]=foot(sg,'toe',[sg*20,fl,fz-cam],15,35);knee[k]=[sg*0.6,0,1];});
+    [['R',-1],['L',1]].forEach(([k,sg])=>{feet[k]=foot(sg,'toe',[sg*20,fl,fz-cam],15,at([[0.2,35],[OFF,50],[LAND,35]]));knee[k]=[sg*0.6,0,1];});
     return skeleton({
-      hips:[0,hy+(bad?40*air:0),hz-cam+(bad?6*air:0)], lean:lean+(bad?34*air:0), headLean:lean*0.55+(bad?55*air:0), feet, knee,
-      elbow:sg=>[sg*0.6,0,-1], hand:sg=>[sg*26,4+wl,wz-cam]
+      hips:[0,at([[0.05,48],[0.2,43],[0.5,66],[0.8,43],[0.95,48]])+34*pike,at([[0.05,-32],[0.2,-37],[0.74,HOP-34],[0.95,HOP-32]])-cam],
+      lean:at([[0.05,63],[0.2,62],[OFF,72],[LAND,68],[0.8,62],[0.95,63]])+32*pike, headLean:36+55*pike, feet, knee,
+      elbow:sg=>[sg*0.6,0,-1], hand:sg=>[sg*26,4+wl,40+wz-cam]
     });
   }
   function phase(p){
-    return p<0.12||p>=0.86?'Crouch: hands flat on the floor, weight shared between hands and feet'
-      :p<0.36?'Reach: both hands move forward together'
-      :p<0.74?'Hop: lean onto your hands and jump both feet in behind them'
-      :'Land: soft and quiet, knees bent';
+    return p<0.05||p>=0.9?'Crouch: hands flat on the floor, weight shared between hands and feet'
+      :p<OFF?'Load: sink a little, then push off hands and feet at the same time'
+      :p<LAND?'Hop: hands and feet travel forward together'
+      :'Land: hands and feet touch down together, soft and quiet';
   }
   const readouts=[['knee',J=>J.kneeBend('R')],['hip',J=>J.hipBend('R')],['elbow',J=>J.elbowBend('R')]];
   function drawSide(J,B){
     const v=sideAt(-22);
     let o=floor+ticks(travel(p));
-    if(p>=0.12&&p<0.36) o+=arrow([190,170],[240,170])+text(215,158,'1. hands reach',TEAL,'middle');
-    else if(p>=0.36&&p<0.74) o+=arrow([70,170],[120,170])+text(95,158,'2. feet follow',TEAL,'middle');
+    if(p>=OFF&&p<LAND) o+=arrow([130,150],[190,150])+text(CX,138,'hop forward',TEAL,'middle');
+    else if(p>=LAND&&p<0.9){
+      [J.R.F.toe,J.R.W].forEach(q=>{const x=v(q)[0];o+=line([x-11,GY+4],[x+11,GY+4],TEAL,4);});
+      o+=text(CX,138,'land together',TEAL,'middle');
+    }
     o+=text(CX,GY+21,'small hops, knees always bent',TEAL,'middle')+figure(J,v,'side');
     if(B) o+=figure(B,v,'side',true);
     return o;
@@ -169,7 +167,7 @@
   function drawFront(J,B){
     const v=frontAt(), a=v(J.R.W), b=v(J.L.W);
     let o=floor+guide([a[0],GY],[a[0],190])+guide([b[0],GY],[b[0],190]);
-    o+=text(CX,GY+18,'hands shoulder width, both sides together',TEAL,'middle')+figure(J,v,'front');
+    o+=text(CX,GY+18,'hands shoulder width',TEAL,'middle')+figure(J,v,'front');
     if(B) o+=figure(B,v,'front',true);
     return o;
   }

@@ -118,9 +118,9 @@
     {
       "slug": "rabbitjumps", "name": "Rabbit jumps", "file": "animations/rabbitjumps.html",
       "views": ["side", "front"],
-      "summary": "From a low crouch, reach both hands forward to the floor, then hop both feet up behind them.",
-      "cues": ["Start in a low crouch, hands flat on the floor", "Reach both hands forward together", "Lean onto your hands, then hop both feet in behind them", "Small hops, knees always bent", "Land soft and quiet"],
-      "common_mistakes": ["Hips shoot up high, tipping the weight onto the hands", "Stiff landing", "Hands or feet land one at a time"],
+      "summary": "From a low crouch, hop forward so your hands and feet leave the floor together and land together.",
+      "cues": ["Start in a low crouch, hands flat on the floor", "Sink a little, then push off hands and feet at the same time", "Hands and feet travel forward and land together", "Small hops, hips low, knees always bent", "Land soft and quiet"],
+      "common_mistakes": ["Hands land before the feet", "Hips shoot up high, tipping the weight onto the hands", "Stiff landing"],
       "readouts": ["knee bend", "hip bend", "elbow bend"]
     },
     {

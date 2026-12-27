@@ -30,7 +30,7 @@ To publish with GitHub Pages: **Settings → Pages → Deploy from branch → `m
 | Suitcase carry | `suitcasecarry` | front, side | body tips toward the weight; other shoulder hikes |
 | Cossack squat | `cossacksquat` | front, side (bent leg nearest) | heel lifts; bent knee falls inward; chest drops |
 | Bulgarian squat | `bulgariansquat` | side, front | front knee past the toes, heel lifts, knee falls inward |
-| Rabbit jumps | `rabbitjumps` | side, front | hips shoot up high, weight tips onto the hands |
+| Rabbit jumps | `rabbitjumps` | side, front | hands land before the feet; hips shoot up high |
 | Duck walk | `duckwalk` | side, front | hips rise with each step; chest drops |
 | Shoulder wall slides | `wallslides` | front, side | low back arches; hands come off the wall |
 | Chair squat | `chairsquat` | side, front | chest folds over; knees fall inward |

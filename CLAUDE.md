@@ -16,23 +16,20 @@ Parvin is a software engineer who does daily strength work (Indian wrestling-sty
    - shoulder blades down and back in the rack, rotating up overhead
    - the shrug mistake **builds during the press**, which is when it usually happens: red arrows show the shoulders rising, and a "neck crunched" bracket sits beside a teal "reach tall" bracket in the back view. The point is to avoid overloading the upper traps.
 4. All of these were combined into one gallery page, published as a private claude.ai artifact: https://claude.ai/artifact/D4AcuuwXKAC79WDSt8tbxM (the "Exercise form animations" page; `docs/index.html` here is the same content plus the faulty squat and the cue lists).
+5. **Eight more movements**: goblet squat, wall sit, farmers walk, suitcase carry, cossack squat, Bulgarian squat, rabbit jumps, duck walk. Redrawn on 2026-12-27 because the first versions had missing or disconnected body parts. Each now poses one 3D skeleton and projects it into both views, so the views always agree. The helper code at the top of each script is the same in all eight; copy it when adding a movement. Labels use everyday words, and "Show common mistake" also shows a sentence saying what is wrong and how to fix it.
+6. **Five beginner movements** (2026-12-27): shoulder wall slides, chair squat, supported squat, step-up and step-down, floor to countertop lift. For adults new to exercise, built on the same 3D skeleton code as item 5.
+7. **New look for every guide** (2027-01-02): Parvin shared a screen recording of an app with shaded, realistic figures and asked for a similar style. All 22 guides now use one shared 3D figure on a black stage (`animations/figure.js`), with equipment, numbered steps and tips below. The figure and all text are original. The stick-figure HTML fragments described in items 1 to 6 are gone; their movements, cues and mistakes were carried over.
 
 ## Conventions (keep these)
 
-- Read `animations/SPEC.md` before editing or adding an animation. In short:
-  - each animation is a single `<section class="ex" id="ex-<slug>">` fragment
-  - every id is prefixed with `<slug>-`, including SVG marker ids
-  - all JS lives in an IIFE that looks things up through the section root
-  - inline styles only, no shared CSS
-  - views use `viewBox="0 0 320 330"`, ground near y=300–310, and the figure must stay inside the box on every frame
-  - colors: ink `#2C2C2A`, guides `#888780`, card `#F1EFE8`, teal cues `#1D9E75`, red mistake ghost `#E24B4A` (dashed)
-  - sentence case, font weights 400/500, font size at least 11px
-- Animation loop: `requestAnimationFrame`, phase advances by `dt * speed`, eased with `(1 - cos)/2`. Each animation has two views, a phase caption, and three angle readouts rounded to whole degrees.
-- `data/exercises.json` is the dataset (cues, mistakes, views, readouts). Keep it in sync with the animations.
-- After any change, run `python3 tools/build.py`. Then verify: `node --check` on each script, and load the page in headless Chromium (Playwright) to confirm there are no page errors and the labels don't overlap.
+- Read `animations/SPEC.md` before editing or adding a guide.
+- Good form wears a green shirt, the mistake wears a red one. Font weights 400/500, sentence case, everyday words.
+- Rabbit jumps land with hands and feet together. Wall slides are done with the back to the wall. Parvin confirmed both.
+- `data/exercises.json` is the dataset. Keep it in sync with the animations.
+- After any change, run `python3 tools/build.py`. Then run `node --check` on each script and load the page in headless Chromium (Playwright): no page errors, and the figure inside the picture from every angle.
 
 ## Open items (not done yet)
 
-1. **GIF export.** `tools/record_gifs.py` should render each exercise twice (correct and mistake) as looping GIFs into `gifs/`. A first attempt used Playwright's `page.clock`, which advanced time unevenly and made the loops ragged. The current script fakes `requestAnimationFrame` with a fixed 16 ms step instead. It has **not been run yet**. Run it, look at a few GIFs, and tune `FRAMES` so each GIF holds about one clean cycle per exercise (cycle lengths differ).
-2. **Storage / sharing.** Parvin was deciding between Google Drive (easy browsing and sharing; Claude on claude.ai can upload there) and S3 (only worth it if an app will serve the files). Now this repo exists, so GitHub Pages from `/docs` may be enough.
-3. Possible next exercises: more Indian-wrestling bodyweight work (e.g. baithak variations) or anything else she asks for.
+1. **GIFs.** `node tools/record_gifs.js [slug ...]` works and records one clean loop. Only the squat has been recorded; `gifs/` is not committed.
+2. **Storage / sharing.** Parvin was deciding between Google Drive and S3. GitHub Pages from `/docs` may be enough.
+3. Possible next exercises: more Indian-wrestling bodyweight work (e.g. baithak variations) or anything else Parvin asks for.

@@ -1,183 +1,825 @@
 {
-  "version": 1,
-  "notes": "Stick-figure form animations. Angles come from a simplified forward-kinematics model, not measured motion data. Colors: teal #1D9E75 = correct-form cue, dashed red #E24B4A = common-mistake ghost.",
-  "exercises": [
-    {
-      "slug": "hindu", "name": "Hindu pushup (dand)", "file": "animations/hindu.html",
-      "views": ["side", "front (looking at the head)"],
-      "summary": "Swoop the chest low between your hands, scoop forward into upward dog, then drive the hips back to downward dog.",
-      "cues": ["Start in downward dog: hips high, arms and back in one line, heels toward the floor", "Swoop the chest low and close to the floor between the hands (teal dashed arc)", "Elbows bend back along the ribs", "Scoop forward and up into upward dog: arms straight, hips low, chest open", "Push the hips back up to downward dog", "Hands about shoulder width, feet slightly wider than hips"],
-      "common_mistakes": ["Hips stay high and the chest drops straight down with no scoop", "Elbows flare out (front view)"],
-      "readouts": ["elbow flexion", "shoulder angle (arm to torso)", "hip angle (torso to thigh)"],
-      "model_limitations": ["On the push back to downward dog the shoulders move about 20px ahead of the hands, because hands and feet stay planted with straight arms."]
-    },
-    {
-      "slug": "pushup", "name": "Push-up", "file": "animations/pushup.html",
-      "views": ["side", "top (looking down)"],
-      "summary": "Body in one straight line, core braced, elbows tucked about 45 degrees from the torso, chest to near the floor.",
-      "cues": ["Hands slightly wider than shoulders, wrists under shoulders", "One straight line from head to heels (teal guide), core braced", "Elbows tucked about 45 degrees from the torso", "Lower until the chest is near the floor, press to full extension"],
-      "common_mistakes": ["Hips sag (side view)", "Elbows flared out to about 90 degrees (top view)"],
-      "readouts": ["elbow flexion", "shoulder angle (arm to torso)", "body line (hip angle, stays near 180)"]
-    },
-    {
-      "slug": "squat", "name": "Bodyweight squat", "file": "animations/squat.html",
-      "views": ["side", "front"],
-      "summary": "Sit the hips back and down, chest up, knees tracking over the toes, heels flat.",
-      "cues": ["Feet about shoulder width, toes slightly out", "Hips and shoulders balance over a mid-foot line (teal dashed)", "Shin and torso stay roughly parallel", "Knees track over the toes (front view)", "Heels down; descend to thighs about parallel, drive up through the whole foot"],
-      "common_mistakes": ["Knees cave inward (valgus)", "Heels lift"],
-      "readouts": ["hip flexion (~131 at bottom)", "knee flexion (~130 at bottom)", "ankle dorsiflexion (~35 at bottom)"]
-    },
-    {
-      "slug": "lunge", "name": "Forward lunge", "file": "animations/lunge.html",
-      "views": ["side", "front"],
-      "summary": "Long step, drop straight down to two 90-degree knees with the front knee stacked over the ankle, then push back through the front heel.",
-      "cues": ["Torso upright", "Lower straight down until both knees are about 90 degrees", "Front knee stacked over the ankle (teal vertical guide)", "Back knee hovers just above the floor, front heel down", "Front knee tracks over the second toe, hips level (front view)"],
-      "common_mistakes": ["See the in-page ghost: front knee drifting / collapsing out of line"],
-      "readouts": ["front knee flexion (~90 at bottom)", "back knee flexion (~95)", "front hip flexion (~92)"]
-    },
-    {
-      "slug": "sidesquat", "name": "Side squat (lateral lunge)", "file": "animations/sidesquat.html",
-      "views": ["front", "side (working leg)"],
-      "summary": "Shift to one side and sit the hips back over that foot, knee tracking over the toes, other leg straight with its foot flat, chest up.",
-      "cues": ["Wide stance; shift weight to one side", "Sit the hips back and down over the working leg", "Working knee tracks over the toes", "Other leg straight, foot flat", "Chest up, spine neutral; alternate sides through center"],
-      "common_mistakes": ["Working knee caves in", "Chest collapses forward"],
-      "readouts": ["working knee flexion (~101 at bottom)", "working hip flexion (~110)", "straight-leg knee angle (~180)"]
-    },
-    {
-      "slug": "press", "name": "Standing overhead press", "file": "animations/press.html",
-      "views": ["front", "side"],
-      "summary": "Brace glutes and core, keep ribs down, and press straight up until the weight sits over mid-foot with arms by the ears.",
-      "cues": ["Feet hip width, glutes and core braced, ribs down", "Start at shoulder height with wrists stacked over elbows (teal guides)", "Press straight up; weight finishes over mid-foot (teal line)", "Head moves slightly back, then through; arms by the ears, elbows locked"],
-      "common_mistakes": ["Lower back arches / ribs flare, trunk leans back, weight ends behind mid-foot"],
-      "readouts": ["elbow flexion (120 to 0)", "shoulder flexion/abduction (60 to ~166)", "trunk lean (stays within +/-1)"]
-    },
-    {
-      "slug": "carry", "name": "Overhead carry (bar-over-head walk)", "file": "animations/carry.html",
-      "views": ["side (walking in place, ground scrolls)", "front"],
-      "summary": "Lock the bar out overhead, stacked over shoulders, hips and mid-foot; ribs down, then walk with short, steady heel-to-toe steps.",
-      "cues": ["Arms locked straight, biceps by ears", "Bar stacked over shoulders, hips and mid-foot (teal stack line)", "Ribs down, core braced, torso upright", "Short, controlled heel-to-toe steps; bar level and steady"],
-      "common_mistakes": ["Bar drifts forward with the lower back arched", "Bar dips and tilts as each step lands (front view)"],
-      "readouts": ["elbow angle (179-180)", "shoulder flexion (180)", "lead hip / knee flexion during gait (~18 / ~7 at heel strike)"]
-    },
-    {
-      "slug": "thruster", "name": "Thruster", "file": "animations/thruster.html",
-      "views": ["side (elbows and neck)", "back (shoulder blades and traps)"],
-      "summary": "Elbows high in the rack, chin tucked, head back then through as you press, and reach tall overhead without shrugging into your ears.",
-      "cues": ["Front rack: upper arms near parallel to the floor (elbows high), chest up", "Chin slightly tucked, neck long; shoulders away from the ears", "Shoulder blades set down and back in the rack", "Elbows stay high through the squat", "Leg drive starts the press as the hips finish extending", "Head moves back slightly so the bar goes straight up past the face, then head through the window", "Overhead: shoulder blades rotate up, reach tall without crunching the neck; bar over mid-foot"],
-      "common_mistakes": ["Chicken neck: chin juts forward to meet the bar", "Elbows drop in the rack, bar rolls forward", "Shoulders shrug toward the ears during the press and stay jammed at lockout (overloads upper traps)"],
-      "readouts": ["hip flexion", "upper arm elevation (~72-80 in rack, ~169 at lockout)", "elbow flexion"]
-    },
-    {
-      "slug": "farmerswalk", "name": "Farmers walk", "file": "animations/farmerswalk.html",
-      "views": ["front", "side"],
-      "summary": "Stand tall with a weight in each hand and walk with short, steady steps.",
-      "cues": ["Ears, shoulders and hips stay in one line", "Shoulders level and away from your ears", "Arms long, weights hang still by your sides", "Short, steady steps", "Same weight in each hand"],
-      "common_mistakes": ["Back rounds and the head pokes forward (side view)", "Shoulders creep up to the ears (front view)", "Leaning to one side"],
-      "readouts": ["forward lean (0)", "elbow bend (~10)", "right knee bend"]
-    },
-    {
-      "slug": "suitcasecarry", "name": "Suitcase carry", "file": "animations/suitcasecarry.html",
-      "views": ["front", "side"],
-      "summary": "Carry one weight at your side and walk without letting it pull you over.",
-      "cues": ["Spine straight up, as if both hands were empty", "Shoulders level", "Middle tight so the body does not twist or tip", "Short, steady steps; then swap hands"],
-      "common_mistakes": ["Body tips toward the weight", "Opposite shoulder hikes up"],
-      "readouts": ["sideways lean (0)", "shoulder tilt (0)", "forward lean (0)"]
-    },
-    {
-      "slug": "cossacksquat", "name": "Cossack squat", "file": "animations/cossacksquat.html",
-      "views": ["front", "side (bent leg nearest)"],
-      "summary": "From a very wide stance, sit down over one foot while the other leg stays long and straight.",
-      "cues": ["Feet very wide, toes slightly out", "Sit down over one foot with that heel flat", "Bent knee follows the toes", "Other leg stays straight; its toes can point up", "Chest tall; go only as low as the heel stays down", "Come back to the middle, then switch sides"],
-      "common_mistakes": ["Heel of the bent leg lifts", "Bent knee falls inward", "Chest drops forward", "Straight leg bends"],
-      "readouts": ["bent knee (~128 at bottom)", "straight knee (~2)", "forward lean (~28 at bottom)"]
-    },
-    {
-      "slug": "bulgariansquat", "name": "Bulgarian squat", "file": "animations/bulgariansquat.html",
-      "views": ["side", "front"],
-      "summary": "With your back foot on a bench, lower straight down and push up through the front foot.",
-      "cues": ["Top of the back foot rests on the bench, most of your weight on the front foot", "Drop straight down, like an elevator", "Front knee stays near the ankle and follows the toes", "Front heel flat", "Hips level; bottom is front thigh about level, back knee just above the floor"],
-      "common_mistakes": ["Body shifts forward so the front knee goes past the toes and the heel lifts", "Front knee falls inward", "Chest folds over the front thigh"],
-      "readouts": ["front knee bend (~91 at bottom)", "front shin tilt", "forward lean (~14 at bottom)"]
-    },
-    {
-      "slug": "gobletsquat", "name": "Goblet squat", "file": "animations/gobletsquat.html",
-      "views": ["front", "side"],
-      "summary": "Hug the weight to your chest, then sit down between your knees with your chest tall and heels flat.",
-      "cues": ["Hold the weight against your chest with both hands, elbows pointing down", "Feet a little wider than your hips, toes slightly out", "Sit down between your knees, chest tall", "Knees follow your toes", "Bottom is thighs about level with the floor, heels flat"],
-      "common_mistakes": ["Chest drops and the back rounds", "Weight drifts away from the body", "Knees fall inward"],
-      "readouts": ["knee bend (~125 at bottom)", "hip bend (~114 at bottom)", "forward lean (~24 at bottom)"]
-    },
-    {
-      "slug": "wallsit", "name": "Wall sit", "file": "animations/wallsit.html",
-      "views": ["side", "front"],
-      "summary": "Slide down the wall until your knees are at 90 degrees, then hold with your whole back on the wall.",
-      "cues": ["Whole back touches the wall", "Feet one big step in front of the wall, hip width apart", "Slide down until knees and hips are at about 90 degrees", "Knees stay right above the ankles", "Stay still, press your feet down and keep breathing"],
-      "common_mistakes": ["Feet too close to the wall, so the knees push past the toes", "Back peels away from the wall", "Knees fall inward"],
-      "readouts": ["knee bend (90 in the hold)", "hip bend (90 in the hold)", "shin tilt (0 in the hold)"]
-    },
-    {
-      "slug": "rabbitjumps", "name": "Rabbit jumps", "file": "animations/rabbitjumps.html",
-      "views": ["side", "front"],
-      "summary": "From a low crouch, hop forward so your hands and feet leave the floor together and land together.",
-      "cues": ["Start in a low crouch, hands flat on the floor", "Sink a little, then push off hands and feet at the same time", "Hands and feet travel forward and land together", "Small hops, hips low, knees always bent", "Land soft and quiet"],
-      "common_mistakes": ["Hands land before the feet", "Hips shoot up high, tipping the weight onto the hands", "Stiff landing"],
-      "readouts": ["knee bend", "hip bend", "elbow bend"]
-    },
-    {
-      "slug": "duckwalk", "name": "Duck walk", "file": "animations/duckwalk.html",
-      "views": ["side", "front"],
-      "summary": "Stay low in a deep squat and walk with small steps, keeping your hips at one height.",
-      "cues": ["Start in a deep squat, chest tall", "Hips stay at one height the whole way", "Knees point the same way as your toes", "Small steps; the back heel can lift"],
-      "common_mistakes": ["Hips rise with each step", "Chest drops forward", "Knees fall inward"],
-      "readouts": ["right knee bend", "right hip bend", "forward lean (~20)"]
-    },
-    {
-      "slug": "wallslides", "name": "Shoulder wall slides", "file": "animations/wallslides.html",
-      "views": ["front", "side"],
-      "summary": "Stand with your back on a wall and slide your arms up and down it, like a slow snow angel.",
-      "cues": ["Back on the wall, feet a small step out, knees soft", "Elbows bent, backs of your hands on the wall", "Slide up and reach tall, ribs down", "Stop where your arms still touch the wall", "Shoulders stay away from your ears"],
-      "common_mistakes": ["Low back arches off the wall", "Hands come off the wall", "Shoulders creep up to the ears"],
-      "readouts": ["arm raise", "elbow bend", "arms off the wall (0)"]
-    },
-    {
-      "slug": "chairsquat", "name": "Chair squat", "file": "animations/chairsquat.html",
-      "views": ["side", "front"],
-      "summary": "Reach your hips back until they lightly touch the chair, then stand up tall.",
-      "cues": ["Stand just in front of a sturdy chair, feet hip width apart", "Reach your hips back for the seat, slowly", "Tap the seat lightly, feet flat", "Knees follow your toes", "Lean a little, press your feet down and stand tall", "A higher seat makes it easier"],
-      "common_mistakes": ["Chest folds over and the back rounds", "Knees fall inward", "Dropping onto the seat"],
-      "readouts": ["knee bend", "hip bend", "forward lean (~34 at the seat)"]
-    },
-    {
-      "slug": "supportedsquat", "name": "Supported squat", "file": "animations/supportedsquat.html",
-      "views": ["side", "front"],
-      "summary": "Rest your fingertips on a sturdy counter for balance and sit back as low as feels comfortable.",
-      "cues": ["Stand close to a sturdy counter, fingertips resting on it", "Sit back, keep the hold light", "Heels flat, knees follow your toes", "Stop at a depth that feels comfortable", "Press up through your feet, not your hands"],
-      "common_mistakes": ["Leaning on the counter", "Heels lift and the knees push forward"],
-      "readouts": ["knee bend", "shin tilt", "forward lean (~26 at the bottom)"]
-    },
-    {
-      "slug": "stepup", "name": "Step-up and step-down", "file": "animations/stepup.html",
-      "views": ["side", "front"],
-      "summary": "Put your whole foot on a low step, stand up through it, then lower yourself back down slowly.",
-      "cues": ["Whole foot on the step", "Push through that foot to stand up", "Knee follows your toes", "Stand tall at the top", "Step back down slowly, one foot at a time; then switch the leading foot", "Start with a low step, near a rail or wall if you need balance"],
-      "common_mistakes": ["Heel hangs off or lifts from the step", "Knee falls inward", "Body tips forward", "Dropping down fast"],
-      "readouts": ["right knee bend", "right hip bend", "forward lean"]
-    },
-    {
-      "slug": "counterlift", "name": "Floor to countertop lift", "file": "animations/counterlift.html",
-      "views": ["side", "front"],
-      "summary": "Pick an object up from the floor, set it on the countertop, then bring it back down with control.",
-      "cues": ["Stand close to the object, feet a little wider than your hips", "Bend your hips and knees, back long, firm hold", "Push the floor away and keep the object close", "Slide it onto the countertop", "Pull it close before you lower it", "Start with something light"],
-      "common_mistakes": ["Legs stay straight and the back rounds", "Object drifts away from the body"],
-      "readouts": ["knee bend", "hip bend", "forward lean (~60 at the bottom)"]
-    }
-  ],
-  "faulty_examples": [
-    {
-      "slug": "squat-valgus", "name": "Faulty squat: knees past toes and knee valgus", "file": "animations/faulty-squat-valgus.html",
-      "views": ["side", "front"],
-      "description": "The first animation built. Hips and knees flex/extend, ankles dorsiflex down and plantarflex up; knees travel past the toes and collapse inward (shown in red). Toggle shows a green aligned ghost.",
-      "readouts": ["hip flexion", "knee flexion", "ankle dorsiflexion"]
-    }
-  ]
+ "version": 2,
+ "notes": "Each guide is a shaded 3D figure drawn in the browser. Angles come from a simplified model, not from measured motion. Green shirt = correct form, red shirt = common mistake.",
+ "exercises": [
+  {
+   "slug": "hindu",
+   "name": "Hindu pushup (dand)",
+   "file": "animations/hindu.js",
+   "views": [
+    "angled",
+    "front",
+    "side"
+   ],
+   "summary": "Swoop the chest low between your hands, scoop forward into upward dog, then drive the hips back to downward dog.",
+   "equipment": [
+    "No equipment"
+   ],
+   "steps": [
+    "Start with your hands and feet on the floor and your hips high, like an upside-down V.",
+    "Swoop your chest down and forward between your hands, close to the floor.",
+    "Slide through and lift your chest until your arms are straight and your hips are low.",
+    "Push your hips back up to the start."
+   ],
+   "cues": [
+    "Start in downward dog: hips high, arms and back in one line, heels toward the floor",
+    "Swoop the chest low and close to the floor between the hands",
+    "Elbows bend back along the ribs",
+    "Scoop forward and up into upward dog: arms straight, hips low, chest open",
+    "Push the hips back up to downward dog",
+    "Hands about shoulder width, feet slightly wider than hips"
+   ],
+   "common_mistakes": [
+    "Hips stay high and the chest drops straight down with no scoop",
+    "Elbows flare out"
+   ],
+   "fix": "The hips stay high and the chest only drops straight down, with the elbows pointing out. To fix it, let your chest lead forward between your hands, keep your elbows near your ribs and let your hips follow low.",
+   "readouts": [
+    "Elbow bend",
+    "Arm to trunk",
+    "Hip bend"
+   ]
+  },
+  {
+   "slug": "pushup",
+   "name": "Push-up",
+   "file": "animations/pushup.js",
+   "views": [
+    "angled",
+    "front",
+    "side"
+   ],
+   "summary": "Body in one straight line, core braced, elbows tucked about 45 degrees from the torso, chest to near the floor.",
+   "equipment": [
+    "No equipment"
+   ],
+   "steps": [
+    "Put your hands on the floor a little wider than your shoulders and step your feet back.",
+    "Tighten your middle so your body makes one straight line.",
+    "Lower your chest toward the floor, elbows angled back.",
+    "Push the floor away until your arms are straight."
+   ],
+   "cues": [
+    "Hands slightly wider than shoulders, wrists under shoulders",
+    "One straight line from head to heels, core braced",
+    "Elbows tucked about 45 degrees from the torso",
+    "Lower until the chest is near the floor, press to full extension"
+   ],
+   "common_mistakes": [
+    "Hips sag",
+    "Elbows flared out to about 90 degrees"
+   ],
+   "fix": "The hips sag and the elbows point straight out to the sides. To fix it, squeeze your glutes and middle, and angle your elbows back. If the straight line is hard to keep, put your hands on a counter or bench.",
+   "readouts": [
+    "Elbow bend",
+    "Arm to trunk",
+    "Body line"
+   ]
+  },
+  {
+   "slug": "squat",
+   "name": "Bodyweight squat",
+   "file": "animations/squat.js",
+   "views": [
+    "angled",
+    "front",
+    "side"
+   ],
+   "summary": "Sit the hips back and down, chest up, knees tracking over the toes, heels flat.",
+   "equipment": [
+    "No equipment"
+   ],
+   "steps": [
+    "Stand with your feet about shoulder width apart, toes slightly out.",
+    "Sit your hips back and down, and reach your arms forward for balance.",
+    "Stop when your thighs are about level with the floor, or sooner if that feels better.",
+    "Push the floor away with your whole foot and stand tall."
+   ],
+   "cues": [
+    "Feet about shoulder width, toes slightly out",
+    "Keep your weight over the middle of your feet",
+    "Keep your knees in line with your toes",
+    "Keep your heels down the whole time",
+    "Chest up, eyes forward"
+   ],
+   "common_mistakes": [
+    "Knees fall inward",
+    "Heels lift"
+   ],
+   "fix": "The knees fall inward and the heels lift. To fix it, push your knees out over your toes and keep your whole foot on the floor.",
+   "readouts": [
+    "Hip bend",
+    "Knee bend",
+    "Forward lean"
+   ]
+  },
+  {
+   "slug": "lunge",
+   "name": "Forward lunge",
+   "file": "animations/lunge.js",
+   "views": [
+    "angled",
+    "front",
+    "side"
+   ],
+   "summary": "Long step, drop straight down to two 90-degree knees with the front knee stacked over the ankle, then push back through the front heel.",
+   "equipment": [
+    "No equipment"
+   ],
+   "steps": [
+    "Stand tall with your feet hip width apart and your hands on your hips.",
+    "Take one long step forward.",
+    "Drop straight down until both knees are at about 90 degrees.",
+    "Push through your front heel and step back to the start. Switch legs."
+   ],
+   "cues": [
+    "Torso upright",
+    "Lower straight down until both knees are about 90 degrees",
+    "Front knee stacked over the ankle",
+    "Back knee hovers just above the floor, front heel down",
+    "Front knee tracks over the second toe, hips level"
+   ],
+   "common_mistakes": [
+    "Step is too short, so the front knee goes past the toes",
+    "Front knee falls inward",
+    "Chest tips forward"
+   ],
+   "fix": "The step is too short, so the front knee goes past the toes and falls inward, and the chest tips forward. To fix it, take a longer step and drop straight down.",
+   "readouts": [
+    "Front knee bend",
+    "Back knee bend",
+    "Front hip bend"
+   ]
+  },
+  {
+   "slug": "sidesquat",
+   "name": "Side squat (lateral lunge)",
+   "file": "animations/sidesquat.js",
+   "views": [
+    "angled",
+    "front",
+    "side"
+   ],
+   "summary": "Shift to one side and sit the hips back over that foot, knee tracking over the toes, other leg straight with its foot flat, chest up.",
+   "equipment": [
+    "No equipment"
+   ],
+   "steps": [
+    "Stand with your feet wide apart and your chest up.",
+    "Shift to one side and sit your hips back over that foot.",
+    "Keep the other leg straight and both feet flat.",
+    "Push back to the middle and switch sides."
+   ],
+   "cues": [
+    "Wide stance; shift weight to one side",
+    "Sit the hips back and down over the working leg",
+    "Working knee tracks over the toes",
+    "Other leg straight, foot flat",
+    "Chest up, spine neutral; alternate sides through center"
+   ],
+   "common_mistakes": [
+    "Working knee caves in",
+    "Chest collapses forward"
+   ],
+   "fix": "The bent knee falls inward and the chest collapses. To fix it, push that knee out over your toes, sit back and lift your chest. Go less deep if you need to.",
+   "readouts": [
+    "Bent knee",
+    "Bent hip",
+    "Straight knee"
+   ]
+  },
+  {
+   "slug": "press",
+   "name": "Standing overhead press",
+   "file": "animations/press.js",
+   "views": [
+    "angled",
+    "front",
+    "side"
+   ],
+   "summary": "Brace glutes and core, keep ribs down, and press straight up until the weight sits over mid-foot with arms by the ears.",
+   "equipment": [
+    "Two dumbbells"
+   ],
+   "steps": [
+    "Stand with your feet hip width apart and the weights at your shoulders.",
+    "Tighten your glutes and middle, ribs down.",
+    "Press straight up until your arms are by your ears.",
+    "Lower the weights slowly to your shoulders."
+   ],
+   "cues": [
+    "Feet hip width, glutes and core braced, ribs down",
+    "Start at shoulder height with wrists stacked over elbows",
+    "Press straight up; weight finishes over mid-foot",
+    "Head moves slightly back, then through; arms by the ears, elbows locked"
+   ],
+   "common_mistakes": [
+    "Lower back arches / ribs flare, trunk leans back, weight ends behind mid-foot"
+   ],
+   "fix": "The low back arches, the ribs flare and the weights end up behind you. To fix it, squeeze your glutes, pull your ribs down and use a lighter weight if you need to.",
+   "readouts": [
+    "Elbow bend",
+    "Arm raise",
+    "Trunk lean"
+   ]
+  },
+  {
+   "slug": "carry",
+   "name": "Overhead carry (bar-over-head walk)",
+   "file": "animations/carry.js",
+   "views": [
+    "angled",
+    "front",
+    "side"
+   ],
+   "summary": "Lock the bar out overhead, stacked over shoulders, hips and mid-foot; ribs down, then walk with short, steady heel-to-toe steps.",
+   "equipment": [
+    "Barbell"
+   ],
+   "steps": [
+    "Press the bar overhead and lock your arms straight.",
+    "Stack the bar over your shoulders, hips and feet, ribs down.",
+    "Walk with short, steady steps.",
+    "Stop, steady yourself and lower the bar with control."
+   ],
+   "cues": [
+    "Arms locked straight, biceps by ears",
+    "Bar stacked over shoulders, hips and mid-foot",
+    "Ribs down, core braced, torso upright",
+    "Short, controlled heel-to-toe steps; bar level and steady"
+   ],
+   "common_mistakes": [
+    "Bar drifts forward with the lower back arched",
+    "Bar dips and tilts as each step lands"
+   ],
+   "fix": "The bar drifts forward, the low back arches and the bar dips with each step. To fix it, bring your arms back by your ears, pull your ribs down and take shorter steps.",
+   "readouts": [
+    "Elbow angle",
+    "Arm raise",
+    "Right hip bend"
+   ]
+  },
+  {
+   "slug": "thruster",
+   "name": "Thruster",
+   "file": "animations/thruster.js",
+   "views": [
+    "angled",
+    "front",
+    "side",
+    "back"
+   ],
+   "summary": "Elbows high in the rack, chin tucked, head back then through as you press, and reach tall overhead without shrugging into your ears.",
+   "equipment": [
+    "Barbell"
+   ],
+   "steps": [
+    "Rest the bar on the front of your shoulders, elbows high and chin tucked.",
+    "Squat down with your chest up and your elbows still high.",
+    "Drive up through your legs and let that push start the press.",
+    "Move your head back a little as the bar passes, then reach tall overhead.",
+    "Bring the bar back to your shoulders and set your elbows high again."
+   ],
+   "cues": [
+    "Front rack: upper arms near parallel to the floor (elbows high), chest up",
+    "Chin slightly tucked, neck long; shoulders away from the ears",
+    "Shoulder blades set down and back in the rack",
+    "Elbows stay high through the squat",
+    "Leg drive starts the press as the hips finish extending",
+    "Head moves back slightly so the bar goes straight up past the face, then head through the window",
+    "Overhead: shoulder blades rotate up, reach tall without crunching the neck; bar over mid-foot"
+   ],
+   "common_mistakes": [
+    "Chicken neck: chin juts forward to meet the bar",
+    "Elbows drop in the rack, bar rolls forward",
+    "Shoulders shrug toward the ears during the press and stay jammed at lockout (overloads upper traps)"
+   ],
+   "fix": "The chin pokes forward, the elbows drop, and the shoulders shrug up to the ears while pressing, which overloads the upper traps. To fix it, tuck your chin, lift your elbows and reach tall with a long neck. Turn the figure to the back view to see the shrug.",
+   "readouts": [
+    "Hip bend",
+    "Upper arm raise",
+    "Elbow bend"
+   ]
+  },
+  {
+   "slug": "farmerswalk",
+   "name": "Farmers walk",
+   "file": "animations/farmerswalk.js",
+   "views": [
+    "angled",
+    "front",
+    "side"
+   ],
+   "summary": "Stand tall with a weight in each hand and walk with short, steady steps.",
+   "equipment": [
+    "Two kettlebells"
+   ],
+   "steps": [
+    "Pick up a weight in each hand with your back long.",
+    "Stand tall, shoulders level and away from your ears.",
+    "Walk with short, steady steps.",
+    "Stop, then lower the weights with your hips and knees."
+   ],
+   "cues": [
+    "Ears, shoulders and hips stay in one line",
+    "Shoulders level and away from your ears",
+    "Arms long, weights hang still by your sides",
+    "Short, steady steps",
+    "Same weight in each hand"
+   ],
+   "common_mistakes": [
+    "Back rounds and the head pokes forward",
+    "Shoulders creep up to the ears",
+    "Leaning to one side"
+   ],
+   "fix": "The back rounds, the head pokes forward and the shoulders creep up to the ears. To fix it, grow tall through the top of your head and let the weights pull your shoulders down.",
+   "readouts": [
+    "Forward lean",
+    "Elbow bend",
+    "Right knee bend"
+   ]
+  },
+  {
+   "slug": "suitcasecarry",
+   "name": "Suitcase carry",
+   "file": "animations/suitcasecarry.js",
+   "views": [
+    "angled",
+    "front",
+    "side"
+   ],
+   "summary": "Carry one weight at your side and walk without letting it pull you over.",
+   "equipment": [
+    "One kettlebell"
+   ],
+   "steps": [
+    "Pick up one weight and stand tall.",
+    "Tighten your middle so the weight does not pull you over.",
+    "Walk with short, steady steps, shoulders level.",
+    "Put it down, then repeat with the other hand."
+   ],
+   "cues": [
+    "Spine straight up, as if both hands were empty",
+    "Shoulders level",
+    "Middle tight so the body does not twist or tip",
+    "Short, steady steps; then swap hands"
+   ],
+   "common_mistakes": [
+    "Body tips toward the weight",
+    "Opposite shoulder hikes up"
+   ],
+   "fix": "The body tips toward the weight and the other shoulder hikes up. To fix it, tighten your middle and keep both shoulders at the same height.",
+   "readouts": [
+    "Sideways lean",
+    "Shoulder tilt",
+    "Forward lean"
+   ]
+  },
+  {
+   "slug": "cossacksquat",
+   "name": "Cossack squat",
+   "file": "animations/cossacksquat.js",
+   "views": [
+    "angled",
+    "front",
+    "side"
+   ],
+   "summary": "From a very wide stance, sit down over one foot while the other leg stays long and straight.",
+   "equipment": [
+    "No equipment"
+   ],
+   "steps": [
+    "Stand with your feet very wide, toes slightly out.",
+    "Sit down over one foot and keep that heel flat.",
+    "Keep the other leg long and straight; let its toes point up.",
+    "Push back to the middle and switch sides."
+   ],
+   "cues": [
+    "Feet very wide, toes slightly out",
+    "Sit down over one foot with that heel flat",
+    "Bent knee follows the toes",
+    "Other leg stays straight; its toes can point up",
+    "Chest tall; go only as low as the heel stays down",
+    "Come back to the middle, then switch sides"
+   ],
+   "common_mistakes": [
+    "Heel of the bent leg lifts",
+    "Bent knee falls inward",
+    "Chest drops forward",
+    "Straight leg bends"
+   ],
+   "fix": "The heel lifts, the bent knee falls inward and the chest drops. To fix it, go only as low as your heel stays down, and push that knee out over your toes.",
+   "readouts": [
+    "Bent knee",
+    "Straight knee",
+    "Forward lean"
+   ]
+  },
+  {
+   "slug": "bulgariansquat",
+   "name": "Bulgarian squat",
+   "file": "animations/bulgariansquat.js",
+   "views": [
+    "angled",
+    "front",
+    "side"
+   ],
+   "summary": "With your back foot on a bench, lower straight down and push up through the front foot.",
+   "equipment": [
+    "Bench"
+   ],
+   "steps": [
+    "Stand in front of a bench and rest the top of one foot on it.",
+    "Put most of your weight on your front foot.",
+    "Drop straight down until your front thigh is about level.",
+    "Push through your front heel to stand. Switch legs."
+   ],
+   "cues": [
+    "Top of the back foot rests on the bench, most of your weight on the front foot",
+    "Drop straight down, like an elevator",
+    "Front knee stays near the ankle and follows the toes",
+    "Front heel flat",
+    "Hips level; bottom is front thigh about level, back knee just above the floor"
+   ],
+   "common_mistakes": [
+    "Body shifts forward so the front knee goes past the toes and the heel lifts",
+    "Front knee falls inward",
+    "Chest folds over the front thigh"
+   ],
+   "fix": "The body shifts forward, so the front knee goes past the toes, the heel lifts and the knee falls inward. To fix it, step the front foot further out and lower straight down.",
+   "readouts": [
+    "Front knee bend",
+    "Front shin tilt",
+    "Forward lean"
+   ]
+  },
+  {
+   "slug": "gobletsquat",
+   "name": "Goblet squat",
+   "file": "animations/gobletsquat.js",
+   "views": [
+    "angled",
+    "front",
+    "side"
+   ],
+   "summary": "Hug the weight to your chest, then sit down between your knees with your chest tall and heels flat.",
+   "equipment": [
+    "One kettlebell or dumbbell"
+   ],
+   "steps": [
+    "Hold the weight against your chest with both hands, elbows down.",
+    "Stand with your feet a little wider than your hips.",
+    "Sit down between your knees, chest tall and heels flat.",
+    "Push the floor away and stand tall."
+   ],
+   "cues": [
+    "Hold the weight against your chest with both hands, elbows pointing down",
+    "Feet a little wider than your hips, toes slightly out",
+    "Sit down between your knees, chest tall",
+    "Knees follow your toes",
+    "Bottom is thighs about level with the floor, heels flat"
+   ],
+   "common_mistakes": [
+    "Chest drops and the back rounds",
+    "Weight drifts away from the body",
+    "Knees fall inward"
+   ],
+   "fix": "The chest drops, the weight drifts away from the body and the knees fall inward. To fix it, keep the weight touching your chest and push your knees out over your toes.",
+   "readouts": [
+    "Knee bend",
+    "Hip bend",
+    "Forward lean"
+   ]
+  },
+  {
+   "slug": "wallsit",
+   "name": "Wall sit",
+   "file": "animations/wallsit.js",
+   "views": [
+    "angled",
+    "front",
+    "side"
+   ],
+   "summary": "Slide down the wall until your knees are at 90 degrees, then hold with your whole back on the wall.",
+   "equipment": [
+    "Wall"
+   ],
+   "steps": [
+    "Stand with your back on a wall and your feet one big step in front of it.",
+    "Slide down until your knees are at about 90 degrees.",
+    "Hold still, press your feet down and keep breathing.",
+    "Push through your heels to slide back up."
+   ],
+   "cues": [
+    "Whole back touches the wall",
+    "Feet one big step in front of the wall, hip width apart",
+    "Slide down until knees and hips are at about 90 degrees",
+    "Knees stay right above the ankles",
+    "Stay still, press your feet down and keep breathing"
+   ],
+   "common_mistakes": [
+    "Feet too close to the wall, so the knees push past the toes",
+    "Back peels away from the wall",
+    "Knees fall inward"
+   ],
+   "fix": "The feet are too close to the wall, so the knees push past the toes, and the back peels away. To fix it, walk your feet out until your shins are straight up and down, then press your back into the wall.",
+   "readouts": [
+    "Knee bend",
+    "Hip bend",
+    "Shin tilt"
+   ]
+  },
+  {
+   "slug": "rabbitjumps",
+   "name": "Rabbit jumps",
+   "file": "animations/rabbitjumps.js",
+   "views": [
+    "angled",
+    "front",
+    "side"
+   ],
+   "summary": "From a low crouch, hop forward so your hands and feet leave the floor together and land together.",
+   "equipment": [
+    "No equipment"
+   ],
+   "steps": [
+    "Crouch low with your hands flat on the floor.",
+    "Sink a little to load your legs.",
+    "Push off your hands and feet at the same time and hop forward.",
+    "Land softly on hands and feet together."
+   ],
+   "cues": [
+    "Start in a low crouch, hands flat on the floor",
+    "Sink a little, then push off hands and feet at the same time",
+    "Hands and feet travel forward and land together",
+    "Small hops, hips low, knees always bent",
+    "Land soft and quiet"
+   ],
+   "common_mistakes": [
+    "Hands land before the feet",
+    "Hips shoot up high, tipping the weight onto the hands",
+    "Stiff landing"
+   ],
+   "fix": "The hands land first and take all the weight while the hips shoot up and the feet are still in the air. To fix it, make the hop smaller, keep your hips low and land on hands and feet at the same time.",
+   "readouts": [
+    "Knee bend",
+    "Hip bend",
+    "Elbow bend"
+   ]
+  },
+  {
+   "slug": "duckwalk",
+   "name": "Duck walk",
+   "file": "animations/duckwalk.js",
+   "views": [
+    "angled",
+    "front",
+    "side"
+   ],
+   "summary": "Stay low in a deep squat and walk with small steps, keeping your hips at one height.",
+   "equipment": [
+    "No equipment"
+   ],
+   "steps": [
+    "Sit into a deep squat with your chest tall.",
+    "Take a small step forward and stay low.",
+    "Bring the other foot through without letting your hips rise.",
+    "Keep going with small, steady steps."
+   ],
+   "cues": [
+    "Start in a deep squat, chest tall",
+    "Hips stay at one height the whole way",
+    "Knees point the same way as your toes",
+    "Small steps; the back heel can lift"
+   ],
+   "common_mistakes": [
+    "Hips rise with each step",
+    "Chest drops forward",
+    "Knees fall inward"
+   ],
+   "fix": "The hips rise with each step, the chest drops and the knees fall inward. To fix it, take smaller steps and keep your hips at one height.",
+   "readouts": [
+    "Right knee bend",
+    "Right hip bend",
+    "Forward lean"
+   ]
+  },
+  {
+   "slug": "wallslides",
+   "name": "Shoulder wall slides",
+   "file": "animations/wallslides.js",
+   "views": [
+    "angled",
+    "front",
+    "side"
+   ],
+   "summary": "Stand with your back on a wall and slide your arms up and down it, like a slow snow angel.",
+   "equipment": [
+    "Wall"
+   ],
+   "steps": [
+    "Stand with your back on a wall, feet a small step out.",
+    "Bend your elbows and rest the backs of your hands on the wall.",
+    "Slide your arms up slowly as far as they stay on the wall.",
+    "Slide back down, bringing your elbows toward your sides."
+   ],
+   "cues": [
+    "Back on the wall, feet a small step out, knees soft",
+    "Elbows bent, backs of your hands on the wall",
+    "Slide up and reach tall, ribs down",
+    "Stop where your arms still touch the wall",
+    "Shoulders stay away from your ears"
+   ],
+   "common_mistakes": [
+    "Low back arches off the wall",
+    "Hands come off the wall",
+    "Shoulders creep up to the ears"
+   ],
+   "fix": "The low back arches, the hands come off the wall and the shoulders creep up to the ears. To fix it, pull your ribs down and only slide as high as your arms can stay on the wall.",
+   "readouts": [
+    "Arm raise",
+    "Elbow bend",
+    "Arms off the wall"
+   ]
+  },
+  {
+   "slug": "chairsquat",
+   "name": "Chair squat",
+   "file": "animations/chairsquat.js",
+   "views": [
+    "angled",
+    "front",
+    "side"
+   ],
+   "summary": "Reach your hips back until they lightly touch the chair, then stand up tall.",
+   "equipment": [
+    "Sturdy chair"
+   ],
+   "steps": [
+    "Stand just in front of a sturdy chair, feet hip width apart.",
+    "Reach your hips back and lower yourself slowly.",
+    "Lightly tap the seat with your hips.",
+    "Lean a little, press your feet down and stand tall."
+   ],
+   "cues": [
+    "Stand just in front of a sturdy chair, feet hip width apart",
+    "Reach your hips back for the seat, slowly",
+    "Tap the seat lightly, feet flat",
+    "Knees follow your toes",
+    "Lean a little, press your feet down and stand tall",
+    "A higher seat makes it easier"
+   ],
+   "common_mistakes": [
+    "Chest folds over and the back rounds",
+    "Knees fall inward",
+    "Dropping onto the seat"
+   ],
+   "fix": "The chest folds over, the back rounds and the knees fall inward. To fix it, look ahead, reach your hips back and push your knees out over your toes. A higher seat makes it easier.",
+   "readouts": [
+    "Knee bend",
+    "Hip bend",
+    "Forward lean"
+   ]
+  },
+  {
+   "slug": "supportedsquat",
+   "name": "Supported squat",
+   "file": "animations/supportedsquat.js",
+   "views": [
+    "angled",
+    "back",
+    "side"
+   ],
+   "summary": "Rest your fingertips on a sturdy counter for balance and sit back as low as feels comfortable.",
+   "equipment": [
+    "Sturdy counter or table"
+   ],
+   "steps": [
+    "Stand close to a sturdy counter with your fingertips resting on it.",
+    "Sit your hips back and down, holding on lightly.",
+    "Stop at a depth that feels comfortable.",
+    "Press through your feet to stand."
+   ],
+   "cues": [
+    "Stand close to a sturdy counter, fingertips resting on it",
+    "Sit back, keep the hold light",
+    "Heels flat, knees follow your toes",
+    "Stop at a depth that feels comfortable",
+    "Press up through your feet, not your hands"
+   ],
+   "common_mistakes": [
+    "Leaning on the counter",
+    "Heels lift and the knees push forward"
+   ],
+   "fix": "The body leans on the counter, so the heels lift and the knees push forward into it. To fix it, sit your hips back, keep your heels down and hold on lightly.",
+   "readouts": [
+    "Knee bend",
+    "Shin tilt",
+    "Forward lean"
+   ]
+  },
+  {
+   "slug": "stepup",
+   "name": "Step-up and step-down",
+   "file": "animations/stepup.js",
+   "views": [
+    "angled",
+    "front",
+    "side"
+   ],
+   "summary": "Put your whole foot on a low step, stand up through it, then lower yourself back down slowly.",
+   "equipment": [
+    "Low step or box"
+   ],
+   "steps": [
+    "Stand tall, facing a low step.",
+    "Put your whole foot on the step.",
+    "Push through that foot and stand up on the step.",
+    "Reach the other foot back and lower yourself slowly.",
+    "Bring the first foot down. Switch the leading foot next time."
+   ],
+   "cues": [
+    "Whole foot on the step",
+    "Push through that foot to stand up",
+    "Knee follows your toes",
+    "Stand tall at the top",
+    "Step back down slowly, one foot at a time; then switch the leading foot",
+    "Start with a low step, near a rail or wall if you need balance"
+   ],
+   "common_mistakes": [
+    "Heel hangs off or lifts from the step",
+    "Knee falls inward",
+    "Body tips forward",
+    "Dropping down fast"
+   ],
+   "fix": "The heel lifts off the step, the knee falls inward and the body tips forward. To fix it, put your whole foot down, push your knee out over your toes and use a lower step if you need to.",
+   "readouts": [
+    "Right knee bend",
+    "Right hip bend",
+    "Forward lean"
+   ]
+  },
+  {
+   "slug": "counterlift",
+   "name": "Floor to countertop lift",
+   "file": "animations/counterlift.js",
+   "views": [
+    "angled",
+    "back",
+    "side"
+   ],
+   "summary": "Pick an object up from the floor, set it on the countertop, then bring it back down with control.",
+   "equipment": [
+    "Box or other light object",
+    "Counter"
+   ],
+   "steps": [
+    "Stand close to the object, feet a little wider than your hips.",
+    "Bend your hips and knees with your back long and take a firm hold.",
+    "Push the floor away and keep the object close as you stand.",
+    "Slide it onto the countertop.",
+    "Pull it close, then lower it the same way you lifted it."
+   ],
+   "cues": [
+    "Stand close to the object, feet a little wider than your hips",
+    "Bend your hips and knees, back long, firm hold",
+    "Push the floor away and keep the object close",
+    "Slide it onto the countertop",
+    "Pull it close before you lower it",
+    "Start with something light"
+   ],
+   "common_mistakes": [
+    "Legs stay straight and the back rounds",
+    "Object drifts away from the body"
+   ],
+   "fix": "The legs stay nearly straight, the back rounds and the object drifts away from the body. To fix it, bend your hips and knees, keep your back long and hold the object close.",
+   "readouts": [
+    "Knee bend",
+    "Hip bend",
+    "Forward lean"
+   ]
+  }
+ ],
+ "faulty_examples": [
+  {
+   "slug": "squat-valgus",
+   "name": "Faulty squat: knees past toes and knee valgus",
+   "file": "animations/squat-valgus.js",
+   "views": [
+    "angled",
+    "front",
+    "side"
+   ],
+   "readouts": [
+    "Hip bend",
+    "Knee bend",
+    "Shin tilt"
+   ],
+   "summary": "An example of what to avoid: the knees slide past the toes and fall inward on the way down and up.",
+   "equipment": [
+    "No equipment"
+   ],
+   "fix": "To fix it, sit your hips back first and push your knees out so they follow your toes. Turn on good form to compare."
+  }
+ ]
 }

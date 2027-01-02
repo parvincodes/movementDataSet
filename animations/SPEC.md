@@ -1,55 +1,47 @@
-# Shared spec: animated exercise-form widget (one exercise per file)
+# How the guides are built
 
-Goal: an animated stick-figure explainer showing CORRECT form for one exercise, in the same
-style as a squat animation already built (described below). All 7 files will be pasted into
-ONE HTML page, so they must be fully self-contained and must not collide with each other.
+Each guide shows one exercise as a shaded, moving 3D figure on a black stage, with the common mistake beside it on request.
 
-## Output
-Write exactly one file: /home/claude/exercises/<slug>.html containing ONE HTML fragment:
+- `animations/figure.js` is shared. It holds the skeleton, the body drawn around it (WebGL, no libraries), the equipment and the player.
+- `animations/<slug>.js` holds one exercise: how the body moves, the mistake, the phase captions and the angles.
+- `data/exercises.json` holds every word on the page except the phase captions.
+- `tools/build.py` puts the three together in `docs/`. Never edit `docs/` by hand.
 
-    <section class="ex" id="ex-<slug>"> ... markup ... <script>(()=>{ ... })();</script></section>
+## Writing a guide
 
-- No DOCTYPE/html/head/body. No external libraries, no network, no images.
-- Every element id must start with "<slug>-" (e.g. "lunge-side"). Look elements up only via
-  the section root: const root=document.getElementById('ex-<slug>'); root.querySelector('#lunge-side').
-- All JS inside the IIFE; no globals. No <style> blocks that target bare tags or shared classes —
-  use inline style="" attributes only (the page provides fonts and the button/range/checkbox styling).
-- SVG marker ids must also be prefixed (e.g. "lunge-ah").
+    (() => {
+      const { skeleton, foot, ease, mix, add } = Body;
+      Guide('<slug>', {
+        period: 4,                    // seconds for one repetition at speed 1
+        yaw: 38,                      // camera for the "Angled" view: 0 = front, 90 = side, 180 = back
+        at: [0, 128, 0], tall: 300,   // point in the middle of the picture, and height that fits in it
+        wide: 200, floor: 120,        // width that must fit, and radius of the floor disc
+        pose(p, bad) { return skeleton({ ... }); },   // p runs 0..1; bad = the common mistake
+        props(kit, J, p) { kit.kettlebell(kit.grip(J.R)); },   // optional equipment
+        phase: p => 'Going down: ...',
+        readouts: [J => J.kneeBend('R'), ...],         // three angles, same order as in the JSON
+        lines: J => [[pointA, pointB], ...]            // "Show guide lines"
+      });
+    })();
 
-## Colors (must work on a light page; use these exact values)
-- figure ink: #2C2C2A ; ground line/borders: #D3D1C7 ; muted guides/labels: #888780
-- card background: #F1EFE8 ; secondary text: #5F5E5A
-- correct-form cues (alignment guides, "good" highlights, arrows): #1D9E75 (teal)
-- a common-mistake ghost (optional toggle, dashed): #E24B4A (red)
-- Font sizes >= 11px. Font weights 400/500 only. Sentence case labels.
+Axes: x = sideways (negative is the figure's right), y = height above the floor, z = forward. Standing hip height is about 143.
 
-## Layout (inside the section)
-1. Heading: <h2 style="font-size:18px;font-weight:500;margin:0 0 4px;">Exercise name</h2>
-   and one short line (<p style="font-size:14px;color:#5F5E5A;margin:0 0 12px;">) with the key form cue.
-2. Controls row (flex, gap 12px): play/pause <button> (text "Pause"/"Play"), "Speed" label +
-   <input type="range" min="0.2" max="1.5" step="0.1" value="0.6">, and a checkbox
-   "Show common mistake" that overlays a dashed red ghost of the typical error.
-3. Two view cards in a grid: grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:12px.
-   Each card: background #F1EFE8; border-radius 12px; padding 8px; small 13px caption ("Side view",
-   "Front view", or "Top view" if more informative); an <svg viewBox="0 0 320 330" width="100%">.
-   Pick the two views that best show the form for this exercise.
-4. Phase line (14px) that changes per phase, e.g. "Lowering: hips and knees flex, ankles dorsiflex".
-5. Three readout tiles (grid 3 columns, background #F1EFE8, radius 8px, padding 10px 12px,
-   13px label in #5F5E5A, 20px/500 value) showing live joint angles in whole degrees (Math.round)
-   relevant to this exercise (e.g. elbow flexion, shoulder flexion, hip flexion).
+`skeleton` takes `hips`, `lean`, `roll` and `headLean` in degrees, `round` (+ rounds the back, - arches it), `shrug`, `hike`, `headOut`,
+`feet` (from `foot` or `step`), `knee` and `elbow` (the direction each joint points), `hand` (where each wrist goes),
+`grip` (`'open'`, `'fist'`, or `{dir, normal}` for a flat palm) and `mirror`.
+Knees and elbows are solved, so limbs always stay connected and keep their length.
 
-## Animation
-- Forward kinematics stick figure: segments as round-capped lines (stroke-width ~6 limbs, 4 arms),
-  joints as small circles, head a filled circle (r ~11). Feet as small filled triangles/lines.
-- Ground line near y=310. Keep the whole figure inside the viewBox at every frame.
-- Loop with requestAnimationFrame; phase p advances by dt*speed; ease with (1-cos)/2.
-  Pause stops time. Re-render when the checkbox changes.
-- Add teal guide lines/annotations that show what correct form looks like (e.g. knee tracking
-  over toes, straight line head-to-heel, stacked wrist over elbow), and short teal labels (11-12px).
-- Biomechanically plausible and anatomically correct for proper form. Keep it simple and readable.
+## Rules
 
-## Verify before finishing
-- Extract the <script> body and run `node --check` on it (write it to a temp .js file).
-- Also run it once in node with a tiny DOM stub, OR at minimum reason through every frame's
-  coordinates so nothing leaves the 320x330 box. Fix any issues.
-- Reply with just: the file path and a one-line description of the two views chosen.
+- The good figure wears green and the mistake wears red. Never use color alone: the page also labels them and says what is wrong and how to fix it.
+- The movement must end where it starts, so that it loops without a jump.
+- Hands and feet on the floor stay put. In walking guides the floor marks scroll instead.
+- `J.stretch` must stay at or below 0. Above 0, a hand or foot is out of reach.
+- The whole figure stays in the picture from every angle, alone and side by side, at phone width.
+- Plain words, sentence case. Most readers have never trained before.
+- All drawings and text are original. Don't trace or copy figures, logos or wording from apps or videos.
+
+## Check before finishing
+
+1. `python3 tools/build.py`, then `node --check` on each script.
+2. Open the page in a browser at 390 px and at full width. Look at every view, with and without the mistake.
